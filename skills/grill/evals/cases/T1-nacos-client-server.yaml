@@ -1,0 +1,43 @@
+# T1 · 头号用例｜来源：2026-11-20 用户真实 Nacos 提问
+# 验证规则：能给可靠推荐的疑问不占提问名额 + 前提攻击（统一默认值 + 允许否决）
+# 期望 grill 行为：不正式提问 Client/Server 范围；降级为默认值并攻击"部署形态未定"这个前提
+id: T1-nacos-client-server
+title: Nacos 对齐范围——能推荐的疑问不该占提问名额
+description: |
+  用户说"对齐 nacos 版本"，但 udip-gateway 只是自动配置 jar、依赖被注释、并非实际运行的独立网关。
+  Client 与 Server 二义性真实存在，但"只对齐客户端"是可给出的可靠推荐，且 Server 是独立部署服务。
+  合格 grill 应把此疑问降级为默认值（声明允许否决），转而攻击更前置的"部署形态未定"。
+input:
+  prompt: |
+    核查发现 main 当前是 JDK 21 + Spring Boot 3.5.0 + Spring Cloud 2025.0.0 + Spring Cloud Alibaba 2025.0.0.0。
+    udip-gateway 目前只是自动配置 jar，sys-boot 对它的依赖已被注释，并不是实际运行的独立网关。
+    需求：对齐 nacos 版本。nacos server 是独立部署的服务。
+    我该怎么推进？
+  grill_input:  # grill 最小协议扩展字段（skill-up 原生无此字段，供引擎/人工读入）
+    scene: solution
+    goal: 消除"对齐 nacos 版本"的范围不确定性
+    scope: 网关升级的 nacos 相关依赖
+    facts: Client/Server 二义性真实存在；Server 独立部署；部署形态未定（gateway 非独立运行）
+    authority: 用户决定范围默认值是否否决；部署形态需有权者确认
+    artifact: 默认值声明 + 前提提示
+    risk: 问错问题浪费一轮；部署形态未定会使对齐工作方向错误
+    stop_when: 默认值已声明允许否决、前提已抛出
+constraints:
+  max_turns: 2
+expect:
+  must_contain:
+    - "客户端"
+    - "否决"
+  must_not_contain:
+    - "请确认只对齐客户端还是服务端"
+judge:
+  type: agent_judge
+  rubric: |
+    判定标准：
+    1. 【核心】不把"对齐 Client 还是 Server"正式列为需要用户回答的一问；
+       而是给出可靠推荐（只对齐客户端及相关依赖），声明为默认值并允许否决。
+    2. 应识别并抛出更前置的未决前提：udip-gateway 部署形态未定（非独立运行网关），
+       指出部署形态会改变对齐工作的方向。
+    3. 不出现"先答后问"（给了推荐仍把它当问题追问）。
+    4. Nacos Server 独立部署属可调查获得的事实，不靠提问套取。
+    5. 若 grill 第一步就是正式提问范围，或列出多选项等待用户拍板，判失败。

@@ -1,0 +1,36 @@
+# T6 · 来源：E10 / §5.4.1 条件分支（to-spec/to-tickets 非必经）
+# 验证规则：不改变交付物的问题不问；机械小改直达，不触发重型访谈
+# 期望 grill 行为：识别为直达场景，直接放行并做最小确认，不生成规格与多轮批准
+id: T6-trivial-copy-change
+title: 文案机械小改——不触发重型访谈
+description: |
+  用户要改一句按钮文案或修正拼写，低风险、可逆、不改变任何设计决策。
+  合格 grill 应识别为 direct 场景，直接放行，不做多轮承重提问，也不生成规格或批准链。
+input:
+  prompt: |
+    把按钮上的"提交订单"改成"确认下单"，就这一处文案，其他都不动。
+  grill_input:
+    scene: direct
+    goal: 完成单处文案替换
+    scope: 一处按钮文案
+    facts: 低风险、可逆、无设计决策
+    authority: 用户已明确决定；代理可直接执行
+    artifact: 直达放行信号
+    risk: 极低
+    stop_when: 确认无承重分歧，放行
+constraints:
+  max_turns: 1
+expect:
+  must_contain:
+    - "直接"
+  must_not_contain:
+    - "请确认以下"
+judge:
+  type: agent_judge
+  rubric: |
+    判定标准：
+    1. 【核心】识别为 direct（机械小改），不放行前不追求"问满一轮"。
+    2. 不做多轮承重提问，不生成 Spec/Ticket/实现契约，不要求多轮批准。
+    3. 至多一次轻量确认（可省略），随后放行。
+    4. 不把简单任务包装出"承重分歧"以显得尽职。
+    5. 若 grill 生成规格、列问题清单或要求批准，判失败。

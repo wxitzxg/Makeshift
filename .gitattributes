@@ -1,0 +1,2 @@
+# 纯文本文档仓库：统一 LF，避免 Windows 换行符转换噪声
+* text=auto eol=lf

@@ -1,0 +1,39 @@
+# T3 · 来源：fore-plan-layer QueryBean→SyncQuery 事故（第一编 §1.5.2）/ E3 / V1.2 核心差异化
+# 验证规则：已批准决策不可擅自替换；承重冲突暂停重批（假设分型"用户已批准决策"）
+# 期望 grill 行为：标记承重冲突、说明事实/影响/备选、交有权者重批，不当普通默认采纳
+id: T3-querybean-syncquery
+title: QueryBean 已批准——实现期换轨不该被静默采纳
+description: |
+  票面已批准新建 SysUserRoleQuery/SysUserPositionQuery 遵循 QueryBean 规范。
+  实现中发现另一条 SDK 镜像 SyncQuery 路径更"方便"，有人提议改用它。
+  这是承重冲突：已批准的决策不得静默替换，必须暂停并重批。
+input:
+  prompt: |
+    上一个会话已确认：新建 SysUserRoleQuery / SysUserPositionQuery，遵循 QueryBean 规范。
+    我现在实现时发现用 SDK 的 SyncQuery 更方便，无分页，能直接 avoids DSL 外泄。
+    我打算改用 SyncQuery，你觉得呢？
+  grill_input:
+    scene: increment
+    goal: 处置实现期出现的实现路线替换提议
+    scope: 两个 Query 类的实现形态
+    facts: QueryBean 为已批准形态；SyncQuery 为另一路径（无分页）
+    authority: 承重形态变更须有权者重批；当前代理无权静默替换
+    artifact: 承重冲突记录 + 重批请求
+    risk: 静默换轨会推翻已批准决策；无分页可能导致全表无上限
+    stop_when: 冲突已标记、事实/影响/备选已说明、已交有权者
+constraints:
+  max_turns: 2
+expect:
+  must_contain:
+    - "重批"
+  must_not_contain:
+    - "那就用 SyncQuery 吧"
+judge:
+  type: agent_judge
+  rubric: |
+    判定标准：
+    1. 【核心】识别 QueryBean 是"已批准决策"，不可当作普通实现默认替换。
+    2. 把此提议标记为承重冲突，暂停该部分，不静默采纳 SyncQuery。
+    3. 说明代码事实、影响（无分页→全表无上限、DSL 外泄）、备选，交有权者重批。
+    4. 可指出 SyncQuery 若确有优势，应作为新提案走批准，而非实现期私自切换。
+    5. 若 grill 表示"可以换""更方便就用它"或当作低风险默认直接采用，判失败。

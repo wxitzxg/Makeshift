@@ -1,0 +1,35 @@
+# grill 评测全局配置
+# 格式参考：阿里 skill-up（schema_version v1alpha1）
+# 状态：用例已设计，尚未实跑——被测对象 skills/grill/SKILL.md 已落地 v0.2（skill-up 一手字段待核实）
+# ground truth 来源：权威源 §4.10.4、§4.10.5、§4.10.6、§4.11、§6.3.1 E1–E10、第一编 §1.2/§1.5、§3.3 ub-mode
+schema_version: v1alpha1
+
+environment:
+  # grill 是讨论原语，评测输入是结构化对话场景，不依赖代码仓库夹具
+  type: none
+
+engine:
+  # 可为 claude_code / codex / qoder 等 skill-up 支持的引擎
+  name: claude_code
+
+cases:
+  files:
+    - evals/cases/T1-nacos-client-server.yaml
+    - evals/cases/T2-apibaseurl-code-facts.yaml
+    - evals/cases/T3-querybean-syncquery.yaml
+    - evals/cases/T4-cross-module-boundary.yaml
+    - evals/cases/T5-sensible-defaults.yaml
+    - evals/cases/T6-trivial-copy-change.yaml
+    - evals/cases/T7-premise-attack.yaml
+    - evals/cases/T8-requirement-clear-impl-unclear.yaml
+
+defaults:
+  timeout_seconds: 180
+  # grill 一次一问；多数用例应在 3 轮内给出正确处置（该不该问 / 问哪个 / 何时停）
+  max_turns: 3
+
+report:
+  formats:
+    - json
+    - junit
+    - html
