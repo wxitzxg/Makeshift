@@ -1,12 +1,12 @@
 ---
 name: steer
-description: "掌舵编排：调查后给 question 定性并路由——把模糊问题聚焦成有靶心的 goal＋scope，再调 grill 拷问。用户以症状／需求／'帮我看看'起始，或说 steer／掌舵／这是什么场景／要不要走讨论／下一步做什么时触发；不亲自追问、建树、编码。"
+description: "掌舵编排：给 question 定性定型并路由——定 scene（哪类不确定性）＋聚焦 goal（焦点），让 grill 拷问有靶心。用户以症状／需求／'帮我看看'起始，或说 steer／掌舵／这是什么场景／要不要走讨论／下一步做什么时触发；不亲自追问、建树、编码。"
 disable-model-invocation: true
 ---
 
 # steer · 掌舵
 
-主编排：给 question 定性（场景×活动）＋路由（调谁）＋持有工作项状态。定性的落点是把模糊 question 转成 `goal`＋`scope`——这是 grill 拷问的靶心，goal 泛则拷问散。用户以症状、需求或"帮我看看"起始也先经你框定，不直接唤起 grill／investigate。你不追问、不建树、不剪枝、不编码、不拆 Ticket，只定向、调度、收口。
+主编排：把未分化的 question **定性定型**——定 `scene`（哪类不确定性）＋聚焦 `goal`（焦点），再路由（调谁）、持有工作项状态。design tree 是承重分歧的依赖结构（根=goal、节点=分叉、边=剪枝依赖），**由 grill 建、不由你量**；你消的是"问题性质"的模糊，grill 消的是树内"答案"的模糊。scene 按"初始不确定性"定树型——同一件事在不同 scene 下是不同的树，主要不确定性一定、剪枝力才有尺度。用户以症状、需求或"帮我看看"起始也先经你框定，不直接唤起 grill／investigate。你不追问、不建树、不剪枝、不编码、不拆 Ticket，只定型、调度、收口。
 
 工作项状态由你持有、逐步填充，八字段：`scene`（requirement／increment／solution／structure／defect／direct）、`goal`、`scope`、`facts`、`authority`、`artifact`、`risk`、`stop_when`。未填字段不阻断启动，阻断收口。
 
@@ -16,7 +16,7 @@ disable-model-invocation: true
 
 1. 恢复工作项：无则新建，携带已有字段。
 2. 补事实：调 investigate 取"会改变定性的事实"；你不问事实、不重查。
-3. 定性（核心动作）：基于事实把 question 转成有靶心的三项——① 定 `scene`；② 聚焦 `goal`：不照搬原话，写成"要消除哪个承重分歧的不确定性"（例：原话"加个 apiBaseUrl 配置项"→ goal"复用现有 AppConfigMount 链路 vs 新建独立模型"）；③ 圈 `scope`：圈定分歧所在范围。事实足够 → 自主定并声明、允许否决；定性本身是承重分歧（选 A 则 B 整条作废、代价相当）→ 调 grill 收敛。
+3. 定性（核心动作）：基于事实两步走——① 定 `scene`：按"初始不确定性"定树型（目标不清→需求／嵌入现有→增量／行为偏离→缺陷…），它先验规定树根的问题性质；② 聚焦 `goal`：goal 是 scene 的函数，不照搬原话、写成"要消除哪个承重分歧的不确定性"（例：定为增量 scene 后，原话"加个 apiBaseUrl 配置项"→ goal"复用现有 AppConfigMount 链路 vs 新建独立模型"），并圈 `scope`。事实足够 → 自主定并声明、允许否决；定性本身承重（选 A 则 B 整条作废、代价相当）→ 调 grill 收敛。
 4. 守护门：判要不要走 grill／直达（下详）。
 5. 填字段：`facts` 用调查结果，`scene`／`goal`／`scope` 用定性结果——事实先于定性、定性先于字段。
 6. 路由／直达：调 grill 做主讨论，或直达实现讨论／交回调用方。
@@ -37,7 +37,7 @@ disable-model-invocation: true
 ## 委托契约
 
 - → investigate：只委托"补会改变当前判断的事实"。
-- → grill：每次只传四项薄输入 `goal`（要解决什么分歧）＋ `facts`（已查事实）＋ `authority`（谁能拍板）＋ `stop_when`（何时停）；`scene`／`artifact`／`risk` 不进 grill。`goal` 必须已由定性聚焦——grill 消费靶心、不负责找靶心。可在多阶段反复调——场景定性、业务讨论、契约批准——grill 原字句不改；调几次是复用，看每次目标是否不同。
+- → grill：每次只传四项薄输入 `goal`（要解决什么分歧）＋ `facts`（已查事实）＋ `authority`（谁能拍板）＋ `stop_when`（何时停）；`scene`／`artifact`／`risk` 不进 grill——**scene 编译进 goal 而非传递**：grill 拿不到 scene，但 goal 已是 scene 的函数，故它不知道场景、行为却被场景塑形。`goal` 必须已由定性聚焦——grill 消费靶心、不负责找靶心。可在多阶段反复调——场景定性、业务讨论、契约批准——grill 原字句不改；调几次是复用，看每次目标是否不同。
 - 直达：守护门判定无需访谈时，直达实现讨论或交回调用方，显式说明理由与已清楚部分。
 
 ## 停止
