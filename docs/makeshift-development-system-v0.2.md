@@ -852,7 +852,7 @@ steer 定 scene → 查 playbook 定打法。playbook 是 steer 消费的方法�
 
 **对 §4.5.1 的重解读**：该表"重点"列是**goal 聚焦方向的提示**，不是"该盘问的清单"。盘问维度的去处另议——可抽为 grill 的 scene 参考（需扩 grill 薄输入契约，单独论），本轮不动 grill 契约、只标注。
 
-**试点**：先落需求探索、增量演进两份（steer 最依赖）；增量那份沉淀 apiBaseUrl 实证（复用 AppConfigMount vs 新建链路是"复用/扩展/新建"聚焦方向的实例）。
+**已落四份**：需求探索、增量演进、方案设计、缺陷诊断（`skills/steer/references/{requirement,increment,solution,defect}.md`）；增量那份沉淀 apiBaseUrl 实证（复用 AppConfigMount vs 新建链路是"复用/扩展/新建"聚焦方向的实例），缺陷那份把根因五分流编进 goal 聚焦方向。小变更直达（direct）不建 playbook——它无需访谈，走最小契约（§4.5）。结构与演进（structure）属 shape 消费的结构 playbook（§5.4.3），不在 steer 场景 playbook 之列。
 
 ---
 
