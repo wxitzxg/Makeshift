@@ -13,7 +13,7 @@ disable-model-invocation: true
 | 名词 | 是什么 | 开发中长这样 |
 |---|---|---|
 | 景 | 未分化的 question，本轮原始输入 | 一段 BUG 日志、一个 idea、一段需求文字、一句"帮我看看" |
-| 机位 `scene` | 本轮从哪类不确定性定性（描述视角，不描述对象） | requirement／increment／solution／structure／defect／direct |
+| 机位 `scene` | 本轮要消除的不确定性类别 | requirement／increment／solution／structure／defect／direct |
 | 框 | 本轮范围边界 | 可议分歧集合＋不可触碰约束 |
 | 景深 | 框内处理顺序 | 优先级 P0／P1／… |
 | 框外／保护带 | 本轮不处理且不得改动的约束 | 可观察行为、已锁定项、未决分歧 |
@@ -25,7 +25,7 @@ disable-model-invocation: true
 | 动词（作用于） | 你要做 | 找谁 |
 |---|---|---|
 | 补光（景） | 补会改变定性的事实；不自己问、不重查 | investigate |
-| 取景（景→机位／框） | 定 `scene`、拆分歧集合、划保护带 | 你自己 |
+| 取景（景→机位／框） | 按不确定性定 `scene`（不按对象归类）、拆分歧集合、划保护带 | 你自己 |
 | 划框（框） | 框内列带优先级分歧（各带 goal/scope）；框外列约束 | 你自己 |
 | 对焦（景深） | 一次收敛一个承重分歧，同一入口不分类 | grill |
 | 换框（机位） | 重定 `scene`：声明前后、触发事实、已决项存废 | 你自己 |
