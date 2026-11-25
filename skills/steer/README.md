@@ -49,7 +49,7 @@
 | `SKILL.md` | 给 agent 的执行指令：基调一句＋**名词表（对象）＋单张动作表（作用于／做什么／吃什么→交什么／找谁或去哪读）**＋工作流 8 步（每步一行，不复述判据）＋守护门＋停止条件。**不含维护者元注释**（冻结／可换／唯一接口／升版本一律不进这个文件），也不重复列同一批动作 |
 | `references/scene.md` | 选机位路由：六机位识别信号索引（细则指向各指南①段）＋首要非排他／换机位／事实先于机位三条约束 |
 | `references/frame.md` | 划框判据：三准入判据全文、apiBaseUrl 判例、完备核对、景深定义 |
-| `references/reframing.md` | 换框判据：触发条件、三要素声明、不得静默换框 |
+| `references/reframing.md` | 换框判据：触发条件、三要素声明、不得静默换框；锁定项被新事实推翻须有权者重批、剪枝分支复活回原分叉点 |
 | `references/requirement.md` | 需求机位：识别信号、补光、拆图聚焦、保护带、取景出口 |
 | `references/increment.md` | 增量机位：需求与方案分歧同图共存，含 apiBaseUrl 实例 |
 | `references/solution.md` | 方案机位：路径、边界、迁移分歧，不重开已批准需求 |
@@ -60,7 +60,7 @@
 
 ## 备注
 
-- 与 grill 的分工：steer 选机位、划框、拆图、持状态与调度；grill 是无状态决策收敛原语，每轮只收 `goal + facts + authority + stop_when`。需求与方案分歧共用同一入口，不设两棵树的串行访谈。
+- 与 grill 的分工：steer 选机位、划框、拆图、持状态与调度，**并守治理边界**（scope／authority／工作项分型＋伪造共识禁令在守护门；锁定项推翻与剪枝重批在 reframing）；grill 是无状态访谈原语，只管"怎么问"，每轮收 `goal + facts + authority + stop_when`，可单独做纯访谈。需求与方案分歧共用同一入口，不设两棵树的串行访谈。
 - 与 shape 的分工：方案分歧收敛且代码形态需要定稿时才进入 shape；shape 固化实现契约，不是第二个访谈入口。结构机位的质量目标／行为保持／模式选择／验证证据分歧仍走 grill。
 - 与 wayfinder 的边界：同为 user-invoked 编排器，**并列入口、非调用关系**——用户按请求规模自选（大而模糊／跨会话 → wayfinder 画地图；单工作项 → steer 取景）。用户选入口本身即「用户决策」，故守护门**不设「转 wayfinder」情形**。两者共享 grill 原语与 Matt issue tracker；steer 不含此逻辑、V1 排期不含 wayfinder。
 - 守护门决策权在用户、agent 只建议；「声明＋可否决」层已按设计基准落地，若要求入口判断一律强制确认，改第一行即可。
