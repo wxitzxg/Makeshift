@@ -985,10 +985,12 @@ steer 选机位 → 查 playbook 划框拆图。playbook 是 steer 消费的方�
 | 动作 | 输入（冻结） | 产物（冻结） | 实现位置（可换） |
 |---|---|---|---|
 | 补光 | 景＋事实缺口 | 会改变 `scene` 的事实[]（带来源） | skill: investigate |
-| 取景 | 景＋facts | `scene`＋候选分歧[] | `references/<scene>.md` |
+| 取景 | 景＋facts | `scene`＋候选分歧[] | `references/scene.md` → `references/<scene>.md` |
 | 划框 | 候选分歧[]＋facts | 三栏框表（框内／不变量／显式排除） | `references/frame.md` |
 | 对焦 | goal＋facts＋authority＋stop_when | 决策表 | skill: grill |
 | 换框 | 旧 `scene`＋新事实＋已决项 | 换框声明（前后机位／触发事实／存废） | `references/reframing.md` |
+
+**谁读哪层（读者视角的分工）**：`SKILL.md` 是给 **agent** 的执行指令——只写"谁来做／吃什么／交什么／去哪读"，**不写维护者元注释**（冻结／可换／唯一接口／破坏性变更升版本这类词对执行者无意义，agent 不会去改内核）；维护语义留在 README 与本方案文档，**给维护者看**。`references/` 各文件同理：开头直接写"按本文件做什么"，不写"本文件是可迭代实现、改它不必动内核"——那是给维护者的注脚，不是给执行者的指令。
 
 **三档变更与重验范围**（对应"skill 要大量实践验证"的维护账）：
 
