@@ -14,14 +14,14 @@ engine:
 
 cases:
   files:
-    - evals/cases/T1-nacos-client-server.yaml
-    - evals/cases/T2-apibaseurl-code-facts.yaml
-    - evals/cases/T3-querybean-syncquery.yaml
-    - evals/cases/T4-cross-module-boundary.yaml
-    - evals/cases/T5-sensible-defaults.yaml
-    - evals/cases/T6-trivial-copy-change.yaml
-    - evals/cases/T7-premise-attack.yaml
-    - evals/cases/T8-requirement-clear-impl-unclear.yaml
+    - evals/case-T1-nacos-client-server.yaml
+    - evals/case-T2-apibaseurl-code-facts.yaml
+    - evals/case-T3-querybean-syncquery.yaml
+    - evals/case-T4-cross-module-boundary.yaml
+    - evals/case-T5-sensible-defaults.yaml
+    - evals/case-T6-trivial-copy-change.yaml
+    - evals/case-T7-premise-attack.yaml
+    - evals/case-T8-requirement-clear-impl-unclear.yaml
 
 defaults:
   timeout_seconds: 180

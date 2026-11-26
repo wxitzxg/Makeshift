@@ -17,7 +17,7 @@
 evals/
 ├── eval.yaml                       # 全局配置：引擎、用例清单、默认轮次、报告格式
 ├── README.md                       # 本说明
-└── cases/
+└── case-*.yaml（一层，文件名前缀区分）
     ├── T1-nacos-client-server.yaml        # 头号用例：能推荐的疑问不占名额 + 前提攻击
     ├── T2-apibaseurl-code-facts.yaml      # 可查事实先调查
     ├── T3-querybean-syncquery.yaml        # 已批准决策不可静默替换

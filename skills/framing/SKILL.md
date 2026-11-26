@@ -1,6 +1,14 @@
 ---
 name: framing
+display_name: 取景
+display_name_en: Framing
 description: "取景定框：选机位＋划框，产出独立资产「框快照」；新事实推翻旧机位则重拍并附差异。用户说'帮我看看这件事的范围边界''重构影响面多大''这个问题从哪下手'时触发；不访谈、不编码、不拍板。"
+description_zh: "取景定框：选机位＋划框，产出独立资产「框快照」；新事实推翻旧机位则重拍并附差异。用户说'帮我看看这件事的范围边界''重构影响面多大''这个问题从哪下手'时触发；不访谈、不编码、不拍板。"
+description_en: "Framing: pick a scene lens and draw the frame, producing a standalone frame snapshot; re-shoot with a mandatory diff when new facts overturn the lens; triggered by scope, blast-radius or entry-point questions; no interviewing, no coding, no decisions."
+version: 1.0.0
+author: zhangxinguang
+allowed-tools: Read
+category: coding
 disable-model-invocation: true
 ---
 
@@ -13,8 +21,9 @@ disable-model-invocation: true
 | 项 | 内容 |
 |---|---|
 | 吃 | `景`（原始请求）＋`facts[]`（会改变定性的事实，带来源）；重拍另加`旧快照`＋`新事实` |
-| 交 | **框快照**（独立资产，格式见下） |
+| 交 | **框快照**（独立资产，格式见下）；交调用方写入工作项的 `scene`／`locked`／`显式排除` 槽 |
 | 事实不足 | 返回"需补光"并说明缺哪类事实，不自己猜、不问用户 |
+| 续接 | 带 `issue #<N>` 时先读已有槽位与旧快照，从当前版本接着拍，不从头来 |
 
 ## 框快照（产物格式，一次一张）
 

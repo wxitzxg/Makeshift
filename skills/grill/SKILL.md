@@ -1,11 +1,19 @@
 ---
 name: grill
+display_name: 除雾访谈
+display_name_en: Grill
 description: "除雾访谈：逼出并解决承重分歧——一次一问、给选项与倾向、允许否决。用户想压力测试思考、消除不确定，或说 grill／grilling／interview／盘问／除雾／帮我理清楚时触发；不判场景、不批路线、不实施。"
+description_zh: "除雾访谈：逼出并解决承重分歧——一次一问、给选项与倾向、允许否决。用户想压力测试思考、消除不确定，或说 grill／grilling／interview／盘问／除雾／帮我理清楚时触发；不判场景、不批路线、不实施。"
+description_en: "Decision-convergence interview: surface and resolve load-bearing forks one question at a time, with mutually exclusive options, trade-offs and a stance; user may veto; does not classify scenarios, approve routes or implement."
+version: 1.0.0
+author: zhangxinguang
+allowed-tools: Read
+category: coding
 ---
 
 # grill · 除雾访谈
 
-通用决策收敛原语：凡需人拍板的分叉皆可收敛（场景定性、业务讨论、契约批准），不限场景。只做访谈本身——启动、事实来源、结果去向不由你管。每次被调只消费四项：`goal`（要解决什么分歧）＋ `facts`（已查事实）＋ `authority`（谁能拍板）＋ `stop_when`（何时停）。
+通用决策收敛原语：凡需人拍板的分叉皆可收敛（场景定性、业务讨论、契约批准），不限场景。只做访谈本身——启动、事实来源、结果去向不由你管。每次被调只消费四项：`goal`（要解决什么分歧）＋ `facts`（已查事实）＋ `authority`（谁能拍板）＋ `stop_when`（何时停）。终验的决策表交调用方写入工作项的 `已决分歧`／`取舍记录`／`待实验` 槽；带 `issue #<N>` 时先读已有决策，不重问已决项。
 
 用 **design tree** 组织讨论：每个决定分叉出依附它的后续决定。按 **round** 推进，**frontier** = 前提已定、可提问的分叉。每轮从 frontier 挑最值钱的一个问，回答后重算；依赖本轮未决项的留到下一轮。tree 是内部结构，除终验外不展开。收口做一次决策表终验（见末）。
 

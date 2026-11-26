@@ -1,6 +1,14 @@
 ---
 name: steer
+display_name: 掌舵
+display_name_en: Steer
 description: "掌舵编排：调 framing 取景产框快照（缺事实按缺口补光后重拍）→守护门→调 grill 逐轮收敛；用户以症状／需求／'帮我看看'起始时触发；不追问、建树、编码。"
+description_zh: "掌舵编排：调 framing 取景产框快照（缺事实按缺口补光后重拍）→守护门→调 grill 逐轮收敛；用户以症状／需求／'帮我看看'起始时触发；不追问、建树、编码。"
+description_en: "Orchestration: call framing to shoot a frame snapshot, fill fact gaps via investigate, then converge decisions round by round with grill; triggered by symptoms, requests or 'take a look'; no interviewing, no tree building, no coding."
+version: 1.0.0
+author: zhangxinguang
+allowed-tools: Read
+category: coding
 disable-model-invocation: true
 ---
 
@@ -26,18 +34,19 @@ disable-model-invocation: true
 | 取景（景→框快照） | 调 framing 定机位＋划框；返回快照走守护门，返回"需补光"走补光 | 景＋facts（＋旧快照） → 框快照／需补光＋缺口 | framing |
 | 补光（景） | 只在 framing 报缺口时补，补齐回取景；不自己问、不重查 | 景＋缺口 → 带来源的事实[] | investigate |
 | 对焦（景深） | 一次收敛一个承重分歧，同一入口不分类 | goal＋facts＋authority＋stop_when → 决策表 | grill |
+| 落盘（工作项） | 你是唯一写入者：产物 append 证据层、结论写槽位；带 `issue #<N>` 先读再续 | 四技能产物 → 双层工作项（证据层＋结论层） | 你自己；格式见 `references/work-item.md` |
 
 ## 工作流：照序做
 
-1. 恢复工作项：无则新建，携带已有字段。
+1. 恢复工作项：带 `issue #<N>` 先读结论层与证据层（见 `references/work-item.md`），从已有槽位续；无则新建。
 2. **取景**：调 framing 产框快照（初拍传景＋facts；重拍传旧快照＋新事实）；收到"需补光＋缺口"走第 3 步，收到快照走第 4 步。
 3. **补光**：按 framing 点名的缺口调 investigate；补齐→回第 2 步重拍，补不齐→停并说明卡在哪。
 4. **守护门**：判直达或走 grill（下详）。
-5. 填字段：`facts`←补光，`scene`／`goal`／`scope`←框快照。
+5. 填槽位：`facts`←补光（证据层），`scene`／`locked`／`显式排除`←框快照；每槽带状态与依据编号。
 6. **对焦**：逐轮调 grill（吃什么／交什么见上表；`scene` 编译进 goal 不传）；缺事实→补光后回第 2 步重拍，新事实推翻旧机位→回第 2 步重拍并重走守护门；方案收敛后交 shape 定稿。
-7. 收口：核保护带未被越界、重拍差异已声明、契约已立并经有权者确认。
+7. 收口：核保护带未被越界、重拍差异已声明、契约已立并经有权者确认；结论层齐全后按 tracker 配置推进标签到 `ready-for-agent`。
 
-工作项状态由你持有、逐步填充，八字段：`scene`／`goal`／`scope`／`facts`／`authority`／`artifact`／`risk`／`stop_when`。未填字段不阻断启动，阻断收口。
+工作项是双层结构：证据层 append-only（事实／快照／决策记录带编号），结论层 14 槽可替换但留差异（格式见 `references/work-item.md`）。八字段 `scene`／`goal`／`scope`／`facts`／`authority`／`artifact`／`risk`／`stop_when` 降为元数据，不承载结论。外部写入（建 issue／评论／改标签／关闭）须用户确认。未填字段不阻断启动，阻断收口。
 
 ## 守护门：谁拍板
 
