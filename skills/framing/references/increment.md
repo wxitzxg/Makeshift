@@ -1,47 +1,49 @@
-# 增量演进 · 取景指南
+# increment · framing guide
 
-取景用：以 scene=increment 取景，同时把需求与方案分歧框进来并排景深；把未要求改变的已有行为留在框外保护带。不替 grill 盘问分叉、建树或剪枝。
+Frame with scene=increment: requirement and solution forks in-frame together, depth-ordered; unchanged existing behavior stays out. Never interview, build trees, or prune.
 
-## ① 识别信号
+## ① Signals
 
-命中任一即疑似增量（目标行为与结构都要变化）：
-- 已存在可运行的系统/模块，请求是"加一个""改一下""让它也支持…"。
-- 原话提到现有功能名、配置项、接口、页面——说明有现状上下文。
-- 不是从零建（→ 需求），不是只定技术路径（→ 方案），不是行为已偏离（→ 缺陷）。
+Any hit → likely increment (behavior and structure both change):
 
-## ② 该查什么事实
+- Running system / module exists; ask is "add one", "change it", "make it also support…".
+- Wording names existing features, config keys, interfaces, pages — current-state context present.
+- Not from scratch (→ requirement), not path-only (→ solution), not deviated behavior (→ defect).
 
-让 investigate 补这些会改变定性的事实（不查就没法定）：
-- **现状链路**：现有实现怎么走的——入口、配置模型、调用链、数据流。
-- **可复用点**：是否已有能承载新需求的结构（现有配置模型／挂载点／接口）。
-- **影响面**：改动会碰哪些模块、公共接口、已有行为。
-- **兼容与迁移**：旧数据/旧行为是否要保持，有无开关、回退需求。
+## ② Facts to seek
 
-## ③ 拆图聚焦方向
+- **Current chain**: how it works now — entries, config model, call chain, data flow.
+- **Reuse points**: existing structures that can carry the ask — config model, mount points, interfaces.
+- **Blast radius**: which modules, public interfaces, existing behaviors the change touches.
+- **Compat & migration**: must old data / behavior hold? Switches, rollback needs.
 
-增量取景下同时检查四类分歧（拆图提示，非盘问清单）：
-- **需求边界**：加不加、本轮做到哪、哪些明确不做？
-- **方案路径——复用 vs 新建**：复用现有链路，还是新开一条？（实证：原话"加个 apiBaseUrl 配置项"→ 需求分歧"要不要这项配置"与方案分歧"复用现有 AppConfigMount 链路 vs 新建独立配置模型"同图共存——grill 逐轮拿到其中一个具体 goal）
-- **兼容 vs 变更**：保持旧行为/旧接口，还是允许改变？影响面多大？
-- **边界落在哪**：改动应收敛在哪个模块/层级，不外溢到相邻模块。
+## ③ Map focus
 
-每项分歧写独立 goal：`消除"<该处分歧>"的不确定性`，带调查依据指向现状；scope 圈定分歧所在模块与影响面，不扩到无关代码。优先级表示处理顺序，不是先把整类需求问完再处理方案。
+Four fork classes together (hints, not interview lists):
 
-## ④ 框外：不变量与典型显式排除
+- **Requirement boundary**: add or not; how far this round; explicit non-goals.
+- **Route — reuse vs new**: extend the chain, or start one? (Evidence: "add an apiBaseUrl config" → requirement fork "config or not" + solution fork "reuse AppConfigMount vs new config model" on one map — grill takes one concrete goal per round.)
+- **Compat vs change**: keep old behavior / interfaces, or allow change? How wide?
+- **Boundary**: which module / layer contains the change; no spill into neighbors.
 
-**不变量（禁改）**：
-- 未被本轮要求改变的已有行为、旧接口/旧数据兼容承诺、相邻模块——保留且不许动；被改动＝越界，停下重批。
-- 兼容 vs 变更若尚未获批，按"保持旧行为"处理，不先改了再补批准。
+Each fork gets its own goal, facts pointing at the current state; scope bounds modules and blast radius. Priority is processing order — never "ask all requirement forks before any solution fork".
 
-**典型显式排除（本轮不展开，写明理由与后续归属）**：
-- 无关模块的顺手优化：不属本轮影响面，另立工作项。
-- 超出本轮的兼容迁移细节：先定"是否要改"，迁移留 shape 定稿。
-- 不借增量顺手重构无关模块。
+## ④ Out of frame
 
-## ⑤ 取景出口
+**Invariants (untouchable)**:
 
-满足以下才算定准、可交 grill：
-- scene=increment（机位＝嵌入现有行为与结构），且不是"目标本身还不清"（需求取景）或"行为已偏离"（缺陷取景）。
-- 框内需求与方案分歧按事实同图列出、各带景深；每项 goal 具体，不是"怎么实现这个功能"这种泛话。
-- 框外保护带已写明；facts 含现状链路与可复用点，scope 圈定模块与影响面。
-- 若复用 vs 新建本身就是承重且代价相当 → 标为待拍板项交调用方，不自主拍板。
+- Existing behavior not asked to change, old interface / data compat promises, neighboring modules — untouched. Touching = breach: stop, re-approve.
+- Compat-vs-change unapproved → treat as "keep old behavior". Never change first, approve later.
+
+**Typical exclusions (reason + later home mandatory)**:
+
+- Drive-by optimization of unrelated modules → separate work item.
+- Migration details beyond this round: decide "change or not" first; migration waits for shape.
+- No drive-by refactoring of unrelated modules.
+
+## ⑤ Exit
+
+- scene=increment (embedding into existing behavior + structure), and not goal-unclear (requirement) or deviated (defect).
+- Requirement and solution forks on one fact-backed map, each with depth; goals concrete — never "how to implement this feature".
+- Bands written; facts cover current chain and reuse points; scope bounds modules and blast radius.
+- Reuse-vs-new load-bearing with comparable costs → mark for caller decision. Don't decide.

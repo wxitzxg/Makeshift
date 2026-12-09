@@ -1,46 +1,52 @@
-# 需求探索 · 取景指南
+# requirement · framing guide
 
-取景用：以 scene=requirement 取景，优先把需求分歧框进来；把已批准的技术路线与不相关范围留在框外保护带。方案事实若会改变目标或成本，也列入地图。不替 grill 盘问分叉、建树或剪枝。
+Frame with scene=requirement: goal / scope forks in-frame; approved routes and unrelated scope stay out. Solution facts that change goals or costs go on the map too. Never interview, build trees, or prune — grill's job.
 
-## ① 识别信号
+## ① Signals
 
-命中任一即疑似需求（目标未知，即使对方已给技术名词）：
-- 新想法、新系统、模糊诉求——"我想做个…""能不能有…"。
-- 目标、行为、价值本身还不清楚，连"做成什么样算成"都说不出。
-- 没有现状可依附（有现状且是加改功能 → 增量；行为已偏离 → 缺陷）。
+Any hit → likely requirement (goal unknown, even if tech terms were given):
 
-## ② 该查什么事实
+- New idea, new system, vague wish — "I want to build…", "can we have…".
+- Goals, behavior, value unclear — no definition of "what counts as done".
+- No existing system to attach to (exists + add/change → increment; behavior deviates → defect).
 
-让 investigate 补这些会改变定性的事实（代码按需，不是必先读码）：
-- **干系人与场景**：谁用、在什么场景下用、解决什么痛点。
-- **现有替代**：现在是怎么解决/绕过的，有没有可参考的邻近实现。
-- **约束**：硬性约束（合规、性能、预算、既有承诺）有哪些。
-- **价值锚点**：做成什么样算有价值——有没有可观察的结果信号。
+## ② Facts to seek
 
-## ③ 拆图聚焦方向
+Send investigate after these classification-changers (code as needed, not mandatory first):
 
-需求取景下优先检查三处（拆图提示，非盘问清单）：
-- **做什么 vs 不做什么**：范围边界——哪些是本轮要的、哪些明确不做（非目标）。
-- **价值 vs 成本**：目标结果值不值这个代价；多个目标冲突时谁优先。
-- **行为的正常/异常**：期望行为在边界与异常下该是什么样。
+- **Stakeholders & scenarios**: who uses it, where, what pain.
+- **Existing workarounds**: how it's solved today; nearby implementations to learn from.
+- **Constraints**: hard limits — compliance, performance, budget, existing commitments.
+- **Value anchor**: what outcome counts as valuable — observable signals.
 
-每项分歧写独立 goal：`消除"<该处分歧>"的不确定性`，带调查依据指向目标与约束；scope 圈定该分歧的范围。代码事实构成约束时另列方案分歧，不在需求分歧里预设方案答案。
+## ③ Map focus
 
-## ④ 框外：不变量与典型显式排除
+Three priorities (mapping hints, not interview lists):
 
-**不变量（禁改）**：
-- 已批准的技术路线、既有接口承诺、不在本轮目标内的行为——保留且不许动；被改动＝越界，停下重批。
-- 不把实现路径写进需求分歧里预设答案（那是方案分歧）；不借需求讨论顺手改代码。
+- **Do vs don't**: scope boundary — this round's targets vs explicit non-goals.
+- **Value vs cost**: worth it? Conflicting goals — who wins?
+- **Normal vs abnormal behavior**: expected behavior at edges and under failure.
 
-**典型显式排除（本轮不展开，写明理由与后续归属）**：
-- 实现路径与代码组织：留方案机位——目标未定，先不谈怎么做。
-- 本轮明确不做的目标：写明"不做 X，后续 Y 工作项处理"。
-- 未决的实现细节：本轮不裁决，不伪装成已定。
+Each fork gets its own goal: `remove the uncertainty of "<fork>"`, backed by facts pointing at goals and constraints; scope bounds that fork. Code facts forming constraints → list a separate solution fork. Never pre-answer solution inside a requirement fork.
 
-## ⑤ 取景出口
+## ④ Out of frame
 
-满足以下才算定准、可交 grill：
-- scene=requirement（机位＝目标/价值/范围未定），且不是"只剩代码路径"（方案取景）或"嵌入现有结构"（增量取景）。
-- 框内地图优先列目标/范围分歧、各带景深；每项 goal 具体，不是"你想做什么"这种空问。
-- 框外保护带已写明；facts 含干系人、目标结果、约束；scope 圈定目标与非目标；方案分歧有事实依据时才列入。
-- 若"做 A 还是做 B"本身承重且价值/代价相当 → 标为待拍板项交调用方，不自主拍板。
+**Invariants (untouchable)**:
+
+- Approved routes, existing interface promises, behavior outside this round's goal — untouched. Touching = breach: stop, re-approve.
+- Never pre-write implementation paths into requirement forks. Never piggyback code changes onto requirement talk.
+
+**Typical exclusions (reason + later home mandatory)**:
+
+- Implementation paths, code organization → solution lens; goal unset, "how" waits.
+- Explicitly dropped goals: "no X; handled in work item Y".
+- Undecided implementation details: not ruled here, not disguised as decided.
+
+## ⑤ Exit
+
+Framing is right when:
+
+- scene=requirement (goal / value / scope undecided), and not "only code path left" (solution) or "attach to existing" (increment).
+- Map leads with goal / scope forks, each with depth; every goal concrete — never "what do you want to build".
+- Out-of-frame bands written; facts cover stakeholders, outcomes, constraints; scope bounds targets and non-goals; solution forks only with fact backing.
+- "A vs B" load-bearing with comparable costs → mark for caller decision. Don't decide.

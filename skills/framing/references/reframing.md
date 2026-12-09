@@ -1,32 +1,32 @@
-# 换框 · 判据
+# Reframe · rules
 
-需要换机位时按本文件判定并声明。
+Re-lensing is decided by this file and declared.
 
-## 触发条件
+## Trigger
 
-新事实可推翻旧取景，因此允许换机位（`scene`）。但换框不是失败，是取景框的正常使用方式。触发的是**会改变 `scene` 的事实**——不是 agent 觉得"换个角度也行"。
+New facts may overturn the old framing; re-lensing is allowed. It is normal viewfinder use, not failure. The trigger is **facts that change `scene`** — never "another angle looks fine".
 
-## 判定
+## Test
 
-同时命中才换：
+Both required:
 
-- 新事实改变了本轮**主要不确定性类别**（原判 `scene` 已不成立）；
-- 该事实来自补光（investigate），不是主观重分类。
+- New facts change this round's **primary uncertainty class** (old `scene` invalid);
+- The facts came from fill light (investigate), not subjective reclassification.
 
-仅"换个角度看也不错"→ 不换框，记入显式排除。
+"Another angle looks nice" → no reframe; record as exclusion.
 
-## 换框声明（三要素，缺一不可）
+## Declaration (three elements, all mandatory)
 
-| 要素 | 内容 |
+| Element | Content |
 |---|---|
-| 前后机位 | 原 `scene` → 新 `scene`，各写清类别 |
-| 触发事实 | 哪条新事实、什么来源，导致原机位不成立 |
-| 已决项存废 | 原框内哪些已决项作废、哪些保留；作废项须说明是否回到 grill 重批 |
+| prev→new lens | old and new `scene`, each named |
+| triggering facts | which fact, which source, invalidating the old lens |
+| fate of decided items | which in-frame decisions die, which survive; dead ones state whether they return to grill for re-approval |
 
-## 硬约束
+## Hard constraints
 
-**不得静默换框。** 静默替换会让已批准契约失去归属，与"locked 不得静默替换"同源。重拍后必须把新快照交回调用方重走守护门，因为框变了、拍板前提也变了。
+Never reframe silently. Silent replacement orphans approved contracts — same root as "locked never silently replaced". After re-shoot, hand the new snapshot back to the caller for the guard gate: the frame changed, so did the decision premises.
 
-已锁定项不因换框自动解锁；要解锁须经有权者明确批准，写入声明。
+Locked items never auto-unlock. Unlocking needs explicit authority approval, written into the declaration.
 
-**锁定项被新事实推翻**：暂停该部分、说明影响、等有权者重批，不静默替换。剪掉的分支连同理由留痕；复活（如 QueryBean 换 SyncQuery）须回原分叉点重批，不在链上打补丁。
+Locked item overturned by new facts: pause that part, state impact, wait for re-approval — never silent. Pruned branches keep their reason. Revival (e.g. QueryBean → SyncQuery) re-approves at the original fork, never by patching downstream.

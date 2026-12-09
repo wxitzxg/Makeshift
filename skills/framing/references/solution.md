@@ -1,45 +1,47 @@
-# 方案设计 · 取景指南
+# solution · framing guide
 
-取景用：以 scene=solution 取景，优先把方案分歧框进来；已批准需求放框外保护带，不重新裁决；新证据推翻需求前提时，另列需求分歧并升级。不替 grill 建树或剪枝。
+Frame with scene=solution: solution forks in-frame; approved requirements stay out, not re-adjudicated; new evidence overturning requirement premises → list a requirement fork and escalate. Never build trees or prune.
 
-## ① 识别信号
+## ① Signals
 
-命中任一即疑似方案（目标清楚，只剩代码路径）：
-- 已有批准的规格/明确改造目标，请求是"怎么实现""用哪种方式落地"。
-- 讨论的是模块怎么分、接口怎么定、数据怎么流，而不是"做什么""为什么做"。
-- 不是目标本身不清（→ 需求），不是嵌入现有结构的加改（→ 增量），不是行为已偏离（→ 缺陷）。
+Any hit → likely solution (goal clear, code path remains):
 
-## ② 该查什么事实
+- Approved spec / explicit change target; ask is "how to implement", "which way".
+- Talk is module split, interface design, data flow — not "what" or "why".
+- Not goal-unclear (→ requirement), not embed-and-extend (→ increment), not deviated (→ defect).
 
-让 investigate 补这些会改变定性的事实：
-- **现状技术约束**：目标模块现有的调用链、数据流、关键类型、错误处理惯例。
-- **可复用件**：现有模块/接口/工具里能直接承载目标的有哪些。
-- **备选路径**：达到目标的可行技术路线有几条，各自的结构代价。
-- **测试 seam**：哪里能插验证点；迁移与回退的现实约束。
+## ② Facts to seek
 
-## ③ 拆图聚焦方向
+- **Current constraints**: target modules' call chains, data flow, key types, error-handling conventions.
+- **Reusable parts**: existing modules / interfaces / utils that can carry the goal.
+- **Route options**: viable technical routes and their structural costs.
+- **Test seams**: where verification points fit; migration and rollback constraints.
 
-方案取景下优先检查三处（拆图提示，非盘问清单）：
-- **路线 A vs 路线 B**：多条实现路径，选哪条？各自的结构代价与风险是什么？
-- **模块/接口边界**：职责怎么切、接口怎么定，才能让执行者不必再做跨模块承重决策？
-- **迁移/回退**：从现状到目标怎么走，出错怎么退？
+## ③ Map focus
 
-每项分歧写独立 goal：`消除"<该处分歧>"的不确定性`，带调查依据指向现状技术约束；scope 圈定涉及的模块与接口。方案分歧收敛且代码形态需定稿时交 shape，shape 不再访谈。
+Three priorities (hints, not interview lists):
 
-## ④ 框外：不变量与典型显式排除
+- **Route A vs B**: multiple paths — which? Structural costs and risks each?
+- **Module / interface boundaries**: how to cut duties and define interfaces so implementers make no cross-module load-bearing decisions?
+- **Migration / rollback**: path from current to target; how to retreat on failure?
 
-**不变量（禁改）**：
-- 已批准的目标/范围、既有接口承诺、不在本轮路径内的模块行为——保留且不许动；被改动＝越界，停下重批。
-- 不借方案设计重新盘问已决需求；新证据若推翻前提，显式声明换框（回需求机位），不静默改写目标。
+Each fork gets its own goal, facts pointing at current constraints; scope bounds modules and interfaces. Forks converged + code form needs finalizing → hand to shape. Shape never re-interviews.
 
-**典型显式排除（本轮不展开，写明理由与后续归属）**：
-- 未决的迁移细节：留 shape 定稿，不在取景阶段裁决。
-- 本轮路径之外的模块：写明"不在本轮路径内"，不借机改。
+## ④ Out of frame
 
-## ⑤ 取景出口
+**Invariants (untouchable)**:
 
-满足以下才算定准、可交 grill：
-- scene=solution（机位＝目标已清、实现路径未定），且目标/范围已批准、不是"做什么还不清"（需求取景）或"嵌入现有结构"（增量取景）。
-- 框内地图优先列路径/边界分歧、各带景深；每项 goal 具体，不是"怎么设计比较好"这种泛话。
-- 框外保护带已写明；facts 含现状技术约束与备选路径，scope 圈定模块与接口。
-- 若路线 A vs B 本身承重且代价相当 → 标为待拍板项交调用方，不自主拍板。
+- Approved goals / scope, interface promises, module behavior outside this route — untouched. Touching = breach: stop, re-approve.
+- Never re-interrogate decided requirements. New evidence overturning premises → declare a reframe (back to requirement lens); never silently rewrite the goal.
+
+**Typical exclusions (reason + later home mandatory)**:
+
+- Undecided migration details → shape; not ruled during framing.
+- Modules outside this route: "not on this round's path", untouched.
+
+## ⑤ Exit
+
+- scene=solution (goal clear, path undecided), goal / scope approved, and not goal-unclear (requirement) or embed (increment).
+- Map leads with route / boundary forks, each with depth; goals concrete — never "what's a good design".
+- Bands written; facts cover constraints and route options; scope bounds modules and interfaces.
+- Route A vs B load-bearing with comparable costs → mark for caller decision. Don't decide.

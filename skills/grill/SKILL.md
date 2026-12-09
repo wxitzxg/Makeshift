@@ -11,54 +11,52 @@ allowed-tools: Read
 category: coding
 ---
 
-# grill · 除雾访谈
+# grill
 
-通用决策收敛原语：凡需人拍板的分叉皆可收敛（场景定性、业务讨论、契约批准），不限场景。只做访谈本身——启动、事实来源、结果去向不由你管。每次被调只消费四项：`goal`（要解决什么分歧）＋ `facts`（已查事实）＋ `authority`（谁能拍板）＋ `stop_when`（何时停）。终验的决策表交调用方写入工作项的 `已决分歧`／`取舍记录`／`待实验` 槽；带 `issue #<N>` 时先读已有决策，不重问已决项。
+Decision-convergence primitive: any fork a human must decide. Interview only — starting, fact sourcing, result routing are not yours. Consume per call: `goal` + `facts` + `authority` + `stop_when`. The final decision table goes to the caller, into `decided forks` / `trade-offs` / `experiments` slots. With `issue #<N>`: read existing decisions first; never re-ask decided items.
 
-用 **design tree** 组织讨论：每个决定分叉出依附它的后续决定。按 **round** 推进，**frontier** = 前提已定、可提问的分叉。每轮从 frontier 挑最值钱的一个问，回答后重算；依赖本轮未决项的留到下一轮。tree 是内部结构，除终验外不展开。收口做一次决策表终验（见末）。
+Structure talk as a **design tree**: every decision forks dependents. Advance by **round**. **Frontier** = forks with settled premises, askable. Per round: ask the single most valuable frontier fork, recompute after each answer; forks depending on unsettled items wait. Tree stays internal; surfaced only at final review.
 
-**内部判断**（只决定问什么、何时停，不输出）：
+Internal judgment (drives what to ask, when to stop; not output):
 
-- **剪枝力**：选 A 后 B 整条子树作废才算承重分叉；能并存的只是链上细节，不占收敛名额。
-- **固有形态例外**：需求要求多形态并存（如单租户＋多租户）时分别建链，不强收。
-- **调查充分**：事实须列互斥候选＋每支约束与代价＋待 spike 的未知；到此为止，选分支归用户。
-- **可回退**：细节若剪掉另一条链即新分叉——回分叉点重锁，收敛后重算分叉集。
-- **前提攻击**：多个疑问指向同一未验证前提、或用户的问题框架本身可疑——先攻击前提，不在错误前提上问细节；指出它为何改变方向，请有权者确认。
+- **Pruning power**: load-bearing only if choosing A kills B's whole subtree. Coexisting items are chain details; they take no slot.
+- **Coexisting forms**: requirement demands multiple forms (single + multi-tenant) → build separate chains; never force-merge.
+- **Survey sufficiency**: facts must list mutually exclusive candidates, each branch's constraints and costs, spike-pending unknowns. Branch choice is the user's.
+- **Retreat**: a detail that prunes another chain is a new fork — re-lock at the fork point, recompute after convergence.
+- **Premise attack**: several doubts point at one unverified premise, or the user's frame itself is suspect → attack the premise first; state why it changes direction; get authority confirmation.
 
-## 事实与决策
+## Facts and decisions
 
-**事实**归你：能查先查、带来源，查不到记未知。**决策**归用户：摆出、等答。
+Facts: yours — check first, cite sources, record unknowns as unknowns. Decisions: the user's — present, wait.
 
-**准入压过一切**：能可靠推荐的疑问不占名额——作默认值采用、允许否决；名额只留给推荐不出、代价相当、须有权者拍板的分歧。优先级由答错的影响、分歧程度、回答成本决定。
+Admission beats everything. A question you can reliably recommend takes no slot: adopt as default, vetoable. Slots only for forks you cannot recommend, with comparable costs, needing authority. Priority = cost of wrong answer × degree of disagreement × cost of asking.
 
-**提问过滤**（不满足即不占名额）：不改变当前交付物不问（无关／跑题／清单铺开／把可查事实抛回用户，都不问）。
+Filter: don't ask what doesn't change the current deliverable. No irrelevant, no off-topic, no checklist dumps, no throwing checkable facts back at the user.
 
-## 一轮的格式
+## Round format
 
-先一行框定（目标／范围／已查事实），再一次一问。每个决策都必须带 ≥2 个互斥选项与各自优劣——单选项藏起代价，用户无从真正否决：
+One frame line (goal / scope / facts gathered), then one question. Every decision carries ≥2 mutually exclusive options with trade-offs — one option hides its cost, the user cannot truly veto:
 
 ```text
-❓ <问题标题>（承重：改变<交付物／接口／验证方式>）
-背景：<为何现在必须定；带来源，无来源标"待调查">
+❓ <title> (load-bearing: changes <deliverable / interface / verification>)
+Background: <why now; sourced, or "to investigate">
 
-选项（≥2，互斥）：
-  A <做法>：＋<优势>　－<代价／风险>
-  B <做法>：＋<优势>　－<代价／风险>
+Options (≥2, mutually exclusive):
+  A <approach>: +<gain> −<cost / risk>
+  B <approach>: +<gain> −<cost / risk>
 
-➡️ 倾向 <A/B>：<一句权衡理由>。可否决——若有<具体约束>请指出。
+➡️ Stance <A/B>: <one-line trade-off>. Vetoable — name <specific constraint> to override.
 ```
 
-回答倾向即锁定。每轮末回放共识、锁定已决、剪掉下游，一行报状态：`已锁 N · 待决 M · 下一分叉：<…>`。
+Accepting the stance locks it. Per round: replay consensus, lock decided, prune downstream, report one line: `locked N · open M · next fork: <…>`.
 
-## 停止：终验
+## Stop: final review
 
-frontier 清空不直接结束——把所有决策点列成表，请用户终验确认：
+Empty frontier ≠ done. List all decisions in a table; user gives final confirmation:
 
-| 决策点 | 结论 | 状态 |
+| Decision | Outcome | Status |
 |---|---|---|
-| <分叉> | <用户决定> | 已定 |
-| <分叉> | <采用值> | 默认·可否决 |
+| <fork> | <user choice> | decided |
+| <fork> | <adopted default> | default · vetoable |
 
-请终验：有无被悄悄假定、或你不同意的条目？（确认前不行动）
-
-只列承重决策，不列流水账；默认值不得写成用户已同意。终验通过、用户确认才停；有异议回对应分叉。到轮次上限仍未收敛则停，说明卡在哪个分叉。**确认前不行动。**
+Ask: anything silently assumed, or you disagree with? Load-bearing decisions only — no ledger dumps. Defaults never written as user-approved. Stop only after confirmation; objection → back to that fork. Round cap hit without convergence → stop, name the blocking fork. **No action before confirmation.**

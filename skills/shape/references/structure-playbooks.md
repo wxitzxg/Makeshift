@@ -1,21 +1,21 @@
-# 结构定稿 · 三条子路径
+# Structure finalization · three paths
 
-按本文件选一条子路径定稿。取景见 `framing/references/structure.md`，本文件只管已决方案怎么落成契约。
+Pick one path to finalize. Framing lives in `framing/references/structure.md`; this file only lands decided solutions into contracts.
 
-## 架构设计
+## Architecture design
 
-输入：业务驱动、质量场景、系统约束。
-定稿检查点：敏感点已识别、权衡已记录、原型或架构评估有证据。
-产物：Architecture Contract——质量场景、结构决策、不变量、兼容、共存、迁移、回退、取舍。
+In: business drivers, quality scenarios, system constraints.
+Checkpoints: sensitive spots identified; trade-offs recorded; prototype or architecture evaluation evidenced.
+Out: Architecture Contract — quality scenarios, structural decisions, invariants, compatibility, coexistence, migration, rollback, trade-offs.
 
-## 行为保持重构
+## Behavior-preserving refactor
 
-输入：当前行为、不变量、热点与结构目标。
-定稿检查点：表征测试或行为对照基线齐备、切片小步可回退、可观察行为列保护带且未被越界。
-产物：Change Contract，验收逻辑不与另两条子路径共用。
+In: current behavior, invariants, hotspots, structural goals.
+Checkpoints: characterization tests or behavior baseline present; sliceable small steps with rollback; observable behavior in guard bands, intact.
+Out: Change Contract. Acceptance logic not shared with the other two paths.
 
-## 老系统演进
+## Legacy evolution
 
-输入：目标结果、seam、数据与运行依赖。
-定稿检查点：共存、灰度、迁移、回退与退役各有证据与触发条件。
-产物：Change Contract ＋ 迁移/回退 runbook。
+In: target outcome, seams, data and runtime dependencies.
+Checkpoints: coexistence, rollout, migration, rollback, retirement — each evidenced with triggers.
+Out: Change Contract + migration/rollback runbook.

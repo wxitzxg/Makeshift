@@ -1,54 +1,54 @@
-# 结构与演进 · 取景指南
+# structure · framing guide
 
-取景用：以 scene=structure 取景，把"行为不变、改善质量属性或结构"框进来，把可观察行为留在框外保护带。不替 grill 盘问分叉、建树或剪枝。
+Frame with scene=structure: "behavior unchanged, quality or structure improved" in-frame; observable behavior stays out. Never interview, build trees, or prune.
 
-## ① 识别信号
+## ① Signals
 
-命中任一即应取结构机位（目标是质量属性，不是新功能）：
-- 原话谈"重构／用设计模式改造／提高扩展性／提高可维护性／消除重复／降低耦合／拆分职责"。
-- 有明确的质量诉求，但**不要求改变外部可观察行为**——"这段 if-else 换成策略模式，行为不变"。
-- 依赖、边界、模块职责或迁移方式不满足目标；架构设计、行为保持重构、老系统演进都属此机位。
-- 不是加改功能（→ 增量），不是目标本身不清（→ 需求），不是行为已偏离预期（→ 缺陷），不是目标已定只缺一条实现路径（→ 方案）。
-- 若同时要求改变可观察行为 → 不是纯重构，改取增量或老系统演进机位，不要把功能变更藏在重构里。
+Any hit → structure lens (target is a quality attribute, not a feature):
 
-## ② 该查什么事实（补光）
+- Wording: "refactor / apply design patterns / extensibility / maintainability / remove duplication / decouple / split duties".
+- Clear quality ask, **without changing external observable behavior** — "swap this if-else for strategy, behavior unchanged".
+- Dependencies, boundaries, module duties, or migration fall short of the goal. Architecture design, behavior-preserving refactor, legacy evolution all live here.
+- Not feature add/change (→ increment), not goal-unclear (→ requirement), not deviated (→ defect), not goal-set-path-missing (→ solution).
+- Observable behavior must also change → not pure refactor. Switch to increment or legacy evolution. Never hide feature changes inside refactoring.
 
-让 investigate 补这些会改变取景的事实：
-- **现状结构**：模块/类职责、调用链、数据流、依赖方向、重复与热点。
-- **不变量**：哪些可观察行为必须不变——接口契约、返回语义、边界与异常行为、并发与时序。
-- **质量判据**：本轮到底优化哪个属性，怎样算改善（新增变体是否少改核心、圈复杂度/重复率、依赖方向、可测性）。
-- **验证 seam**：有无表征测试、行为对照、快照或可信基线；没有就先补，不靠"看着更清晰"。
-- **迁移与回退**：能否小步切片、如何共存、如何回退、公共接口是否允许动。
+## ② Facts to seek
 
-## ③ 拆图聚焦方向
+- **Current structure**: module / class duties, call chains, data flow, dependency direction, duplication, hotspots.
+- **Invariants**: which observable behaviors must hold — interface contracts, return semantics, edge / error behavior, concurrency and timing.
+- **Quality criteria**: which attribute this round optimizes, what counts as better (fewer core edits per new variant, complexity / duplication, dependency direction, testability).
+- **Verification seams**: characterization tests, behavior diffs, snapshots, trusted baselines. Missing → add first; never "looks cleaner".
+- **Migration & rollback**: sliceable steps, coexistence, rollback, whether public interfaces may move.
 
-结构机位下框内优先检查四类分歧（拆图提示，非盘问清单）：
-- **质量目标分歧**：扩展性 vs 可维护性 vs 可测性 vs 性能——多个目标常冲突，谁优先、到什么程度算成。
-- **行为保持边界分歧**：严格行为不变（纯重构）vs 允许调整内部接口/模块边界（设计改进/redesign）；后者必须显式列出允许变更清单。
-- **结构方案分歧**：引入策略/模板方法/依赖倒置 vs 只做提取方法+搬移；各自的迁移代价、影响面与**过度设计风险**（为模式而模式）。
-- **验证证据分歧**：什么证据算"行为没变"；质量属性如何可观测；小步切片的验收点在哪。
+## ③ Map focus
 
-每项分歧写独立 goal：`消除"<该处分歧>"的不确定性`，带调查依据指向现状结构与不变量；scope 圈定涉及的模块、接口与切片范围。四类同图共存、各带景深，由同一 grill 入口逐轮对焦，不是先问完质量目标再补方案。
+Four fork classes (hints, not interview lists):
 
-## ④ 框外：不变量与典型显式排除
+- **Quality goals**: extensibility vs maintainability vs testability vs performance — conflicts, priority, what counts as done.
+- **Behavior-preservation boundary**: strict behavior-freeze (pure refactor) vs allowed internal interface / boundary changes (redesign); the latter needs an explicit allowed-change list.
+- **Structure route**: strategy / template method / dependency inversion vs extract-and-move; each's migration cost, blast radius, **over-engineering risk** (patterns for patterns' sake).
+- **Verification evidence**: what proves "behavior unchanged"; how quality attributes are observable; slice acceptance points.
 
-结构机位的框外是命门，必须显式写出，不能只在心里默认。
+Each fork gets its own goal, facts pointing at structure and invariants; scope bounds modules, interfaces, slice range. Four classes share one map, depth-ordered, one grill entry — never "quality goals first, then route".
 
-**不变量（禁改）**：
-- **可观察行为**：接口契约、返回语义、边界/异常行为、并发与时序——保留且不许动；被改动＝越界，停下重批。
-- **已锁定项**：已批准的需求目标、公共接口承诺、已决方案，不借重构重新裁决。
-- 若确需改变可观察行为，须经有权者批准并写入"允许变更清单"，否则一律按越界处理。
+## ④ Out of frame — the lifeline. Write it; never just assume it.
 
-**典型显式排除（本轮不展开，写明理由与后续归属）**：
-- 顺手修 Bug／顺手改功能：另取缺陷／增量机位、另立工作项。
-- 非本轮质量属性的优化：目标优先级未定，本轮不展开。
-- 未决分歧：写明理由与归属，不硬塞进框内。
+**Invariants (untouchable)**:
 
-## ⑤ 取景出口
+- **Observable behavior**: interface contracts, return semantics, edge / error behavior, concurrency and timing — untouched. Touching = breach: stop, re-approve.
+- **Locked items**: approved goals, public interface promises, decided solutions — never re-adjudicated via refactor.
+- Observable behavior must change → authority approval + written allowed-change list, else breach.
 
-满足以下才算定准、可交 grill：
-- scene=structure（机位＝质量属性／结构目标），且已声明本轮是行为保持重构还是设计改进。
-- 框内四类分歧按事实同图列出、各带优先级；每项 goal 具体，不是"怎么设计比较好"这种泛话。
-- 框外保护带已写明，含可观察行为清单与验证证据方式；facts 含现状结构、不变量、质量判据、验证 seam。
-- 方案类分歧收敛、代码形态要定稿时才交 shape；shape 固化实现契约与验证缝，不再访谈。
-- 若"行为保持 vs 允许变更"或质量目标优先级本身承重且代价相当 → 标为待拍板项交调用方，不自主拍板。
+**Typical exclusions (reason + later home mandatory)**:
+
+- Drive-by bug fixes / features → separate defect / increment lens, separate work item.
+- Optimizing other quality attributes: priority unset, not this round.
+- Undecided forks: state reason and home; never stuffed in-frame.
+
+## ⑤ Exit
+
+- scene=structure (quality / structure goal), and this round declared behavior-preserving refactor or redesign.
+- Four fork classes on one fact-backed map, each with priority; goals concrete — never "what's a good design".
+- Bands written, including observable-behavior list and evidence method; facts cover structure, invariants, criteria, seams.
+- Solution forks converged + code form needs finalizing → shape; shape lands contract and seams, no re-interview.
+- "Behavior-freeze vs allowed change" or quality priorities load-bearing with comparable costs → mark for caller decision. Don't decide.

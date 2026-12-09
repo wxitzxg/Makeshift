@@ -1,48 +1,50 @@
-# 缺陷诊断 · 取景指南
+# defect · framing guide
 
-取景用：以 scene=defect 取景，优先把根因分歧框进来；由根因证据决定是否另列需求或方案分歧。不替 grill 建树或剪枝。诊断取证是 diagnose 的活，你负责框定"该往哪类根因查"。
+Frame with scene=defect: root-cause forks in-frame; root-cause evidence decides whether requirement or solution forks join. Never build trees or prune. Evidence gathering is diagnose's job; you bound "which root-cause class to search".
 
-## ① 识别信号
+## ① Signals
 
-命中任一即疑似缺陷（实际行为偏离预期）：
-- 报错、错误结果、性能退化、复发问题——"这里不对""又坏了""怎么变成…"。
-- 有明确的预期行为做对照，现状与之不符。
-- 不是从零建（→ 需求），不是加改功能（→ 增量），不是目标清楚只定路径（→ 方案）。
-- 若只是技术可行性未知、无"偏离预期" → 先做受控研究/实验，不算缺陷。
+Any hit → likely defect (actual behavior deviates from expectation):
 
-## ② 该查什么事实
+- Errors, wrong results, regressions, recurrence — "this is wrong", "broken again", "why is it now…".
+- Clear expected behavior to compare against; reality doesn't match.
+- Not from scratch (→ requirement), not add/change (→ increment), not path-only (→ solution).
+- Only technical feasibility unknown, no deviation → controlled experiment first. Not a defect.
 
-让 investigate 补这些会改变定性的事实：
-- **预期依据**：正确行为该是什么样，依据是什么（规格/旧版本/用户预期）。
-- **原始症状反馈信号**：报错原文、错误结果、复现步骤、发生条件。
-- **复现最小化**：能否稳定复现，最小触发条件是什么。
-- **竞争假设**：可能根因有几类，各自的支持/反证。
+## ② Facts to seek
 
-## ③ 拆图聚焦方向
+- **Expectation basis**: what correct behavior is, per what — spec, old version, user expectation.
+- **Raw symptom signals**: error text, wrong output, repro steps, occurrence conditions.
+- **Minimal repro**: stable reproduction, minimal trigger.
+- **Competing hypotheses**: root-cause classes, each with supporting / counter evidence.
 
-缺陷取景下优先检查"根因归哪类"——这决定后续整条路线（拆图提示，非盘问清单）：
-- **局部实现错误**：某处代码写错 → 小范围修复与回归（不借 Bug 顺手大重构）。
-- **需求理解错误**：对目标的理错了 → 回需求探索修目标契约（不伪装成"原 Bug 修复"）。
-- **结构设计缺陷**：结构本身促成 → 回架构/重构讨论（不在调用点不断加特例补丁）。
-- **环境/数据/外部依赖**：外部因素 → 修环境/数据/交互契约（不无依据改业务代码）。
-- **暂无法复现**：证据缺口 → 先补环境/日志/授权观测（不把无法复现当不存在）。
+## ③ Map focus
 
-根因分歧的 goal 写法：`消除"根因归属"<某类>的不确定性`，带调查依据指向预期与症状；scope 圈定复现范围与涉及模块。不预设修复方案；根因显示需改目标或结构时，再列对应需求／方案分歧。
+Prioritize "which root-cause class" — it decides the whole route (hints, not interview lists):
 
-## ④ 框外：不变量与典型显式排除
+- **Local implementation bug**: wrong code → small fix + regression. No drive-by refactoring.
+- **Requirement misunderstanding**: goal misread → back to requirement lens to fix the goal contract. Never disguised as "bug fix".
+- **Structural design flaw**: structure invites the bug → back to architecture / refactor talk. No special-case patches at call sites.
+- **Environment / data / external**: external factor → fix environment, data, or interaction contract. No blind business-code changes.
+- **Not reproducible**: evidence gap → gather environment, logs, authorized observation first. Never treat non-reproducible as nonexistent.
 
-**不变量（禁改）**：
-- 与缺陷无关的行为、已批准的需求目标、非根因相关的模块——保留且不许动；被改动＝越界，停下重批。
+Root-cause fork goal: `remove the uncertainty of "root cause is <class>"`, facts pointing at expectation and symptom; scope bounds repro range and modules. Never pre-select a fix. Root cause demanding goal / structure changes → list the corresponding requirement / solution fork.
 
-**典型显式排除（本轮不展开，写明理由与后续归属）**：
-- 顺手加功能／顺手大重构：非根因相关，另取机位、另立工作项。
-- 证据不足时的猜测性修复：先补观测，不猜。
-- 无法复现的证据缺口：本轮不伪装成"不存在"，交 diagnose 继续取证。
+## ④ Out of frame
 
-## ⑤ 取景出口
+**Invariants (untouchable)**:
 
-满足以下才算定准、可交 grill／diagnose：
-- scene=defect（机位＝实际行为为何偏离预期），且有明确的预期—现状偏离，不是"还没做"或"想加个功能"。
-- 框内地图优先列根因归属分歧、各带景深；每项 goal 具体，不是"这 Bug 怎么修"这种跳步话（先定性根因，再谈修复）。
-- 框外保护带已写明；facts 含预期依据、原始症状、复现条件；scope 圈定复现范围。
-- 若根因归属本身承重且跨多类、代价相当 → 标为待拍板项交调用方，不自主拍板。
+- Behavior unrelated to the defect, approved goals, modules unrelated to the root cause — untouched. Touching = breach: stop, re-approve.
+
+**Typical exclusions (reason + later home mandatory)**:
+
+- Drive-by features / big refactors → separate lens, separate work item.
+- Guessy fixes on thin evidence: observe first, never guess.
+- Non-reproducible gaps: never disguised as "doesn't exist"; hand to diagnose for evidence.
+
+## ⑤ Exit
+
+- scene=defect (why actual deviates), with a clear expectation-vs-actual gap; not "not built yet", not "want a feature".
+- Map leads with root-cause forks, each with depth; goals concrete — never "how to fix this bug" (classify the cause first, fix later).
+- Bands written; facts cover expectation basis, raw symptoms, repro conditions; scope bounds repro range.
+- Root-cause class load-bearing, cross-class, costs comparable → mark for caller decision. Don't decide.

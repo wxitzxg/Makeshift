@@ -11,49 +11,49 @@ allowed-tools: Read
 category: coding
 ---
 
-# shape · 定稿
+# shape
 
-**把已决方案写成可执行的形态，不重新讨论方案。** 输入带未决承重分歧→打回调用方，不自己问、不猜、不摆选项。批准归调用方，你只交契约。
+Write the decided solution into an executable form. Never re-discuss it. Undecided load-bearing fork → return to caller; no asking, no guessing, no options. Approval is the caller's; you ship the contract.
 
-## 吃什么 → 交什么
+## In → Out
 
-| 项 | 内容 |
+| Item | Content |
 |---|---|
-| 吃 | 已决分歧[]＋facts（会改变形态的事实）＋locked 清单＋scene＋`authority`（谁能拍板） |
-| 交 | 形态契约（下详）＋`verification_seams`；交调用方写入工作项结论层的 12 个形态槽，验证契约只供技术部分，不替用户接受剩余风险 |
-| 未决 | 输入含未决承重分歧→打回，说明卡在哪个分歧；不自行拍板 |
-| 无主 | `authority` 未定、或 `locked` 无来源→打回；零碎累积出的"已决项"无人拍过板不算已决 |
-| 续接 | 带 `issue #<N>` 时先读结论层已有槽位，只补空槽与待定稿项，不重写已锁定槽 |
+| In | decided forks[] + facts (form-changing) + locked list + scene + `authority` |
+| Out | shape contract (below) + `verification_seams` → caller writes the 12 form slots. Verification contract: technical part only; never accept residual risk for the user |
+| Undecided | load-bearing fork open → return, name it. Never decide yourself |
+| Ownerless | `authority` unset or `locked` unsourced → return. Accumulated "decided" items nobody approved are not decided |
+| Resume | with `issue #<N>`: read existing slots; fill empty and pending ones, never rewrite locked slots |
 
-## 工作流：照序做
+## Workflow
 
-1. 验输入：未决承重分歧→打回；已决分歧、facts、locked、authority 齐备才继续。
-2. 定形态：按子路径读 `references/structure-playbooks.md` 对应节（架构设计／行为保持重构／老系统演进），把已决方案落成模块职责、调用链、接口、数据流。备选只在契约里留取舍记录，不重新摆给用户选。
-3. 划边界：逐项标 locked／可自主／待实验／暂不接受；locked 写明来源，重批条件写清但不自行触发。
-4. 定验证缝：`verification_seams`＋oracle，够执行者验证即可。
-5. 自查：执行者能否直接动手、无需再做跨模块承重决定？否→回第 2 步。
-6. 交契约。
+1. Validate input: undecided fork → return. Decided forks + facts + locked + authority present → continue.
+2. Shape: read the matching section of `references/structure-playbooks.md` (architecture / behavior-preserving refactor / legacy evolution); land the solution as module duties, call chains, interfaces, data flow. Alternatives get trade-off records only — never re-offered for choice.
+3. Bound: mark every item locked / autonomous / experimental / rejected. Locked sourced. Re-review conditions written, never self-triggered.
+4. Seams: `verification_seams` + oracle, sufficient for the implementer to verify.
+5. Self-check: can the implementer start directly, with no cross-module load-bearing decision left? No → step 2.
+6. Ship the contract.
 
-## 形态契约（产物格式）
+## Shape contract (output)
 
 ```text
-scene：<…>｜已决分歧：<…>（来源）
-模块/文件职责：<…>
-调用链＋接口：<…>
-数据流：<…>
-locked：<约束｜来源｜改需重批>
-可自主：<范围｜无需再问>
-待实验：<假设｜成功/失败判据>
-暂不接受：<风险｜理由>
-重批条件：<触发｜归谁批>
-verification_seams：<缝｜oracle｜覆盖什么>
-取舍记录：<备选｜为何不选>
+scene: <…> | decided forks: <…> (source)
+module/file duties: <…>
+call chains + interfaces: <…>
+data flow: <…>
+locked: <constraint | source | change needs re-approval>
+autonomous: <scope | no further asking>
+experimental: <hypothesis | success/fail criteria>
+rejected: <risk | reason>
+re-review: <trigger | approver>
+verification_seams: <seam | oracle | covers>
+trade-offs: <alternative | why not>
 ```
 
-## 边界
+## Boundaries
 
-不摆选项、不改目标（归 grill＋有权者）、不排期、不编码、不解锁 locked、不宣布验收。验证契约由调用方组织，你只供 seams 与 oracle。
+No options. No goal changes — grill + authority's. No scheduling, no coding, no unlocking locked, no declaring acceptance. The caller organizes the verification contract; you supply seams and oracle.
 
-## 停止
+## Stop
 
-契约能让执行者直接动手、seams 可执行、locked 有来源才交；批准归调用方，交契约即停，不做终验。
+Ship only when the implementer can start directly, seams are executable, locked is sourced. Hand contract, stop. Approval and final review are the caller's.

@@ -1,38 +1,36 @@
-# 划框 · 判据
+# Draw the frame · rules
 
-按本文件判景里每项，产出三栏框表。
+Judge each scene item by this file; produce three columns.
 
-## 判据全文
+Frame = decision closure + invariant boundary. Split the scene into three **mutually exclusive, exhaustive** regions. Each has admission rules, verified item by item — not by gut listing.
 
-框 = 决策闭包 ＋ 不变量边界。把景切成三块**互斥且穷尽**的区域；每块有准入门槛，逐项验真／验伪，不靠主观列举。
+For each candidate, you judge — no user, no grill. Any hit → in-frame:
 
-对景里每个候选项，**你自己判**——不问用户、不调 grill——命中任一条就进框内：
+- **Forks**: undecided, it will fork or force rework later;
+- **Changes contract**: decided, it changes locked / observable behavior / external interfaces;
+- **No default**: no reversible, cheap, instantly-fixable default exists.
 
-- **会分叉**：不定它，后续会分叉或返工；
-- **改契约**：定了它，会改 locked／可观察行为／外部接口；
-- **无默认值**：它没有一个可逆、低代价、错了能立刻改的默认值。
+None hit → adopt a default and declare it, or list as exclusion.
 
-三条都不命中 → 采用默认值并声明，或列入显式排除。
-
-| 区域 | 进框判定 | 产物 |
+| Region | Admission | Output |
 |---|---|---|
-| 框内（决策闭包） | 上述三条命中任一 | 分歧＋goal＋scope＋命中哪条＋景深 |
-| 框外·不变量（禁改） | 来源是已批准契约／可观察行为／接口承诺——不是"本轮不想管"，是"谁都不能动" | 约束＋来源＋不得改动 |
-| 框外·显式排除（不展开） | 看到了但本轮不处理——写明理由与后续归属。与不变量的分界：**不变量是禁改，显式排除是本轮不展开、后续可能处理** | 事项＋理由＋后续归属 |
+| In-frame (decision closure) | any of the three | fork + goal + scope + rule hit + depth |
+| Out · invariants (no-touch) | source is approved contract / observable behavior / interface promise — not "we don't care", but "nobody may touch" | constraint + source + untouchable |
+| Out · exclusions (not this round) | seen but not handled now — reason and later home mandatory. Line vs invariants: invariants are untouchable; exclusions may return later | item + reason + later home |
 
-## 完备核对
+## Completeness
 
-`框内 ∪ 不变量 ∪ 显式排除 = 景`，且三者两两不重叠。景中任一项若不属于三块中的任何一块 → **孤儿项** → 划框未完成，不得交出快照。给"看到了但不处理"一个合法位置，是防腐化的结构性手段：否则 agent 要么硬塞进框内（地图膨胀、grill 发散），要么悄悄忽略（孤儿、无人认领）。三条准入判据同时是"框不膨胀"的闸门——逐项过一遍，绝大多数候选会因"有默认值／不影响契约／不剪枝"自动出框。
+`in-frame ∪ invariants ∪ exclusions = scene`, pairwise disjoint. Any item in no region → **orphan** → framing incomplete; no snapshot. Giving "seen but not handled" a legal slot is the anti-rot structure: without it, the agent either stuffs it in-frame (map bloat, grill diverges) or silently drops it (orphan, unowned). The three admission rules also gate frame bloat — item by item, most candidates exit on "has a default / touches no contract / prunes nothing".
 
-## 判例（apiBaseUrl，逐项验证无孤儿）
+## Worked example (apiBaseUrl, no orphans)
 
-- 要不要配置该项 → 会分叉命中 → 框内需求分歧；
-- 复用 AppConfigMount vs 新建链路 → 会分叉＋改契约命中 → 框内方案分歧；
-- 配置缩进风格 → 有可逆低代价默认 → 采用默认值并声明；
-- 默认地址行为 → 改契约命中 → 框外不变量，不许动。
+- Configure the item or not → forks → in-frame, requirement fork;
+- Reuse AppConfigMount vs new chain → forks + contract → in-frame, solution fork;
+- Config indentation style → reversible cheap default → adopt and declare;
+- Default address behavior → contract → out, invariant, untouchable.
 
-四项全部有位置，无孤儿。
+All four placed. No orphans.
 
-## 景深
+## Depth
 
-景深＝框内处理顺序（P0／P1／…），**不是范围大小**。它决定 grill 的逐轮次序，不改变框的范围。
+Depth = in-frame order (P0 / P1 / …), not frame size. It orders grill's rounds; it never widens the frame.

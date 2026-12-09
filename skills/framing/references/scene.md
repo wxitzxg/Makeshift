@@ -1,18 +1,18 @@
-# 选机位 · 路由
+# Pick the lens · routing
 
-按景里的**初始不确定性**选 `scene`——从哪个角度消除不确定性，不是给对象归类。按下表判，命中即取该机位，再读对应指南①段核对信号；细则在指南里，这里只做路由。
+Choose `scene` by the **initial uncertainty** in the scene — the angle to remove uncertainty, not object classification. First table hit wins; then check the guide's §1 signals. Details live in the guides; this file routes only.
 
-| 初始不确定性 | 机位 `scene` | 读哪份 |
+| Initial uncertainty | lens | read |
 |---|---|---|
-| 目标不清（做什么／为什么都没定，连"算成"都说不出） | requirement | `references/requirement.md` |
-| 已存在系统，请求是加／改／让它也支持 | increment | `references/increment.md` |
-| 目标已批准，只剩走哪条代码路径 | solution | `references/solution.md` |
-| 行为不变、只改质量属性（重构／耦合／扩展／迁移） | structure | `references/structure.md` |
-| 实际行为偏离预期（报错／错结果／复发） | defect | `references/defect.md` |
-| 都不命中：场景明确、低风险可逆的小改 | direct | 无指南，走最小契约 |
+| Goal unclear (what / why undecided; no definition of success) | requirement | `references/requirement.md` |
+| Existing system; ask is add / change / extend | increment | `references/increment.md` |
+| Goal approved; only the code path remains | solution | `references/solution.md` |
+| Behavior unchanged, quality target (refactor / coupling / extensibility / migration) | structure | `references/structure.md` |
+| Actual behavior deviates (errors / wrong results / recurrence) | defect | `references/defect.md` |
+| None hit: clear scene, low-risk reversible tweak | direct | no guide; minimal contract |
 
-## 判机位的三条约束
+## Three constraints
 
-- **首要非排他**：定的是主攻方向，不是关掉其他类。景里其他不确定性仍在，只是本轮不入镜；该记进框外显式排除的，别丢。
-- **同一对象换机位＝另一段工作**：同一段代码，从"行为偏离"看是缺陷、从"行为不变改结构"看是重构——两个机位两张框表，不许混成一次取景。换机位按 `references/reframing.md` 声明。
-- **事实先于机位**：拿不准时返回"需补光＋缺哪类事实"，由调用方调 investigate 补会改变定性的事实，别在真空里猜机位。补光后仍含糊、且机位本身承重（换机位则整框作废、代价相当）→ 标为待拍板项交调用方，不自己拍。
+- **Primary, not exclusive**: the lens is the main attack direction, not closing others. Other uncertainties stay in the scene, out of frame this round — record them as exclusions.
+- **Same object, new lens = new work**: the same code is a defect from "behavior deviates", a refactor from "behavior unchanged, structure change". Two lenses, two frame tables — never one framing. Lens switch → `references/reframing.md`.
+- **Facts before lens**: unsure → return "need light" naming the fact class; the caller fills via investigate. Still ambiguous after light, and the lens itself load-bearing (switching kills the whole frame, costs comparable) → mark for caller decision. Don't decide.
