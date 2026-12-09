@@ -1,10 +1,7 @@
 ---
 name: shape
-display_name: 形态定稿
 display_name_en: Shape
-description: "形态定稿：把已决方案固化成实现契约与 verification_seams，划 locked/可自主/待实验/暂不接受与重批条件；用户说'把方案定成可执行的形态'或 steer 委托时触发；不重新访谈、不替有权者拍板。"
-description_zh: "形态定稿：把已决方案固化成实现契约与 verification_seams，划 locked/可自主/待实验/暂不接受与重批条件；用户说'把方案定成可执行的形态'或 steer 委托时触发；不重新访谈、不替有权者拍板。"
-description_en: "Shape finalization: turn a decided solution into an implementation contract with verification seams, marking locked, autonomous, experimental and rejected slots plus re-review conditions; triggered by user request or steer delegation; no re-interviewing, no deciding on behalf of the authority."
+description: "Shape finalization: turn a decided solution into an implementation contract with verification seams, marking locked, autonomous, experimental and rejected slots plus re-review conditions; triggered by user request or steer delegation; no re-interviewing, no deciding on behalf of the authority."
 version: 1.0.0
 author: zhangxinguang
 allowed-tools: Read

@@ -1,10 +1,7 @@
 ---
 name: steer
-display_name: 掌舵
 display_name_en: Steer
-description: "掌舵编排：调 framing 取景产框快照（缺事实按缺口补光后重拍）→守护门→调 grill 逐轮收敛；用户以症状／需求／'帮我看看'起始时触发；不追问、建树、编码。"
-description_zh: "掌舵编排：调 framing 取景产框快照（缺事实按缺口补光后重拍）→守护门→调 grill 逐轮收敛；用户以症状／需求／'帮我看看'起始时触发；不追问、建树、编码。"
-description_en: "Orchestration: call framing to shoot a frame snapshot, fill fact gaps via investigate, then converge decisions round by round with grill; triggered by symptoms, requests or 'take a look'; no interviewing, no tree building, no coding."
+description: "Orchestration: call framing to shoot a frame snapshot, fill fact gaps via investigate, then converge decisions round by round with grill; triggered by symptoms, requests or 'take a look'; no interviewing, no tree building, no coding."
 version: 1.0.0
 author: zhangxinguang
 allowed-tools: Read

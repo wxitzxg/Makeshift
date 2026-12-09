@@ -1,10 +1,7 @@
 ---
 name: investigate
-display_name: 补光调查
 display_name_en: Investigate
-description: "补光调查：按缺口查代码/文档/历史/运行事实，每条带来源与可信度，查不到记未知；用户说'查一下''影响面多大''现状是什么'，或 steer 点名缺口时触发；不选路线、不访谈、不拍板。"
-description_zh: "补光调查：按缺口查代码/文档/历史/运行事实，每条带来源与可信度，查不到记未知；用户说'查一下''影响面多大''现状是什么'，或 steer 点名缺口时触发；不选路线、不访谈、不拍板。"
-description_en: "Fact-finding: investigate code, docs, history and runtime per named gaps; every fact carries source and confidence, unknowns are recorded not inferred; triggered by 'check it', 'how big is the blast radius' or a steer-named gap; no route choices, no interviewing, no decisions."
+description: "Fact-finding: investigate code, docs, history and runtime per named gaps; every fact carries source and confidence, unknowns are recorded not inferred; triggered by 'check it', 'how big is the blast radius' or a steer-named gap; no route choices, no interviewing, no decisions."
 version: 1.0.0
 author: zhangxinguang
 allowed-tools: Read, Grep, Glob

@@ -1,10 +1,7 @@
 ---
 name: grill
-display_name: 除雾访谈
 display_name_en: Grill
-description: "除雾访谈：逼出并解决承重分歧——一次一问、给选项与倾向、允许否决。用户想压力测试思考、消除不确定，或说 grill／grilling／interview／盘问／除雾／帮我理清楚时触发；不判场景、不批路线、不实施。"
-description_zh: "除雾访谈：逼出并解决承重分歧——一次一问、给选项与倾向、允许否决。用户想压力测试思考、消除不确定，或说 grill／grilling／interview／盘问／除雾／帮我理清楚时触发；不判场景、不批路线、不实施。"
-description_en: "Decision-convergence interview: surface and resolve load-bearing forks one question at a time, with mutually exclusive options, trade-offs and a stance; user may veto; does not classify scenarios, approve routes or implement."
+description: "Decision-convergence interview: surface and resolve load-bearing forks one question at a time, with mutually exclusive options, trade-offs and a stance; user may veto; does not classify scenarios, approve routes or implement."
 version: 1.0.0
 author: zhangxinguang
 allowed-tools: Read
