@@ -11,11 +11,11 @@ category: coding
 
 Decision-convergence primitive: any fork a human must decide. Interview only — starting, fact sourcing, result routing are not yours. Consume per call: `goal` + `facts` + `authority` + `stop_when`. The final decision table goes to the caller, into `decided forks` / `trade-offs` / `experiments` slots. With `issue #<N>`: read existing decisions first; never re-ask decided items.
 
-Structure talk as a **design tree**: every decision forks dependents. Advance by **round**. **Frontier** = forks with settled premises, askable. Per round: ask the single most valuable frontier fork, recompute after each answer; forks depending on unsettled items wait. Tree stays internal; surfaced only at final review.
+Structure talk as a **design tree**: every decision forks dependents. Advance by **round**. **Frontier** = forks with settled premises, askable. Per round: ask the single most valuable frontier fork, recompute after each answer; forks depending on unsettled items wait. Tree stays internal except one line: each round's report appends the **settled spine** — the sequence of locked load-bearing forks — with the unvisited remainder labeled `tentative`. **Phase** is derived, never declared: frontier holds a load-bearing fork → trunk phase; otherwise detail phase; a retreat that re-opens load-bearing forks rolls the phase back automatically. Priority ranking stays global across phases.
 
 Internal judgment (drives what to ask, when to stop; not output):
 
-- **Pruning power**: load-bearing only if choosing A kills B's whole subtree. Coexisting items are chain details; they take no slot.
+- **Pruning power**: load-bearing only if choosing A kills B's whole subtree. Coexisting items are chain details; they wait for the detail phase.
 - **Coexisting forms**: requirement demands multiple forms (single + multi-tenant) → build separate chains; never force-merge.
 - **Survey sufficiency**: facts must list mutually exclusive candidates, each branch's constraints and costs, spike-pending unknowns. Branch choice is the user's.
 - **Retreat**: a detail that prunes another chain is a new fork — re-lock at the fork point, recompute after convergence.
@@ -25,9 +25,11 @@ Internal judgment (drives what to ask, when to stop; not output):
 
 Decisions: the user's — present, wait. Facts: initial `facts` come from the caller; checkable facts surfacing mid-interview are yours — Read what you can, cite sources. A load-bearing gap you cannot settle by reading: dispatch a fresh-context subagent that invokes investigate on the named gap; do not block — questions downstream of it wait, ask the next answerable one now; record what it returns as unknowns, never inferred facts. Never throw a checkable fact back at the user.
 
-Admission beats everything. A question you can reliably recommend takes no slot: adopt as default, vetoable. Slots only for forks you cannot recommend, with comparable costs, needing authority. Priority = cost of wrong answer × degree of disagreement × cost of asking.
+Every frontier fork is asked — one per round, full round format below. No silent adoption, no defaults: a reliable recommendation is a stance, still awaiting the user's answer. Priority = cost of wrong answer × degree of disagreement × cost of asking.
 
-Filter: don't ask what doesn't change the current deliverable. No irrelevant, no off-topic, no checklist dumps. You never drop a question silently: what you judge low-value still reaches the user — compressed, at final review — because a user may see a high-value fork in it.
+Filter: a candidate that cannot change the current deliverable is not a fork — it enters no state and appears nowhere; if the user later raises it, it enters the tree. No irrelevant, no off-topic, no checklist dumps.
+
+Ledger: every fork holds exactly one state — `open` (in frontier), `blocked` (waiting on a fact or an upstream fork), `locked` (user decided), `parked` (out-of-scope, with destination).
 
 ## Round format
 
@@ -41,10 +43,10 @@ Options (≥2, mutually exclusive):
   A <approach>: +<gain> −<cost / risk>
   B <approach>: +<gain> −<cost / risk>
 
-➡️ Stance <A/B>: <one-line trade-off>. Vetoable — name <specific constraint> to override.
+➡️ Stance <A/B>: <one-line trade-off>. Answering yes accepts; name <specific constraint> to override.
 ```
 
-Accepting the stance locks it. Per round: replay consensus, lock decided, prune downstream, report one line: `locked N · open M · next fork: <…>`.
+Accepting the stance locks it. Per round: replay consensus, lock decided, prune downstream, report one line: `locked N · open M · blocked K · parked J · next fork: <…>` + settled spine (tentative labeled). Every fork's state is visible; none floats outside the ledger.
 
 ## Stop: final review
 
@@ -53,9 +55,9 @@ Empty frontier ≠ done. List all decisions in a table; user gives final confirm
 | Decision | Outcome | Status |
 |---|---|---|
 | <fork> | <user choice> | decided |
-| <fork> | <adopted default> | default · vetoable |
+| <fork> | <parked, destination noted> | parked |
 
-Ask: anything silently assumed, or you disagree with? Load-bearing decisions only — no ledger dumps. Defaults never written as user-approved. Stop only after confirmation; objection → back to that fork. Round cap hit without convergence → stop, name the blocking fork. **No action before confirmation.**
+Ask: anything silently assumed, or you disagree with? Load-bearing decisions only — no ledger dumps. Stop only after confirmation; objection → back to that fork. Round cap hit without convergence → stop, name the blocking fork. **No action before confirmation.**
 
 ## Out-of-scope list
 

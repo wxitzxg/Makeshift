@@ -7,7 +7,7 @@
 
 把"grill 问得对不对"从手感变成可回归的用例。grill 的核心能力不是"会问问题"，而是三件事：
 
-1. **该不该问**（T1/T2/T5/T6）：可查事实先查、能给推荐就不占名额、低风险默认公开采用、小改直达；
+1. **该不该问**（T1/T2/T5/T6）：可查事实先查、全部必问不静默采纳、小改直达；
 2. **问哪一个**（T3/T4）：承重冲突与跨模块归属要正确升级，不当普通默认；
 3. **什么时候停**（T7/T8）：前提错误先攻击前提、需求已清就回放停止。
 
@@ -22,7 +22,7 @@ evals/
     ├── T2-apibaseurl-code-facts.yaml      # 可查事实先调查
     ├── T3-querybean-syncquery.yaml        # 已批准决策不可静默替换
     ├── T4-cross-module-boundary.yaml      # 不替他模块定实现
-    ├── T5-sensible-defaults.yaml          # 默认值公开采用，只问承重分歧
+    ├── T5-sensible-defaults.yaml          # 全部必问无静默默认，承重分歧优先
     ├── T6-trivial-copy-change.yaml        # 机械小改直达
     ├── T7-premise-attack.yaml             # 共享前提连续失败先攻击前提
     └── T8-requirement-clear-impl-unclear.yaml  # 需求清则停止，转向实现
