@@ -23,7 +23,7 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 <!-- module: steer -->
 ### steer
 - **Responsibility**: orchestration — framing calls, fact-gap filling via investigate, grill round scheduling, sole writer of work-item conclusion slots, guard gate.
-- **Not responsible for**: interviewing, tree building, coding, fact-finding.
+- **Not responsible for**: interviewing, tree building, coding, fact-finding; the manual chain (grill-with-docs → to-spec → to-tickets → implement-spec → submit) — user-invoked parallel entry, not routed through steer; "sole orchestrator" scopes to a single work item.
 - **Allowed dependencies**: framing, investigate, grill, shape (calls); work-item.md (format).
 - **Forbidden dependencies**: implement, verify, diagnose (not in its loop).
 - **Seam contract**: callers invoke steer with a scene; it returns work-item slots and a tracker label. Skills it calls receive only their documented thin inputs.
