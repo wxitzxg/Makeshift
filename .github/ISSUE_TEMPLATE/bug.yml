@@ -1,0 +1,45 @@
+name: 缺陷报告
+description: 某个技能在真实会话中做错了事。一个 issue 只报一个缺陷。
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        简短为上，复现步骤放最前。引用权威设计文档（`docs/makeshift-development-system-v0.2.md`）或 baseline 时给出具体段落。
+  - type: input
+    id: skill
+    attributes:
+      label: 技能
+      description: 哪个技能，如 `steer`、`grill`。
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本或 commit
+      description: 对应的 commit SHA。很多缺陷可能已在 main 修复。
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 最小复现步骤，以及技能实际做了什么。贴出会话的相关片段。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+      description: 技能应该做什么。若权威文档或 SKILL.md 有对应规定，指出哪一段。
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 检查项
+      options:
+        - label: 本 issue 只涉及一个问题。
+          required: true
+        - label: 我已搜索开放和已关闭的 issue，确认没有重复。
+          required: true

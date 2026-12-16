@@ -1,0 +1,33 @@
+name: Close needs-info
+
+# 标了 needs-info 的 issue，14 天无回复自动关闭。
+# 只触碰带该标签的 issue，不会自行把任何 issue 标记为 stale。
+# 标签加上后追问；对方评论会移除 needs-info 并放回 needs-triage。
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/stale@v10
+        with:
+          only-issue-labels: needs-info
+          stale-issue-label: needs-info
+          days-before-issue-stale: -1
+          days-before-issue-close: 14
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          remove-issue-stale-when-updated: true
+          labels-to-add-when-unstale: needs-triage
+          close-issue-reason: not_planned
+          close-issue-message: >
+            14 天前已请补充信息，至今未收到回复，故关闭。
+            若能补充细节，评论即可重新打开。
