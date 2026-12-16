@@ -2,7 +2,7 @@
 name: steer
 display_name_en: Steer
 description: "Orchestration: call framing to shoot a frame snapshot, fill fact gaps via investigate, then converge decisions round by round with grill; triggered by symptoms, requests or 'take a look'; no interviewing, no tree building, no coding."
-version: 1.0.0
+version: 1.1.0
 author: zhangxinguang
 allowed-tools: Read
 category: coding
@@ -29,7 +29,7 @@ Framing decides what enters this round and what stays out untouched. Lock the ro
 | Action | Do | In → Out | Who |
 |---|---|---|---|
 | Frame | call framing for a frame snapshot | scene + facts (+ old snapshot) → snapshot / need-light + gaps | framing |
-| Fill light | only on framing-named gaps; filled → re-frame; never re-search on your own | scene + gaps → sourced facts[] | investigate |
+| Fill light | only on framing-named gaps; filled → re-frame; never re-search on your own | scene + gaps → sourced facts[] | investigate (steer and grill are both legitimate callers — grill dispatches you a fresh-context subagent mid-interview) |
 | Focus | converge one load-bearing fork per round | goal + facts + authority + stop_when → decision table | grill |
 | Record | sole writer: append evidence layer, write slots | artifacts → two-layer work item | you; format in `references/work-item.md` |
 
@@ -39,6 +39,7 @@ Framing decides what enters this round and what stays out untouched. Lock the ro
 2. Frame: call framing (first shot: scene + facts; re-shoot: old snapshot + new facts). "Need light" → step 3. Snapshot → step 4.
 3. Fill light: call investigate per named gap. Filled → step 2. Blocked → stop, say where.
 4. Guard gate: direct or grill (below).
+   - **Baseline gate**: before the first Focus round, name the one module or slice this round's design tree may grow inside and record it on the work item. A round that names no boundary is exempt. When one is named, read `docs/architecture/baseline.md` first: the module's responsibilities, not-responsible-for, allowed and forbidden dependencies, seam contract, and the global red lines. Baseline missing → stop, say the gate blocks; never proceed on a verbal reconstruction. While grill runs, check each returning decision table against that entry and the red lines; an out-of-boundary decision is not locked — it goes back as undecided with its destination (caller routing or user-parked, per grill's out-of-scope list).
 5. Fill slots: `facts` ← evidence layer; `scene` / `locked` / `exclusions` ← snapshot. Each slot carries status + evidence id.
 6. Focus: grill round by round (`scene` compiles into goal). Missing facts → fill light, re-frame. New facts overturn the lens → re-frame, re-run guard gate. Solution converged → hand to shape.
 7. Close: guard bands intact, re-shoot diffs declared, contract confirmed by authority. Then advance tracker label to `ready-for-agent`.

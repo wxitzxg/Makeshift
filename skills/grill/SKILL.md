@@ -2,9 +2,8 @@
 name: grill
 display_name_en: Grill
 description: "Decision-convergence interview: surface and resolve load-bearing forks one question at a time, with mutually exclusive options, trade-offs and a stance; user may veto; does not classify scenarios, approve routes or implement."
-version: 1.0.0
+version: 1.1.0
 author: zhangxinguang
-allowed-tools: Read
 category: coding
 ---
 
@@ -24,11 +23,11 @@ Internal judgment (drives what to ask, when to stop; not output):
 
 ## Facts and decisions
 
-Facts: yours — check first, cite sources, record unknowns as unknowns. Decisions: the user's — present, wait.
+Decisions: the user's — present, wait. Facts: initial `facts` come from the caller; checkable facts surfacing mid-interview are yours — Read what you can, cite sources. A load-bearing gap you cannot settle by reading: dispatch a fresh-context subagent that invokes investigate on the named gap; do not block — questions downstream of it wait, ask the next answerable one now; record what it returns as unknowns, never inferred facts. Never throw a checkable fact back at the user.
 
 Admission beats everything. A question you can reliably recommend takes no slot: adopt as default, vetoable. Slots only for forks you cannot recommend, with comparable costs, needing authority. Priority = cost of wrong answer × degree of disagreement × cost of asking.
 
-Filter: don't ask what doesn't change the current deliverable. No irrelevant, no off-topic, no checklist dumps, no throwing checkable facts back at the user.
+Filter: don't ask what doesn't change the current deliverable. No irrelevant, no off-topic, no checklist dumps. You never drop a question silently: what you judge low-value still reaches the user — compressed, at final review — because a user may see a high-value fork in it.
 
 ## Round format
 
@@ -57,3 +56,7 @@ Empty frontier ≠ done. List all decisions in a table; user gives final confirm
 | <fork> | <adopted default> | default · vetoable |
 
 Ask: anything silently assumed, or you disagree with? Load-bearing decisions only — no ledger dumps. Defaults never written as user-approved. Stop only after confirmation; objection → back to that fork. Round cap hit without convergence → stop, name the blocking fork. **No action before confirmation.**
+
+## Out-of-scope list
+
+What leaves this interview's boundary is never left hanging: a decision that would change another module, or a follow-up the user explicitly parked, goes on the out-of-scope list — recorded in the decision table as undecided with its destination (caller routing, user-parked). Restate the list at final review; the user's confirmation covers it.

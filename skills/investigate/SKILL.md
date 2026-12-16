@@ -2,7 +2,7 @@
 name: investigate
 display_name_en: Investigate
 description: "Fact-finding: investigate code, docs, history and runtime per named gaps; every fact carries source and confidence, unknowns are recorded not inferred; triggered by 'check it', 'how big is the blast radius' or a steer-named gap; no route choices, no interviewing, no decisions."
-version: 1.0.0
+version: 1.1.0
 author: zhangxinguang
 allowed-tools: Read, Grep, Glob
 category: coding
@@ -10,7 +10,7 @@ category: coding
 
 # investigate
 
-Bring back facts only. Routes and decisions are not yours. Called by steer: fill only framing-named gaps. Called directly: scope by the question. Stop when classification and tree-drawing suffice; never read the whole repo.
+Bring back facts only. Routes and decisions are not yours. Called by steer: fill only framing-named gaps. Called by grill (via a fresh-context subagent): fill the named gap, same rules. Called directly: scope by the question. Stop when classification and tree-drawing suffice; never read the whole repo.
 
 ## In → Out
 

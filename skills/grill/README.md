@@ -7,7 +7,7 @@
 
 ## 定位
 
-通用决策收敛原语：一次一个承重问题，给选项与倾向、挑战假设、回放共识；场景定性／业务讨论／契约批准皆可收敛，由 steer 在多阶段复用。薄输入四项（goal＋facts＋authority＋stop_when），不绑定 8 字段工作项状态（归 steer 持有）。
+通用决策收敛原语：一次一个承重问题，给选项与倾向、挑战假设、回放共识；场景定性／业务讨论／契约批准皆可收敛，由 steer 在多阶段复用。薄输入四项（goal＋facts＋authority＋stop_when），不绑定 8 字段工作项状态（归 steer 持有）。采访中冒出的可查事实自查（Read）；承重事实缺口派 fresh-context subagent 调 investigate，不阻塞。
 
 ## 明确不负责
 
@@ -27,7 +27,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `SKILL.md` | **唯一执行依据、零引用零治理**：design tree 结构＋内部判断（含前提攻击）＋事实/决策（准入／提问过滤）＋一轮格式＋终验＋停止。治理（scope／权限／分型／重批）已归 steer |
+| `SKILL.md` | **唯一执行依据、零引用零治理**：design tree 结构＋内部判断（含前提攻击）＋事实/决策（准入／提问过滤／事实自采与 investigate 派发）＋一轮格式＋终验＋out-of-scope 清单＋停止。治理（scope／权限／分型／重批）已归 steer，基线门在 steer |
 | `reference/matt-grilling-原版中文翻译.md` | grilling 原版中文翻译 · 学习范本（固定提交 5863806），非运行时依赖 |
 | `evals/` | T1–T8 行为评测用例（仅设计，未实跑） |
 
