@@ -4,7 +4,7 @@ Platform-specific resolution for `submit`. Read this file when the main skill re
 
 ## Tracker and target
 
-Read `docs/agents/issue-tracker.md`; its heading names GitHub, GitLab, or Local Markdown. If the file is missing, use the `origin` hostname: `github.com` is GitHub; `gitlab.com` or a self-hosted GitLab host is GitLab.
+Read `docs/agents/issue-tracker.md`; its heading names GitHub. If the file is missing, use the `origin` hostname: `github.com` is GitHub; `gitlab.com` or a self-hosted GitLab host is GitLab.
 
 Stop when the tracker is neither GitHub nor GitLab:
 

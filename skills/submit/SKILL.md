@@ -64,7 +64,7 @@ Carry out the answers, in order:
 
 1. **Land the work.**
    - Commit: add the files this session produced with named paths, and use `git add -A` only when the tree holds nothing unrelated. Then `git commit` with a message derived from the session (the ticket title, or the work's theme).
-   - On the default branch: `git switch -c <name>` first, so the commit lands off the default branch; or open a worktree through the `worktree` skill when the tree was clean and the user picked `Worktree`, then resume from that branch.
+   - On the default branch: `git switch -c <name>` first, so the commit lands off the default branch; or open a worktree with `git worktree add` when the tree was clean and the user picked `Worktree`, then resume from that branch.
 
    A `New branch` on an unborn default branch still works: the first commit lands on the new branch.
 
