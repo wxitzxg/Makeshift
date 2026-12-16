@@ -20,7 +20,7 @@
 ## 权威出处
 
 - 权威源 §5.3；执行关系 §5.4.1 条件分支
-- 完整权威源：`../../docs/makeshift-development-system-v0.2.md`
+- 完整权威源：`../../../docs/makeshift-development-system-v0.2.md`
 
 ## 备注
 

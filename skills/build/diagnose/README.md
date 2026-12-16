@@ -20,7 +20,7 @@
 ## 权威出处
 
 - 权威源 §5.2、§5.4.2 缺陷条件分支；第六编 E3
-- 完整权威源：`../../docs/makeshift-development-system-v0.2.md`
+- 完整权威源：`../../../docs/makeshift-development-system-v0.2.md`
 
 ## 备注
 

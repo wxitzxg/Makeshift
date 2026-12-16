@@ -20,7 +20,7 @@
 ## 权威出处
 
 - 权威源 §5.2、§4 问题准入；第一编 §1.5.1 三份调研结论
-- 完整权威源：`../../docs/makeshift-development-system-v0.2.md`
+- 完整权威源：`../../../docs/makeshift-development-system-v0.2.md`
 
 ## 备注
 

@@ -1,6 +1,6 @@
 # grill 评测集（evals）
 
-> **状态：仅设计，未实际运行。** 被测对象 `skills/core/grill/SKILL.md` 尚未编写；本目录先定义"做到什么算合格"。
+> **状态：用例已设计，尚未实跑。** 被测对象 `skills/core/grill/SKILL.md` 已落地 v0.2（skill-up 一手字段待核实）；本目录定义"做到什么算合格"。
 > 格式参考阿里开源 `skill-up`（`schema_version: v1alpha1`），断言方式与字段以该工具实际版本为准。
 
 ## 一、用途
@@ -51,7 +51,7 @@ evals/
 | T7 | 第三编 §3.3 ub-mode Attack the Premise、E7 |
 | T8 | §4.10.4 停止条件、E2 |
 
-完整权威源：`../../docs/makeshift-development-system-v0.2.md`
+完整权威源：`../../../../docs/makeshift-development-system-v0.2.md`
 
 ## 五、重要限制（务必先读）
 

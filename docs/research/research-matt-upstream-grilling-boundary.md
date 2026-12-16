@@ -12,7 +12,7 @@
 
 - URL: https://raw.githubusercontent.com/mattpocock/skills/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/productivity/grilling/SKILL.md
 - grep `vertical|horizontal|baseline|module boundary|management decision|pending precondition`：0 命中
-- 内容：design tree / frontier / rounds / 问题格式（❓ Q1 ➡️ 推荐）/ "yes 接受推荐答案" / 事实派 sub-agent / 确认收口。与本地译文 `/home/zxg/workspace/wxitzxg/Makeshift/skills/grill/reference/matt-grilling-原版中文翻译.md` 一致。
+- 内容：design tree / frontier / rounds / 问题格式（❓ Q1 ➡️ 推荐）/ "yes 接受推荐答案" / 事实派 sub-agent / 确认收口。与本地译文 `/home/zxg/workspace/wxitzxg/Makeshift/docs/matt-grilling-原版中文翻译.md` 一致。
 
 ### 2. main 最新版（2026-12-16 抓取）
 
