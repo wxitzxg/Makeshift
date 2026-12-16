@@ -1,27 +1,22 @@
+<!-- fence-wright:format 1 -->
 # Architecture baseline
 
-Single source of truth for module boundaries. Consumers: steer (baseline gate, before grill Focus rounds), implement, verify. Format follows fore's six-field module schema, hand-maintained.
+<!-- maintenance:start -->
+**Maintenance.** The derived zone is machine-written by `/fence-wright`; never edit it by hand. The curated zone is human-confirmed: `/fence-wright` drafts entries for confirmation, and `/fence-walker` records a design decision once it has settled. Read curated first, then derived. A rescan refreshes only the derived zone and reports drift.
+<!-- maintenance:end -->
 
-## Maintenance rule
+<!-- pointers:start -->
+## Pointers
 
-This file is **hand-written**: curated entries come only from decisions a human confirmed (grill final review, ADRs). No tool writes it. Update trigger: whenever a module's responsibility, dependency, or seam contract changes by decision, the session that made the decision updates the entry in the same change. An entry nobody can trace to a decision gets flagged `inferred` and is treated as read-only context, never as a gate.
+- Domain language: [glossary.md](glossary.md)
+- Decisions: [adr/](adr/)
+- Consumer contract: [../agents/architecture.md](../agents/architecture.md)
+<!-- pointers:end -->
 
-## Module entry format
+<!-- curated:start -->
+## Curated
 
-Six fields, fixed order; `Cross-repo owner` written `unknown` when not applicable.
-
-```markdown
-<!-- module: <key> -->
-### <key>
-- **Responsibility**: …
-- **Not responsible for**: …
-- **Allowed dependencies**: …
-- **Forbidden dependencies**: …
-- **Seam contract**: consumers use …; … is private
-- **Cross-repo owner**: <owner>/<repo> (tracker: …) | unknown
-```
-
-## Modules
+Each module has one section, with the six fields in this order. Use `unknown` for a field that is not settled; never drop the field.
 
 Makeshift is a skill pack: its "modules" are the skills. Entries reflect the design docs (makeshift-development-system-v0.2.md), not code.
 
@@ -32,7 +27,7 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 - **Allowed dependencies**: framing, investigate, grill, shape (calls); work-item.md (format).
 - **Forbidden dependencies**: implement, verify, diagnose (not in its loop).
 - **Seam contract**: callers invoke steer with a scene; it returns work-item slots and a tracker label. Skills it calls receive only their documented thin inputs.
-- **Cross-repo owner**: unknown
+- **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
 <!-- module: grill -->
 ### grill
@@ -41,7 +36,7 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 - **Allowed dependencies**: investigate (via fresh-context subagent, mid-interview fact gaps).
 - **Forbidden dependencies**: steer, shape, implement (grill returns its decision table to the caller; it never routes or acts).
 - **Seam contract**: consumes `goal + facts + authority + stop_when`; returns the decision table (decided / default·vetoable / undecided-with-destination) to the caller.
-- **Cross-repo owner**: unknown
+- **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
 <!-- module: investigate -->
 ### investigate
@@ -50,7 +45,7 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 - **Allowed dependencies**: none (reads the repo directly).
 - **Forbidden dependencies**: every other skill (it hands facts back to its caller, never routes).
 - **Seam contract**: consumes scene + `gaps[]`; returns `facts[]` + `unknowns[]` (+ blast radius on demand), every fact sourced. Callers: steer (framing-named gaps), grill (mid-interview gaps, via fresh-context subagent), direct use.
-- **Cross-repo owner**: unknown
+- **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
 <!-- module: framing -->
 ### framing
@@ -59,11 +54,33 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 - **Allowed dependencies**: none (consumes scene + facts, returns the snapshot).
 - **Forbidden dependencies**: steer, grill, investigate (it names gaps; it does not commission them).
 - **Seam contract**: consumes scene + facts (+ old snapshot for re-shoot); returns snapshot v<N> or need-light + gaps[].
-- **Cross-repo owner**: unknown
+- **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
-## Global red lines
+### Global red lines
 
 - A skill never writes another skill's artifacts (grill never writes work-item slots; only steer writes conclusions).
 - Facts never enter a conclusion slot without a source; unknowns never written as facts.
 - Locked decisions are never silently replaced; overturning re-approves at the original fork.
 - A session never decides inside another module's internals — interfaces only; internal changes route to that module's owner.
+<!-- curated:end -->
+
+<!-- derived:start -->
+## Derived
+
+_Scanned by `/fence-wright` on 2026-12-16 from the repository root. Machine-written; edit the curated zone instead._
+
+### Modules
+
+| Module | Directory | Coordinates |
+| --- | --- | --- |
+
+### Module dependencies
+
+| From | To | Evidence |
+| --- | --- | --- |
+
+### External entry points
+
+| Module | Entry package | Basis |
+| --- | --- | --- |
+<!-- derived:end -->
