@@ -44,7 +44,7 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 - **Not responsible for**: route or tech choices, interviewing, decisions.
 - **Allowed dependencies**: none (reads the repo directly).
 - **Forbidden dependencies**: every other skill (it hands facts back to its caller, never routes).
-- **Seam contract**: consumes scene + `gaps[]`; returns `facts[]` + `unknowns[]` (+ blast radius on demand), every fact sourced. Callers: steer (framing-named gaps), grill (mid-interview gaps, via fresh-context subagent), direct use.
+- **Seam contract**: consumes scene + `gaps[]`; returns `facts[]` + `unknowns[]` (+ blast radius on demand), every fact sourced. Callers: steer (framing-named gaps), grill (mid-interview gaps, via fresh-context subagent), fence-wright (module-structure gaps in manifest-less repos, via fresh-context subagent), direct use.
 - **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
 <!-- module: framing -->
@@ -54,6 +54,15 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 - **Allowed dependencies**: none (consumes scene + facts, returns the snapshot).
 - **Forbidden dependencies**: steer, grill, investigate (it names gaps; it does not commission them).
 - **Seam contract**: consumes scene + facts (+ old snapshot for re-shoot); returns snapshot v<N> or need-light + gaps[].
+- **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
+
+<!-- module: fence-wright -->
+### fence-wright
+- **Responsibility**: sole machine-writer of the baseline's derived zone (schema in `docs/agents/baseline-format.md`, which it owns); scans build manifests for modules, dependency edges, entry points, and reports structural drift on rescan. In a repo with no build manifest, commissions module-structure fact-finding through investigate and drafts derived rows from its sourced facts.
+- **Not responsible for**: settling curated intent from scan or exploration facts — allowed/forbidden dependencies and other intent fields are human-confirmed only; exploration-drafted derived rows are written only after human confirmation.
+- **Allowed dependencies**: investigate (via fresh-context subagent, manifest-less repos only).
+- **Forbidden dependencies**: unknown
+- **Seam contract**: writes only the derived zone of `docs/architecture/baseline.md`; the curated zone stays byte-identical. Investigation `unknowns[]` never enter the tables — they surface in the run report only.
 - **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
 ### Global red lines
