@@ -12,7 +12,7 @@ Read `docs/agents/baseline-format.md` before writing. It fixes the zone markers,
 
 The scan reads build files, module directories, package declarations, cross-module imports, and module READMEs. It does not read method bodies, measure code style, or detect duplicate code. It records the architecture that exists, never a target architecture.
 
-This version scans Maven and npm manifests. A repo with `pom.xml` files gets the Maven scan; a repo with npm manifests gets the npm scan; a repo with both gets both. A repo with neither still gets the layout: the derived tables stay empty, and the report says no Maven modules were found and no npm packages were found.
+This version scans Maven and npm manifests, and explores a repo with neither. A repo with `pom.xml` files gets the Maven scan; a repo with npm manifests gets the npm scan; a repo with both gets both. A repo with neither gets the exploration stage: a fresh-context subagent that invokes investigate fact-finds the module structure, and its sourced facts draft the derived rows behind a confirmation gate. An ecosystem that is not detected still says so in the report: no Maven modules were found, no npm packages were found.
 
 ## 1. Gate the layout
 
@@ -41,7 +41,7 @@ Write nothing in this case. When both layouts exist, continue, scan normally, an
 
 The scan is module and package level, nothing deeper.
 
-Detect the build ecosystems first: any `pom.xml` outside `target/` runs the Maven scan; any `package.json` outside `node_modules/`, or a root `pnpm-workspace.yaml`, runs the npm scan. A repo with both gets both scans, and the report presents each ecosystem in its own section; the three derived tables hold every ecosystem's rows together.
+Detect the build ecosystems first: any `pom.xml` outside `target/` runs the Maven scan; any `package.json` outside `node_modules/`, or a root `pnpm-workspace.yaml`, runs the npm scan. A repo with both gets both scans, and the report presents each ecosystem in its own section; the three derived tables hold every ecosystem's rows together. When neither ecosystem is detected, the exploration stage runs instead.
 
 ### Maven
 
@@ -127,6 +127,45 @@ A module with no explicit declaration gets an entry row for each file other modu
 
 **Done when** every npm module has its key, directory, and coordinates, every bare specifier is resolved to an edge or dismissed as relative, own-module, or external, every declared entry is mapped to a source file with its basis recorded, and every exempted aggregator root is named for the run summary.
 
+### Exploration
+
+Runs only when neither ecosystem was detected. With no build manifest there are no deterministic scan facts, so this stage commissions fact-finding instead and gates every row behind human confirmation: one LLM pass never masquerades as a machine scan.
+
+**Dispatch.** Dispatch a fresh-context subagent that invokes investigate, this skill pack's fact-finding skill, in its direct-use form ("Called directly: scope by the question"). The subagent works read-only, within investigate's tool bounds — it never runs the repo's code — and gets the scene plus the three module-structure gaps:
+
+- Scene: the repository root has no build manifest of any ecosystem; `/fence-wright` must record its module structure.
+- Module boundaries: which directories form cohesive modules, and which files belong to each.
+- Cross-module dependency edges: which module's files consume which other module's files, through whatever mechanism the repo actually uses (`source`, `sys.path` entries, include or load paths), not only standard import syntax.
+- Entry points: which files the outside world runs or consumes — user-facing scripts named in documentation, and files consumed across module boundaries.
+
+The subagent returns `facts[]` and `unknowns[]`, every fact with its source and confidence. An unsourced statement is not a fact: when the return carries no sources, re-dispatch with the output contract restated; do not patch the tables from your own reading.
+
+**Draft the tables.** Draft every row from the facts alone:
+
+- A module row per boundary fact: the key is the directory's short name — a draft the user may rename at the gate — the directory is relative to the repo root with a trailing slash, and Coordinates is `none`: no build-manifest identity exists, and `none` states that fact, where `unknown` would claim the scan failed to find one.
+- An edge row per consumption fact: Evidence is the count of importing files, `1 importing file` in the singular and `N importing files` in the plural, with no `declared in` half — no manifest exists to declare a dependency, and Evidence never invents the half.
+- An entry row per entry fact: the file path relative to the module directory, Basis `inferred` — `declared` requires a build-manifest declaration, which cannot exist here.
+
+The facts also seed the curated Responsibility drafts (section 4).
+
+**Unknowns never enter the tables.** The investigation's `unknowns[]` go verbatim into the run report and nowhere else — never into a derived row, never into a curated field. A directory the investigation cannot source (an unowned leftover, an ambiguous purpose) stays an unknown and never becomes a draft row; a candidate module the facts do source may appear as a draft row even when its evidence is thin — the confirmation gate is where the user keeps or drops it.
+
+**Confirmation gate.** Present the complete draft in one shot: all three tables in full, every row tagged with the facts and sources behind it, plus the unknowns destined for the run report. Nothing is written until the user confirms. The user may rename keys, drop rows, or add rows; the derived zone records the confirmed set, not the raw investigation output. On a refusal, write nothing and report the refusal. After confirmation, section 3 writes the zone as usual, with a provenance line naming the exploration source and the confirmation time:
+
+> _Explored by `/fence-wright` through an investigate subagent, confirmed by the user on <timestamp>, from the repository root. Machine-written; edit the curated zone instead._
+
+A rescan keeps the confirmation time and adds the latest check time (`last checked on <timestamp>`).
+
+**Red line.** Exploration facts never draft Allowed or Forbidden dependencies; curated intent stays human-confirmed (section 4). Facts never enter a table cell without a source.
+
+**Rescan of a confirmed exploration.** When the derived zone's provenance already records a confirmed exploration and the repo still has no build manifest, never dispatch the investigation again: a second exploration pass is non-deterministic, and its noise would pollute the drift report. Check the confirmed set incrementally, with deterministic facts only:
+
+- A confirmed module directory that no longer exists, or a confirmed entry or consumed file that no longer exists, leaves the tables and is reported as structural drift (modules removed, entry packages removed).
+- A visible top-level directory that is neither a confirmed module nor the `docs/` layout the skills maintain is reported in the run report as unexplored; it never becomes a row silently. Re-exploration happens only on the user's explicit request and goes through the same confirmation gate.
+- When the repo has grown a build manifest since the confirmation, the ladder picks that ecosystem's scan stage, and the scan replaces the exploration rows like any prior derived zone.
+
+**Done when** the investigation has returned sourced facts — or, on a rescan, the incremental check is complete — every written row traces to a confirmed fact, the unknowns appear only in the run report, and nothing was written before confirmation.
+
 ## 3. Refresh the derived zone
 
 Read the existing `baseline.md` first. Its curated zone is human-owned; nothing in this step may change it. When `baseline.md` does not exist, create it from the skeleton in `docs/agents/baseline-format.md`: maintenance header, pointers, an empty curated zone, and an empty derived zone. Then replace the derived zone as below.
@@ -171,6 +210,8 @@ Draft each field from the narrow evidence the scan already holds:
 | Seam contract | the module's entry packages, described as what consumers may use |
 | Cross-repo owner | the current repo from `git remote get-url origin`, with its tracker from `docs/agents/issue-tracker.md` when that file names one, when the module directory is inside this repo; otherwise `unknown`; the user confirms or corrects it |
 
+After an exploration run, the drafts come from the confirmed investigation facts instead of the scan: Responsibility from the fact describing what each module does — its directory README's opening sentence when the investigation recorded one — and Seam contract from the confirmed entry facts. Allowed and Forbidden dependencies stay `unknown` for exploration-sourced modules: exploration facts never draft intent fields; the user settles intent from the confirmed derived tables if they wish.
+
 Take one module at a time: show its six drafts, wait for the user's wording, and write the confirmed section before moving on. Keep the field labels and order from the schema, and write `unknown` for a field the user leaves unsettled. Never silently fill a curated field from code.
 
 After the modules, confirm the global red lines: ask which boundaries no module may cross, and draft from the forbidden dependencies when any exist.
@@ -190,6 +231,7 @@ Report:
 - mode: `Initial scan` or rescan
 - counts: modules, dependency edges, entry points
 - drift, line by line, or `No drift`
+- on an exploration run: the investigation's `unknowns[]`, the confirmation outcome, and any unexplored changes the incremental check found
 - curated: confirmed sections on a first run, or the missing-entry prompt on a rescan, or the entries confirmed in that run when the user asked to fill them
 - the legacy-leftovers reminder, when both layouts existed
 
