@@ -4,4 +4,4 @@
 
 注意：`verify` 不在此层——它是小批量实施后的双轨证据验证，与 `implement`/`diagnose` 构成「做→验→诊」循环，归 `build/`。
 
-当前无技能。
+当前技能：`submit`（交付链第五步：分支提交、开 PR）、`code-review`、`retro`。均为自包含技能，见 `docs/agents/chain-workflow.md`。

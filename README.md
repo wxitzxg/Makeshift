@@ -46,6 +46,7 @@ Makeshift/
 | 想了解什么 | 读哪份 |
 |---|---|
 | 这套体系的**全貌与权威规则** | [`docs/makeshift-development-system-v0.2.md`](docs/makeshift-development-system-v0.2.md) — 唯一权威源 |
+| 推荐交付链（user-invoked 并列入口） | [`docs/agents/chain-workflow.md`](docs/agents/chain-workflow.md) — `grill-with-docs` → `to-spec` → `to-tickets` → `implement-spec` → `submit` |
 | 为什么这样设计（真实故障起点） | 权威源第一编（fore issue #40 + 三份 handoff 现场，含 QueryBean→SyncQuery 事故） |
 | 理论支撑（软件工程调研） | 权威源第三编；深挖见 archive/01 |
 | 参考谁、借什么、不借什么 | 权威源第五编；上游审计细节见 archive/02 |
