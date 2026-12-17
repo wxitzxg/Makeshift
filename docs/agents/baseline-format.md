@@ -141,13 +141,13 @@ Rules:
 - `Module` (in both tables), `From`, and `To` use the curated module key.
 - `Directory` is the module directory relative to the repo root, with a trailing slash.
 - `Coordinates` takes the ecosystem's coordinate form: `groupId:artifactId` for Maven, the package name with any scope kept as-is for npm, and `none` for a repo with no build manifest.
-- `Evidence` names the count of importing files and whether the build file declares the dependency. Keep the `;` separator when both appear. In a repo with no build manifest only the count appears: no declaration half can exist, and it is never invented.
-- `Entry package` identifies one entry of its module: a package name for Maven; for npm and repos with no build manifest, the entry's source-file path relative to the module directory (a declared build-output target is recorded as the source file it is built from). `Basis` is `declared` if and only if the build manifest explicitly declares that entry as public surface (npm `exports` or `main`); otherwise it is `inferred`.
+- `Evidence` names the count of importing files — `1 importing file` in the singular, `N importing files` in the plural — and whether the build file declares the dependency. Keep the `;` separator when both appear. In a repo with no build manifest only the count appears: no declaration half can exist, and it is never invented.
+- `Entry package` identifies one entry of its module: a package name for Maven; for npm and repos with no build manifest, the entry's source-file path relative to the module directory (a declared build-output target is recorded as the source file it is built from, or as the declared path itself when no build config maps it). `Basis` is `declared` if and only if the build manifest explicitly declares that entry as public surface (npm `exports` or `main`); otherwise it is `inferred`.
 - The provenance line under `## Derived` records the scan timestamp and the scan root. When the rows come from a confirmed manifest-less exploration, it records the exploration source and the confirmation time instead of the scan timestamp, plus the latest check time on rescans. It changes on every rescan and is not drift.
 
 ## Drift
 
-Drift compares the old derived zone with the new scan, by structure only:
+Drift compares the old derived zone with the new scan — or, on a rescan of a confirmed exploration, with the incremental check against the confirmed set — by structure only:
 
 - module keys added or removed
 - `From`/`To` pairs added or removed
