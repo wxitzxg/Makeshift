@@ -1,6 +1,6 @@
 ---
 name: fence-wright
-description: "Scan a Maven multi-module repo and write or refresh docs/architecture/baseline.md: machine-derived structure plus human-confirmed module boundaries."
+description: "Scan a Maven or npm repo and write or refresh docs/architecture/baseline.md: machine-derived structure plus human-confirmed module boundaries."
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ Read `docs/agents/baseline-format.md` before writing. It fixes the zone markers,
 
 The scan reads build files, module directories, package declarations, cross-module imports, and module READMEs. It does not read method bodies, measure code style, or detect duplicate code. It records the architecture that exists, never a target architecture.
 
-This version scans Maven. A repo with no `pom.xml` still gets the layout: the derived tables stay empty, and the report says no Maven modules were found.
+This version scans Maven and npm manifests. A repo with `pom.xml` files gets the Maven scan; a repo with npm manifests gets the npm scan; a repo with both gets both. A repo with neither still gets the layout: the derived tables stay empty, and the report says no Maven modules were found and no npm packages were found.
 
 ## 1. Gate the layout
 
@@ -40,6 +40,10 @@ Write nothing in this case. When both layouts exist, continue, scan normally, an
 ## 2. Scan the derived facts
 
 The scan is module and package level, nothing deeper.
+
+Detect the build ecosystems first: any `pom.xml` outside `target/` runs the Maven scan; any `package.json` outside `node_modules/`, or a root `pnpm-workspace.yaml`, runs the npm scan. A repo with both gets both scans, and the report presents each ecosystem in its own section; the three derived tables hold every ecosystem's rows together.
+
+### Maven
 
 **Modules.** List every build file:
 
@@ -73,6 +77,55 @@ Map each importing file to its module and each imported name to the module whose
 **Module READMEs.** Read each code module's top-level `README.md`. Its first heading and opening sentence seed the responsibility draft later. Do not read further into the file looking for intent.
 
 **Done when** every code module has coordinates and a package root, every cross-module import maps to an edge, and every module's entry packages are listed with an `inferred` basis.
+
+### npm
+
+**Detection.** List every manifest:
+
+```bash
+find . -name package.json -not -path '*/node_modules/*' -not -path './.git/*' | sort
+```
+
+A root `package.json` with a `workspaces` field (an array, or the `packages` list inside one), or a root `pnpm-workspace.yaml`, makes the repo a workspace: the root manifest is the workspace root, and its packages are the manifests the workspace globs match. A manifest outside every workspace glob — a lone `frontend/package.json` in a repo with no root manifest, say — is its own module, found by the same directory scan.
+
+**Modules.** Every `package.json` is a candidate module. The module key is the `name` field, a scoped name like `@org/name` kept as-is, and Coordinates is that same package name without any version. The directory is the manifest's directory relative to the repo root, with a trailing slash; the repo root itself is `./`.
+
+- A repo with a single manifest and no workspace globs is a single-package repo: exactly one module with directory `./`. This holds even when the manifest looks like a pure meta package: record the module, never guess that it is not one.
+- A workspace repo has one module per workspace package.
+- A workspace root whose manifest declares no source entry of its own — no `exports`, no `main` — is a pure aggregator, the npm analog of a Maven `<packaging>pom</packaging>` root: leave it out of the table and name it in the run summary. A workspace root that does declare its own source entry counts as a module alongside its packages.
+- `private: true` never exempts a package; only the aggregator rule exempts a root.
+
+When the npm ecosystem is not detected, or no module qualifies, the npm scan contributes no rows and the report says no npm packages were found.
+
+**Module dependency edges.** Collect every module specifier with its importing file. Build output is not source: skip files the repo's `.gitignore` excludes, such as `distribution/` or `dist/`.
+
+```bash
+find . \( -name node_modules -o -name .git \) -prune -o -type f \( -name '*.js' -o -name '*.jsx' -o -name '*.ts' -o -name '*.tsx' -o -name '*.mjs' -o -name '*.cjs' -o -name '*.vue' \) -print \
+  | xargs grep -HE "(^|[^A-Za-z0-9_$.])(from|import|require)[[:space:]]*\(?['\"][^'\"]+['\"]" \
+  | sed -E "s/^([^:]+):.*['\"]([^'\"]+)['\"].*$/\1 :: \2/"
+```
+
+The grep is a collector, not a parser: read the matched lines and keep only genuine import, export-from, and require specifiers. Resolve each specifier against the modules of this scan:
+
+- A relative specifier (`./`, `../`) stays inside its module and never produces an edge.
+- A bare specifier equal to another module's package name, or a subpath of it (`fixture-ui/button` → `fixture-ui`), imports that module. A specifier resolving to the importing file's own module — a package's tests importing the package by name — is not an edge.
+- A bare specifier matching no package name may be a tsconfig paths alias: read `compilerOptions.paths` from the tsconfig files at the repo root and in each module; when an alias target lands inside another module's directory, that module owns the import.
+- A bare specifier resolving to no module and no alias (`express`, `node:timers`, any registry dependency) is external: never an edge, never recorded. External dependencies never feed the curated fields either; allowed and forbidden dependencies stay human-confirmed intent alone.
+
+A resolution is an edge from the importing module to the owning module. Evidence is the number of importing files — one file counts once however many of its specifiers resolve to the same target, `1 importing file` in the singular, `N importing files` in the plural — plus, when the importing package's `package.json` lists the owning package under `dependencies`, `devDependencies`, or `peerDependencies` (any version specifier, the `workspace:` protocol included), `declared in <importing package> dependencies`.
+
+**External entry points.** For each module, read the explicit public-surface declarations in its `package.json`: `exports` — every subpath target and every condition target (`types`, `default`, `import`, `require`), whether the object maps subpaths or maps conditions directly — and, when there is no `exports`, `main`. Every declared target is an entry with Basis `declared`.
+
+Record each entry as a source-file path relative to the module directory:
+
+- When the declared target is a source file on disk (a workspace package pointing at `src/index.ts`), use that path as-is.
+- When the target is a build output — gitignored or absent from disk, like `./distribution/index.js` — map it back to its source through the TypeScript build config that produces it: the tsconfig whose `outDir` matches the target directory, reversing `rootDir` → `outDir` (`<outDir>/index.js` and its `index.d.ts` sibling both come from `<rootDir>/index.ts`). The row records the source file, still with Basis `declared`: the manifest names the public surface, the source file is where it lives. When no build config maps the target, record the declared path as-is and name the unmapped entry in the run report.
+
+A module with no explicit declaration gets an entry row for each file other modules import from it, with Basis `inferred`; a deep import that bypasses `exports` adds an `inferred` entry even for a declared module. Deduplicate rows per module and entry file. A module neither declared nor consumed contributes no entry row.
+
+**Module READMEs.** Read each module's top-level README, whatever the filename casing. Its first heading and opening sentence seed the responsibility draft later; a README opening with a logo block or badges before any heading still yields its first prose or blockquote sentence. Do not read further into the file looking for intent.
+
+**Done when** every npm module has its key, directory, and coordinates, every bare specifier is resolved to an edge or dismissed as relative, own-module, or external, every declared entry is mapped to a source file with its basis recorded, and every exempted aggregator root is named for the run summary.
 
 ## 3. Refresh the derived zone
 

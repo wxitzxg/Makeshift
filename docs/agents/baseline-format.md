@@ -142,7 +142,7 @@ Rules:
 - `Directory` is the module directory relative to the repo root, with a trailing slash.
 - `Coordinates` takes the ecosystem's coordinate form: `groupId:artifactId` for Maven, the package name with any scope kept as-is for npm.
 - `Evidence` names the count of importing files and whether the build file declares the dependency. Keep the `;` separator when both appear.
-- `Entry package` is a package name. `Basis` is `declared` if and only if the build manifest explicitly declares that entry as public surface (npm `exports` or `main`); otherwise it is `inferred`.
+- `Entry package` identifies one entry of its module: a package name for Maven; for npm, the entry's source-file path relative to the module directory (a declared build-output target is recorded as the source file it is built from). `Basis` is `declared` if and only if the build manifest explicitly declares that entry as public surface (npm `exports` or `main`); otherwise it is `inferred`.
 - The provenance line under `## Derived` records the scan timestamp and the scan root. It changes on every rescan and is not drift.
 
 ## Drift
