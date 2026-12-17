@@ -13,22 +13,30 @@
 ```text
 Makeshift/
 ├── README.md                      # 本文件：包入口与导航
+├── SCOPE.md                       # 仓库边界：进什么、不进什么
 ├── docs/
 │   ├── makeshift-development-system-v0.2.md   # ★ 唯一权威源（single source of truth）
+│   ├── research/                  # 专题调研报告（fore diff、subagent dispatch 等）
+│   ├── architecture/              # baseline + glossary + adr/
+│   ├── agents/                    # tracker、triage labels、架构文档约定
 │   └── archive/                   # 设计演进史料（三份 v0.1，按内容改名）
-│       ├── 01-理论底座-证据驱动自适应开发工作流-v0.1.md
-│       ├── 02-能力映射-上游技能调研与复用分类-v0.1.md
-│       └── 03-技能清单-Makeshift七技能与执行关系-v0.1.md
-└── skills/                        # 技能目录骨架（每个含 README.md 占位说明）
-    ├── steer/                     # 掌舵 · 唯一主编排
-    ├── grill/                     # 除雾 · 承重问题访谈
-    ├── investigate/               # 调查 · 事实获取
-    ├── shape/                     # 塑形 · 确定代码整体形态
-    ├── diagnose/                  # 诊断 · 异常解释与根因
-    ├── implement/                 # 实施 · 按契约小批量落地
-    ├── verify/                    # 验证 · 双轨证据
-    ├── to-spec/                   # 保留操作（Matt）· 生成规格
-    └── to-tickets/                # 保留操作（Matt）· 拆分任务
+└── skills/                        # 按生命周期分桶（每技能一目录）
+    ├── navigate/steer/            # 主编排层 · steer 唯一主编排
+    ├── core/                      # 共享能力（被各入口与阶段调用）
+    │   ├── framing/               # 框定 · frame 快照与缺口命名
+    │   ├── grill/                 # 除雾 · 承重问题访谈
+    │   └── investigate/           # 调查 · 事实获取
+    ├── discover/                  # 场景入口层（薄入口调 steer；暂无技能，见 issue #2）
+    ├── design/                    # 设计阶段
+    │   ├── shape/                 # 塑形 · 确定代码整体形态
+    │   ├── to-spec/               # 保留操作（Matt）· 生成规格
+    │   └── to-tickets/            # 保留操作（Matt）· 拆分任务
+    ├── build/                     # 构建/证据闭环
+    │   ├── implement/             # 实施 · 按契约小批量落地
+    │   ├── diagnose/              # 诊断 · 异常解释与根因
+    │   └── verify/                # 验证 · 双轨证据（做→验→诊循环，非交付门禁）
+    ├── ship/                      # 交付层（预留：提交、评审门禁类）
+    └── productivity/              # 非工程技能（预留：grill-me、handoff 类）
 ```
 
 ---

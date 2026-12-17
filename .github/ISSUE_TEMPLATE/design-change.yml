@@ -1,0 +1,43 @@
+name: 设计变更
+description: 对既有技能或体系设计的变更建议，须有真实会话中的失败作为依据。一个 issue 只提一个变更。
+labels: [enhancement, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓库是个人设计仓库。建议须过 `SCOPE.md` 的两道门槛：
+
+        1. **真实失败**：描述某个真实会话里出现的问题，不是假想中的改进。
+        2. **符合定位**：与 `SCOPE.md` 的「不进什么」不冲突，不是强制流水线化的提案。
+  - type: checkboxes
+    id: read-scope
+    attributes:
+      label: 提交前
+      options:
+        - label: 我已读 `SCOPE.md`，本提案不在「不进什么」之列。
+          required: true
+        - label: 本 issue 只涉及一个问题。
+          required: true
+        - label: 我已搜索开放和已关闭的 issue，确认没有重复。
+          required: true
+  - type: input
+    id: skill
+    attributes:
+      label: 涉及技能
+      description: 变更影响哪个既有技能。
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 出了什么问题
+      description: 真实会话中技能的不足。当时跑了什么、技能做了什么、为何是问题。
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 建议变更
+      description: 修复它的最小变更。描述即可，不要整份重写 SKILL.md 贴进来。
+    validations:
+      required: true

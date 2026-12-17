@@ -1,0 +1,53 @@
+name: Close needs-info
+
+# 标了 needs-info 的 issue，14 天无回复自动关闭。
+# 只触碰带该标签的 issue，不会自行把任何 issue 标记为 stale。
+#
+# 回复处理：任何评论（含报告者自己）移除 needs-info、放回 needs-triage；
+# 已关闭的 issue 评论后自动重开——不依赖 actions/stale 的去标语义
+# （stale 标记被 days-before-stale: -1 禁用时，remove-stale-when-updated 不生效）。
+
+on:
+  schedule:
+    - cron: "30 1 * * *"
+  issues:
+    types: [commented]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  close:
+    if: ${{ github.event_name != 'issues' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/stale@v10
+        with:
+          only-issue-labels: needs-info
+          stale-issue-label: needs-info
+          days-before-issue-stale: -1
+          days-before-issue-close: 14
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          close-issue-reason: not_planned
+          close-issue-message: >
+            14 天前已请补充信息，至今未收到回复，故关闭。
+            若能补充细节，评论即可重新打开。
+
+  unlabel-on-comment:
+    if: ${{ github.event_name == 'issues' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Reopen and re-triage commented needs-info issues
+        run: |
+          gh issue view "$NUMBER" --json labels --jq '.labels[].name' | grep -qx needs-info || exit 0
+          gh issue edit "$NUMBER" --remove-label needs-info --add-label needs-triage
+          gh issue reopen "$NUMBER" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}

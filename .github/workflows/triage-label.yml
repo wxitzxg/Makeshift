@@ -1,0 +1,23 @@
+name: Triage label
+
+# 每个新 issue 自动获得 needs-triage，避免漏审。
+# issue 表单已自带该标签；此 workflow 兜底其他方式打开的 issue。
+
+on:
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Add needs-triage
+        run: gh issue edit "$NUMBER" --add-label needs-triage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
