@@ -1,6 +1,6 @@
 ---
 name: fence-wright
-description: "Scan a Maven or npm repo and write or refresh docs/architecture/baseline.md: machine-derived structure plus human-confirmed module boundaries."
+description: "Scan a Maven or npm repo — or explore a repo with neither manifest behind a human confirmation gate — and write or refresh docs/architecture/baseline.md: machine-derived structure plus human-confirmed module boundaries."
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ Read `docs/agents/baseline-format.md` before writing. It fixes the zone markers,
 
 The scan reads build files, module directories, package declarations, cross-module imports, and module READMEs. It does not read method bodies, measure code style, or detect duplicate code. It records the architecture that exists, never a target architecture.
 
-This version scans Maven and npm manifests, and explores a repo with neither. A repo with `pom.xml` files gets the Maven scan; a repo with npm manifests gets the npm scan; a repo with both gets both. A repo with neither gets the exploration stage: a fresh-context subagent that invokes investigate fact-finds the module structure, and its sourced facts draft the derived rows behind a confirmation gate. An ecosystem that is not detected still says so in the report: no Maven modules were found, no npm packages were found.
+This version scans Maven and npm manifests, and explores a repo with neither. A repo with `pom.xml` files gets the Maven scan; a repo with npm manifests gets the npm scan; a repo with both gets both. A repo with neither gets the exploration stage: a fresh-context subagent that invokes investigate fact-finds the module structure, and its sourced facts draft the derived rows behind a confirmation gate.
 
 ## 1. Gate the layout
 
@@ -41,7 +41,7 @@ Write nothing in this case. When both layouts exist, continue, scan normally, an
 
 The scan is module and package level, nothing deeper.
 
-Detect the build ecosystems first: any `pom.xml` outside `target/` runs the Maven scan; any `package.json` outside `node_modules/`, or a root `pnpm-workspace.yaml`, runs the npm scan. A repo with both gets both scans, and the report presents each ecosystem in its own section; the three derived tables hold every ecosystem's rows together. When neither ecosystem is detected, the exploration stage runs instead.
+Detect the build ecosystems first: any `pom.xml` outside `target/` runs the Maven scan; any `package.json` outside `node_modules/`, or a root `pnpm-workspace.yaml`, runs the npm scan. When no `pom.xml` is detected, the Maven scan contributes no rows and the report says no Maven modules were found. A repo with both gets both scans, and the report presents each ecosystem in its own section; the three derived tables hold every ecosystem's rows together. When neither ecosystem is detected, the exploration stage runs instead.
 
 ### Maven
 
@@ -92,7 +92,7 @@ A root `package.json` with a `workspaces` field (an array, or the `packages` lis
 
 - A repo with a single manifest and no workspace globs is a single-package repo: exactly one module with directory `./`. This holds even when the manifest looks like a pure meta package: record the module, never guess that it is not one.
 - A workspace repo has one module per workspace package.
-- A workspace root whose manifest declares no source entry of its own — no `exports`, no `main` — is a pure aggregator, the npm analog of a Maven `<packaging>pom</packaging>` root: leave it out of the table and name it in the run summary. A workspace root that does declare its own source entry counts as a module alongside its packages.
+- A workspace root whose manifest declares no source entry of its own — no `exports`, no `main` — is a pure aggregator, the npm analog of a Maven `<packaging>pom</packaging>` root: leave it out of the table and name it in the run summary. A workspace root that does declare its own source entry counts as a module alongside its packages only when that entry points at real code: the declared target exists on disk, or the build-config mapping in the entry-points rule below resolves it to a source file that exists. A root whose `main` or `exports` name only missing files, with no build config mapping them, is still an aggregator: leave it out of the table and name it in the run summary.
 - `private: true` never exempts a package; only the aggregator rule exempts a root.
 
 When the npm ecosystem is not detected, or no module qualifies, the npm scan contributes no rows and the report says no npm packages were found.
@@ -112,7 +112,7 @@ The grep is a collector, not a parser: read the matched lines and keep only genu
 - A bare specifier matching no package name may be a tsconfig paths alias: read `compilerOptions.paths` from the tsconfig files at the repo root and in each module; when an alias target lands inside another module's directory, that module owns the import.
 - A bare specifier resolving to no module and no alias (`express`, `node:timers`, any registry dependency) is external: never an edge, never recorded. External dependencies never feed the curated fields either; allowed and forbidden dependencies stay human-confirmed intent alone.
 
-A resolution is an edge from the importing module to the owning module. Evidence is the number of importing files — one file counts once however many of its specifiers resolve to the same target, `1 importing file` in the singular, `N importing files` in the plural — plus, when the importing package's `package.json` lists the owning package under `dependencies`, `devDependencies`, or `peerDependencies` (any version specifier, the `workspace:` protocol included), `declared in <importing package> dependencies`.
+A resolution is an edge from the importing module to the owning module. Evidence is the number of importing files — one file counts once however many of its specifiers resolve to the same target — plus, when the importing package's `package.json` lists the owning package under `dependencies`, `devDependencies`, or `peerDependencies` (any version specifier, the `workspace:` protocol included), `declared in <importing package> dependencies`.
 
 **External entry points.** For each module, read the explicit public-surface declarations in its `package.json`: `exports` — every subpath target and every condition target (`types`, `default`, `import`, `require`), whether the object maps subpaths or maps conditions directly — and, when there is no `exports`, `main`. Every declared target is an entry with Basis `declared`.
 
@@ -125,7 +125,7 @@ A module with no explicit declaration gets an entry row for each file other modu
 
 **Module READMEs.** Read each module's top-level README, whatever the filename casing. Its first heading and opening sentence seed the responsibility draft later; a README opening with a logo block or badges before any heading still yields its first prose or blockquote sentence. Do not read further into the file looking for intent.
 
-**Done when** every npm module has its key, directory, and coordinates, every bare specifier is resolved to an edge or dismissed as relative, own-module, or external, every declared entry is mapped to a source file with its basis recorded, and every exempted aggregator root is named for the run summary.
+**Done when** every npm module has its key, directory, and coordinates, every bare specifier is resolved to an edge or dismissed as relative, own-module, or external, every declared entry is mapped to a source file, or recorded as declared when no build config maps it, with its basis recorded, and every exempted aggregator root is named for the run summary.
 
 ### Exploration
 
@@ -143,7 +143,7 @@ The subagent returns `facts[]` and `unknowns[]`, every fact with its source and 
 **Draft the tables.** Draft every row from the facts alone:
 
 - A module row per boundary fact: the key is the directory's short name — a draft the user may rename at the gate — the directory is relative to the repo root with a trailing slash, and Coordinates is `none`: no build-manifest identity exists, and `none` states that fact, where `unknown` would claim the scan failed to find one.
-- An edge row per consumption fact: Evidence is the count of importing files, `1 importing file` in the singular and `N importing files` in the plural, with no `declared in` half — no manifest exists to declare a dependency, and Evidence never invents the half.
+- An edge row per consumption fact: Evidence is the count of importing files, with no `declared in` half — no manifest exists to declare a dependency, and Evidence never invents the half.
 - An entry row per entry fact: the file path relative to the module directory, Basis `inferred` — `declared` requires a build-manifest declaration, which cannot exist here.
 
 The facts also seed the curated Responsibility drafts (section 4).
@@ -231,7 +231,8 @@ Report:
 - mode: `Initial scan` or rescan
 - counts: modules, dependency edges, entry points
 - drift, line by line, or `No drift`
-- on an exploration run: the investigation's `unknowns[]`, the confirmation outcome, and any unexplored changes the incremental check found
+- on a first exploration run: the investigation's `unknowns[]` and the confirmation outcome
+- on an exploration rescan: any unexplored changes the incremental check found
 - curated: confirmed sections on a first run, or the missing-entry prompt on a rescan, or the entries confirmed in that run when the user asked to fill them
 - the legacy-leftovers reminder, when both layouts existed
 
