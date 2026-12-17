@@ -96,7 +96,7 @@ Each module has one section, with the six fields in this order. Use `unknown` fo
 
 Rules:
 
-- The module key is the Maven `artifactId`. The `<!-- module: <artifactId> -->` anchor and the `### <artifactId>` heading carry the same value.
+- The module key is the module's build-manifest identity: the Maven `artifactId`, or the npm package name (a scoped name like `@org/name` kept as-is). The `<!-- module: <key> -->` anchor and the `### <key>` heading carry the same value.
 - The six bold field labels are exact: `Responsibility`, `Not responsible for`, `Allowed dependencies`, `Forbidden dependencies`, `Seam contract`, `Cross-repo owner`.
 - Dependency fields name modules by their key. Allow `none`.
 - `Cross-repo owner` is `<owner>/<repo>` plus the tracker name, so a boundary issue can be filed in the owning repo. When the module directory is inside this repo, default it to the current repo; otherwise use `unknown` until the user confirms the owner.
@@ -140,9 +140,9 @@ Rules:
 - Cell values are plain text: no backticks, no pipes.
 - `Module` (in both tables), `From`, and `To` use the curated module key.
 - `Directory` is the module directory relative to the repo root, with a trailing slash.
-- `Coordinates` is `groupId:artifactId`.
+- `Coordinates` takes the ecosystem's coordinate form: `groupId:artifactId` for Maven, the package name with any scope kept as-is for npm.
 - `Evidence` names the count of importing files and whether the build file declares the dependency. Keep the `;` separator when both appear.
-- `Entry package` is a package name. `Basis` is always `inferred`.
+- `Entry package` is a package name. `Basis` is `declared` if and only if the build manifest explicitly declares that entry as public surface (npm `exports` or `main`); otherwise it is `inferred`.
 - The provenance line under `## Derived` records the scan timestamp and the scan root. It changes on every rescan and is not drift.
 
 ## Drift
