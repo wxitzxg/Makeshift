@@ -1,0 +1,22 @@
+{
+  "name": "makeshift",
+  "owner": {
+    "name": "wxitzxg"
+  },
+  "description": "Makeshift marketplace: wxitzxg's self-owned skill suites (Makeshift now; dumb-ppt later).",
+  "plugins": [
+    {
+      "name": "makeshift",
+      "source": "./",
+      "description": "Daily SDD skills: grill, shape, to-spec, implement, tdd, code-review, submit.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "sdd",
+        "spec-driven-development",
+        "tdd"
+      ]
+    }
+  ]
+}
