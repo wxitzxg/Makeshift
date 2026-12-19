@@ -19,7 +19,7 @@ Ticket 不是实现契约；票面保持纯洁（只写用户视角，不塞代�
 ## 权威出处
 
 - 权威源 §5.3；第一编 §1.5.2 plan 五条语义第 4 条
-- 完整权威源：`../../../docs/makeshift-development-system-v0.2.md`
+- 完整权威源：`../../../../docs/makeshift-development-system-v0.2.md`
 
 ## 备注
 

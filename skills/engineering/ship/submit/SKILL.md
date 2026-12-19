@@ -87,7 +87,7 @@ A non-fast-forward rejection stops here:
    - Never touch the MR source branch, the worktree holding it, or any remote branch.
    - Then land on the base branch: the switch runs in the main checkout (`git -C <main-checkout> switch <base>`, the gate's Base answer, or the default branch), because the source worktree keeps the session's branch checked out and a branch cannot be checked out in two worktrees. The session continues from the main checkout.
 
-6. **Close the loop.** After the sweep, one sentence: `/retro` — the in-repo `retro` skill (`skills/ship/retro/`) — closes the loop in this session, before context clears. If the user declines, that sentence was the whole step; no follow-up.
+6. **Close the loop.** After the sweep, one sentence: `/retro` — the in-repo `retro` skill (`skills/engineering/ship/retro/`) — closes the loop in this session, before context clears. If the user declines, that sentence was the whole step; no follow-up.
 
 ## Boundaries
 

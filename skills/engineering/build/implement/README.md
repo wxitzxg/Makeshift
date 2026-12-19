@@ -20,7 +20,7 @@
 ## 权威出处
 
 - 权威源 §5.2、§5.4；第四编实现期承重冲突协议；第一编 §1.5.2 plan 五条语义
-- 完整权威源：`../../../docs/makeshift-development-system-v0.2.md`
+- 完整权威源：`../../../../docs/makeshift-development-system-v0.2.md`
 
 ## 备注
 

@@ -534,7 +534,7 @@ tracker 遵循"**机制必留，平台可配，写入受控**"：平台可为 Gi
 
 **槽位状态**沿用 §4.3.2 四态（已锁定／可自主／待实验／暂不接受），不另造状态机。**tracker 角色**沿用 Matt 五态（`needs-triage`／`needs-info`／`ready-for-agent`／`ready-for-human`／`wontfix`）＋两类（`bug`／`enhancement`），canonical 角色名与实际 label 串的映射由 tracker 配置提供，**未配就问用户、不猜**（Matt `to-spec`／`to-tickets`／`triage` 原文一致）。结论层齐全且契约经有权者确认→`ready-for-agent`→交 `to-spec`／`to-tickets`。
 
-**碎片续接**：直呼技能带 `issue #<N>` 时先读结论层与证据层，从已有槽位续，不从头来；产物交回写入。**不自动建 issue**——用户明确说"存下来"才建，建档走轻量路径（只建 issue＋写当前证据与槽位，不跑完整流程）。本地无 tracker 时落 `.scratch/<feature-slug>/`，文件头标"本地存储，未接 tracker"，不静默当作已同步。执行细则见 `skills/navigate/steer/references/work-item.md`。
+**碎片续接**：直呼技能带 `issue #<N>` 时先读结论层与证据层，从已有槽位续，不从头来；产物交回写入。**不自动建 issue**——用户明确说"存下来"才建，建档走轻量路径（只建 issue＋写当前证据与槽位，不跑完整流程）。本地无 tracker 时落 `.scratch/<feature-slug>/`，文件头标"本地存储，未接 tracker"，不静默当作已同步。执行细则见 `skills/engineering/discover/steer/references/work-item.md`。
 
 ## 4.7 场景×活动双轴路由（本次整合补齐）
 
@@ -863,7 +863,7 @@ stop_when: 结束、升级和回退条件
 
 > **哲学双表 ≠ 技能双表（读者分层）**：上面两张正交表是**设计期的因果说明**（为何名词与动作要分开定义），给人看、留在方案。落到 `SKILL.md` 给 agent 执行时，**动词表与动作契约表是同一批五个动作的两种列头，合并为一张「动作表」**（列：动作/作用于｜你要做｜吃什么→交什么｜找谁或去哪读）——同一批动作列两遍，agent 不知该执行哪张。名词表保留（定义对象，与动作正交）。故技能里是「名词表＋单张动作表」，方案里是「名词表＋动词表」的哲学推演，两者不矛盾：前者是执行视图，后者是设计视图。
 
-**装载契约（让 agent 知道，不是让作者知道）**：判据放在哪一层，决定它会不会被执行，也决定改动它要不要动内核。分层原则：**冻结签名常驻 `SKILL.md`，可迭代实现外置 `references/`**——① **常驻**：只有每个动作的"输入→产物"签名与调度顺序（动作表＋工作流一行一动作），构成内核与实现的唯一接口；② **按需读 reference**：判据全文放 reference——但 2026-11-26 起取景判据已随 framing 独立（见 §5.8）：`frame-rules.md`／`reframing.md`／机位指南归 `skills/core/framing/references/`，steer 不再持有 reference 目录，只留"调 framing 收快照"一行；**连判据名字都不复制进内核**——第 3 步只写"调 framing，产框快照，守护门验三栏"，凡复述 reference 内容的文字都是膨胀，删掉；改判据不必动内核；③ **把"读没读"变成"产物在不在"**：框快照要求带"命中哪条"、不变量带"来源"、显式排除带"理由"——不读判据就填不出具体条目，只能交空表；守护门见空表打回，空表即"没读"的可见痕迹。全塞 references 的后果是漏读一次就凭感觉划框（腐化入口）；全塞 `SKILL.md` 的后果是每次迭代判据都要改内核、且文件膨胀成"厚而糊"。**为何这样切**：会因实践迭代的是判据全文、措辞、判例、边界情况（实现层），只有输入／产物签名与调度顺序是分类骨架（契约层），几乎不变——改实现不动契约，正是可维护性的来源。**判据名字也算实现**：它会随实践改写（"改契约"改成"动 locked"是同一判据的两种措辞），把名字复制进内核就等于给迭代设了障碍。文本只能提高执行概率、不能保证；真正的保证还需行为评测实跑（关3 未执行的账，不因本契约而抹掉）。
+**装载契约（让 agent 知道，不是让作者知道）**：判据放在哪一层，决定它会不会被执行，也决定改动它要不要动内核。分层原则：**冻结签名常驻 `SKILL.md`，可迭代实现外置 `references/`**——① **常驻**：只有每个动作的"输入→产物"签名与调度顺序（动作表＋工作流一行一动作），构成内核与实现的唯一接口；② **按需读 reference**：判据全文放 reference——但 2026-11-26 起取景判据已随 framing 独立（见 §5.8）：`frame-rules.md`／`reframing.md`／机位指南归 `skills/engineering/discover/framing/references/`，steer 不再持有 reference 目录，只留"调 framing 收快照"一行；**连判据名字都不复制进内核**——第 3 步只写"调 framing，产框快照，守护门验三栏"，凡复述 reference 内容的文字都是膨胀，删掉；改判据不必动内核；③ **把"读没读"变成"产物在不在"**：框快照要求带"命中哪条"、不变量带"来源"、显式排除带"理由"——不读判据就填不出具体条目，只能交空表；守护门见空表打回，空表即"没读"的可见痕迹。全塞 references 的后果是漏读一次就凭感觉划框（腐化入口）；全塞 `SKILL.md` 的后果是每次迭代判据都要改内核、且文件膨胀成"厚而糊"。**为何这样切**：会因实践迭代的是判据全文、措辞、判例、边界情况（实现层），只有输入／产物签名与调度顺序是分类骨架（契约层），几乎不变——改实现不动契约，正是可维护性的来源。**判据名字也算实现**：它会随实践改写（"改契约"改成"动 locked"是同一判据的两种措辞），把名字复制进内核就等于给迭代设了障碍。文本只能提高执行概率、不能保证；真正的保证还需行为评测实跑（关3 未执行的账，不因本契约而抹掉）。
 
 **简洁纪律（本次一并落定，适用于全部技能）**：skill 的魅力是用**最简洁的语言**告诉 agent 怎么做——把 agent 当伙伴指导它干活，读到就知道下一步。判据：① 每个技能一个动词、一件事做到底（grill 之所以经典，因为就"不停拷问"一件事）；② 正文只放"读即会做"的判据，删掉重复解释、方案溯源、设计沿革与自我辩护；③ 隐喻只在基调句与双表的名词列出现，工作流步骤名直接用动词名＋作用于对象，不重复隐喻解释。反例：把同一件事在四个章节用四种措辞描述——字数越多，指令强度越低。
 
@@ -972,7 +972,7 @@ steer：调 framing 取景产框快照（缺事实按 framing 报的缺口回补
 
 **停止条件**：8 字段有归属（scene 已定、facts 有来源、risk／authority 明确）、守护门已过、保护带未被越界、若换过框已显式声明、该收的契约已立并经有权者确认；或事实／权限不足则停并说明卡在哪，升级有权者。确认前不进入实现。
 
-**正文骨架**（已落 `skills/navigate/steer/SKILL.md`，仅列章节职责）：定位（基调一句＋名词表＋单张动作表）→ 工作流（恢复工作项→调 framing 产框快照，报缺口则按缺口补光后重拍→守护门查空产物→填字段→逐轮调 grill／直达→收口）→ 守护门三类表 → 停止条件。判据常驻正文、机位知识按需读指南（§4.12.2 装载契约）；正文同样走"哲学编译成判据"，不写方案溯源。
+**正文骨架**（已落 `skills/engineering/discover/steer/SKILL.md`，仅列章节职责）：定位（基调一句＋名词表＋单张动作表）→ 工作流（恢复工作项→调 framing 产框快照，报缺口则按缺口补光后重拍→守护门查空产物→填字段→逐轮调 grill／直达→收口）→ 守护门三类表 → 停止条件。判据常驻正文、机位知识按需读指南（§4.12.2 装载契约）；正文同样走"哲学编译成判据"，不写方案溯源。
 
 **与 `wayfinder` 的边界（本次裁决）**：两者同为 user-invoked 编排器，是**并列入口，不是调用关系**——用户按请求规模自行选择（大而模糊／跨会话／多决策 → wayfinder 画地图；小而清晰／单问题 → steer 定性）；用户选哪个入口本身已是"用户决策"。据此**守护门不设"转 wayfinder"判定情形**：再建议一次是多余层。两者共享 `grill` 原语（wayfinder 原文 L111／L124／L79 分别以 grilling 命名 destination、广度画 frontier、解 grilling ticket）与已保留的 Matt issue tracker（§5.3）；不合并、不内化进 steer——wayfinder 强依赖 tracker 的 blocking／frontier 原生能力，属领域层（§5.7），塞进 steer 违反原子能力原则（§4.12）。**V1 排期不含 wayfinder**（§6.2 维持原状），是否单列阶段待后续定。
 
@@ -980,7 +980,7 @@ steer：调 framing 取景产框快照（缺事实按 framing 报的缺口回补
 
 steer 选机位 → 查 playbook 划框拆图。playbook 是 steer 消费的方法论，**只用于 steer 自己取景（产出带景深的分歧地图＋保护带，每项含 goal/scope），编译进 goal、不进 grill**——与"机位编译非传递"同模式（§4.13）。方向定为 **A 取景指南**，非"盘问脚本"：盘问分叉是 grill 的活（§4.13「定型≠建树」），playbook 若写成盘问清单会诱导 steer 越界替 grill 问话。
 
-**五段结构**（每机位一份，挂 `skills/core/framing/references/`）：
+**五段结构**（每机位一份，挂 `skills/engineering/discover/framing/references/`）：
 
 | 段 | 回答什么 |
 |---|---|
@@ -992,7 +992,7 @@ steer 选机位 → 查 playbook 划框拆图。playbook 是 steer 消费的方�
 
 **对 §4.5.1 的重解读**：该表"重点"列是**拆图与 goal 聚焦方向的提示**，不是"该盘问的清单"。盘问维度的去处另议——可抽为 grill 的 scene 参考（需扩 grill 薄输入契约，单独论），本轮不动 grill 契约、只标注。
 
-**已落五份**：需求探索、增量演进、方案设计、缺陷诊断、结构与演进（`skills/core/framing/references/{requirement,increment,solution,defect,structure}.md`）；增量那份沉淀 apiBaseUrl 实证，缺陷那份把根因五分流编进聚焦方向，结构那份把**质量目标＋行为保持边界＋结构方案＋验证证据**四类分歧同图共存、并把可观察行为写进保护带。小变更直达（direct）不建 playbook——它无需访谈，走最小契约（§4.5）。每份第④段分列「不变量（禁改）」与「典型显式排除（本轮不展开）」——后者给 agent 具体条目可填，使不读指南就交不出完整框表（§4.12.2 装载契约）。
+**已落五份**：需求探索、增量演进、方案设计、缺陷诊断、结构与演进（`skills/engineering/discover/framing/references/{requirement,increment,solution,defect,structure}.md`）；增量那份沉淀 apiBaseUrl 实证，缺陷那份把根因五分流编进聚焦方向，结构那份把**质量目标＋行为保持边界＋结构方案＋验证证据**四类分歧同图共存、并把可观察行为写进保护带。小变更直达（direct）不建 playbook——它无需访谈，走最小契约（§4.5）。每份第④段分列「不变量（禁改）」与「典型显式排除（本轮不展开）」——后者给 agent 具体条目可填，使不读指南就交不出完整框表（§4.12.2 装载契约）。
 
 > **本次裁决（撤回上一轮归属）**：此前写"结构与演进属 shape 消费的结构 playbook、不在 steer 场景 playbook 之列"，与本轮「shape 是定稿器、不是访谈入口」直接冲突——重构的**质量目标、行为保持边界、模式选择、验证证据**都是承重分歧，必须走 steer → grill，不能推给尚未落地的 shape。正确分工是**上下游两份不同资产**：`framing/references/structure.md` 是**取景指南**（选机位、拆图、划保护带），§5.4.3 的「重构 playbook」是 `shape` 的**定稿参考**（已决方案 → Change Contract、verification_seams、迁移/回退）。二者不重叠、不互相替代；shape 本体仍待 V1.2 落地。
 
@@ -1239,29 +1239,30 @@ authority:
 
 ```text
 skills/
-  steer/
+  engineering/
+    discover/steer/
+      SKILL.md
+      references/
+        work-item.md                  # 双层工作项结构＋Matt tracker 接入（本轮落）
+        scenes/{requirement,increment,solution,structure,defect,direct}.md
+        contracts/{goal,implementation,verification,diagnosis,change}.md
+        authority-and-risk.md
+        evaluation-e1-e10.md
+    design/shape/
+      SKILL.md
+      references/{module-design,structure-playbooks}.md
+    build/diagnose/
+      SKILL.md
+    build/implement/
+      SKILL.md
+      references/execution-and-ledger.md
+    build/verify/
+      SKILL.md
+  productivity/grill/
     SKILL.md
-    references/
-      work-item.md                  # 双层工作项结构＋Matt tracker 接入（本轮落）
-      scenes/{requirement,increment,solution,structure,defect,direct}.md
-      contracts/{goal,implementation,verification,diagnosis,change}.md
-      authority-and-risk.md
-      evaluation-e1-e10.md
-  grill/
-    SKILL.md
-  investigate/
+  productivity/investigate/
     SKILL.md
     references/evidence-record.md
-  shape/
-    SKILL.md
-    references/{module-design,structure-playbooks}.md
-  diagnose/
-    SKILL.md
-  implement/
-    SKILL.md
-    references/execution-and-ledger.md
-  verify/
-    SKILL.md
 ```
 
 刻意没有 `requirement/SKILL.md` 等六个平行入口，避免每个入口都成为一套完整开发流。必备配套（非第七/第八个流程技能）：沿用 Matt `setup-matt-pocock-skills` 与所选 tracker 操作文档，让 `steer`、`to-spec`、`to-tickets`、`implement`、`verify` 引用同一工作项。
