@@ -42,7 +42,7 @@ When you want a round sorted by what matters, ask for it: "which of these are ha
 
 ## 对用户 grill 技能的启示
 
-对照 `/home/zxg/workspace/wxitzxg/Makeshift/skills/core/grill/SKILL.md` 的 Round format（每题 ≥2 互斥选项 + trade-offs + 立场 + veto 行）：
+对照 `/home/zxg/workspace/wxitzxg/Makeshift/skills/productivity/grill/SKILL.md` 的 Round format（每题 ≥2 互斥选项 + trade-offs + 立场 + veto 行）：
 
 - **高度一致，无需引入元数据模板。** Matt 的三要素（title / body / recommended answer）正对应 grill 模板中的 `❓ <title>`、`Background:` 行、`➡️ Stance` 行。Matt 明确拒绝的 impact / priority / confidence 标签，grill 也没有——应保持没有。
 - **现有模板有一处可对照自查**：`(load-bearing: changes <deliverable / interface / verification>)` 出现在标题行，属于轻量的"为什么重要"说明，恰好符合 Matt 的原则——"If a decision matters more, the question body is the place to say why"（重要性写在题面里，不是元数据字段）。这是合规的，因为它是 body 内容而非可枚举的评分标签；但不宜再往标签化方向扩展（如加 impact 高/中/低分级）。

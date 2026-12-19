@@ -1239,29 +1239,30 @@ authority:
 
 ```text
 skills/
-  steer/
+  engineering/
+    discover/steer/
+      SKILL.md
+      references/
+        work-item.md                  # 双层工作项结构＋Matt tracker 接入（本轮落）
+        scenes/{requirement,increment,solution,structure,defect,direct}.md
+        contracts/{goal,implementation,verification,diagnosis,change}.md
+        authority-and-risk.md
+        evaluation-e1-e10.md
+    design/shape/
+      SKILL.md
+      references/{module-design,structure-playbooks}.md
+    build/diagnose/
+      SKILL.md
+    build/implement/
+      SKILL.md
+      references/execution-and-ledger.md
+    build/verify/
+      SKILL.md
+  productivity/grill/
     SKILL.md
-    references/
-      work-item.md                  # 双层工作项结构＋Matt tracker 接入（本轮落）
-      scenes/{requirement,increment,solution,structure,defect,direct}.md
-      contracts/{goal,implementation,verification,diagnosis,change}.md
-      authority-and-risk.md
-      evaluation-e1-e10.md
-  grill/
-    SKILL.md
-  investigate/
+  productivity/investigate/
     SKILL.md
     references/evidence-record.md
-  shape/
-    SKILL.md
-    references/{module-design,structure-playbooks}.md
-  diagnose/
-    SKILL.md
-  implement/
-    SKILL.md
-    references/execution-and-ledger.md
-  verify/
-    SKILL.md
 ```
 
 刻意没有 `requirement/SKILL.md` 等六个平行入口，避免每个入口都成为一套完整开发流。必备配套（非第七/第八个流程技能）：沿用 Matt `setup-matt-pocock-skills` 与所选 tracker 操作文档，让 `steer`、`to-spec`、`to-tickets`、`implement`、`verify` 引用同一工作项。
