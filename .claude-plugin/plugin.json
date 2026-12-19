@@ -33,6 +33,7 @@
     "./skills/engineering/ship/to-tickets",
     "./skills/engineering/ship/code-review",
     "./skills/engineering/ship/submit",
+    "./skills/engineering/ship/mr-review",
     "./skills/engineering/ship/setup",
     "./skills/engineering/ship/retro",
     "./skills/engineering/triage",

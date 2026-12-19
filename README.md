@@ -43,6 +43,7 @@ Makeshift/
     │   │   ├── to-tickets/        # 拆分任务
     │   │   ├── code-review/       # 两轴评审
     │   │   ├── submit/            # 提交与开 PR
+    │   │   ├── mr-review/         # PR 四轴评审（ADR 0003）
     │   │   ├── setup/             # 新仓冷启动
     │   │   └── retro/             # 复盘
     │   └── triage/                # 分票状态机

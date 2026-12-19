@@ -1,0 +1,5 @@
+interface:
+  display_name: "MR Review"
+  short_description: "Advisory four-axis review of an open PR"
+policy:
+  allow_implicit_invocation: false
