@@ -20,23 +20,36 @@ Makeshift/
 │   ├── architecture/              # baseline + glossary + adr/
 │   ├── agents/                    # tracker、triage labels、架构文档约定
 │   └── archive/                   # 设计演进史料（三份 v0.1，按内容改名）
-└── skills/                        # 按生命周期分桶（每技能一目录）
-    ├── navigate/steer/            # 主编排层 · steer 唯一主编排
-    ├── core/                      # 共享能力（被各入口与阶段调用）
-    │   ├── framing/               # 框定 · frame 快照与缺口命名
-    │   ├── grill/                 # 除雾 · 承重问题访谈
-    │   └── investigate/           # 调查 · 事实获取
-    ├── discover/                  # 场景入口层（薄入口调 steer；暂无技能，见 issue #2）
-    ├── design/                    # 设计阶段
-    │   ├── shape/                 # 塑形 · 确定代码整体形态
-    │   ├── to-spec/               # 保留操作（Matt）· 生成规格
-    │   └── to-tickets/            # 保留操作（Matt）· 拆分任务
-    ├── build/                     # 构建/证据闭环
-    │   ├── implement/             # 实施 · 按契约小批量落地
-    │   ├── diagnose/              # 诊断 · 异常解释与根因
-    │   └── verify/                # 验证 · 双轨证据（做→验→诊循环，非交付门禁）
-    ├── ship/                      # 交付层（预留：提交、评审门禁类）
-    └── productivity/              # 非工程技能（预留：grill-me、handoff 类）
+└── skills/                        # 对齐 fore 两层结构（每技能一目录）
+    ├── engineering/
+    │   ├── discover/              # 探索 · 访谈与事实
+    │   │   ├── steer/             # 主编排
+    │   │   ├── framing/           # 框定 · frame 快照与缺口命名
+    │   │   ├── grill-with-docs/   # 带架构文档的访谈入口
+    │   │   └── domain-modeling/   # 领域语言与 ADR
+    │   ├── design/                # 设计
+    │   │   ├── shape/             # 塑形 · 确定代码整体形态
+    │   │   ├── codebase-design/   # 深模块设计词汇
+    │   │   ├── fence-walker/      # 记录已定设计决策到 baseline
+    │   │   └── fence-wright/      # baseline 派生区扫描
+    │   ├── build/                 # 构建/证据闭环
+    │   │   ├── implement-spec/    # 按票实施
+    │   │   ├── tdd/               # 测试驱动
+    │   │   ├── implement/         # 占位 · 按契约小批量落地
+    │   │   ├── diagnose/          # 占位 · 异常解释与根因
+    │   │   └── verify/            # 占位 · 双轨证据
+    │   ├── ship/                  # 交付
+    │   │   ├── to-spec/           # 生成规格
+    │   │   ├── to-tickets/        # 拆分任务
+    │   │   ├── code-review/       # 两轴评审
+    │   │   ├── submit/            # 提交与开 PR
+    │   │   ├── setup/             # 新仓冷启动
+    │   │   └── retro/             # 复盘
+    │   └── triage/                # 分票状态机
+    └── productivity/              # 非工程原语
+        ├── grill/                 # 除雾 · 承重问题访谈
+        ├── investigate/           # 调查 · 事实获取
+        └── writing-for-agents/    # 面向 agent 的写作
 ```
 
 ---

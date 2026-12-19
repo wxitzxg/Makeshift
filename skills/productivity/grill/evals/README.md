@@ -1,6 +1,6 @@
 # grill 评测集（evals）
 
-> **状态：用例已设计，尚未实跑。** 被测对象 `skills/core/grill/SKILL.md` 已落地 v0.2（skill-up 一手字段待核实）；本目录定义"做到什么算合格"。
+> **状态：用例已设计，尚未实跑。** 被测对象 `skills/productivity/grill/SKILL.md` 已落地 v0.2（skill-up 一手字段待核实）；本目录定义"做到什么算合格"。
 > 格式参考阿里开源 `skill-up`（`schema_version: v1alpha1`），断言方式与字段以该工具实际版本为准。
 
 ## 一、用途
@@ -63,7 +63,7 @@ evals/
 
 ## 六、下一步
 
-1. 编写 `skills/core/grill/SKILL.md`（第一刀落地）；
+1. 编写 `skills/productivity/grill/SKILL.md`（第一刀落地）；
 2. 核实 skill-up 一手文档，确认本目录字段兼容性，必要时调整 `grill_input` 注入方式；
 3. 用 T1（Nacos 真实案例）做首个回放，验证 grill 是否会误问、是否会攻击前提；
 4. 逐步扩展到多案例回归。

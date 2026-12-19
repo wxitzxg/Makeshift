@@ -1,6 +1,6 @@
 # Structure finalization · three paths
 
-Pick one path to finalize. Framing lives in `skills/core/framing/references/structure.md`; this file only lands decided solutions into contracts.
+Pick one path to finalize. Framing lives in `skills/engineering/discover/framing/references/structure.md`; this file only lands decided solutions into contracts.
 
 ## Architecture design
 

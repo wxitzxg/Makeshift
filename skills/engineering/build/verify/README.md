@@ -20,7 +20,7 @@
 ## 权威出处
 
 - 权威源 §5.2、§5.4.1；第四编门禁三态与双轨验证；第六编 E5/E6
-- 完整权威源：`../../../docs/makeshift-development-system-v0.2.md`
+- 完整权威源：`../../../../docs/makeshift-development-system-v0.2.md`
 
 ## 备注
 

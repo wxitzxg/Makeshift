@@ -20,7 +20,7 @@
 ## 权威出处
 
 - 权威源 §5.2、§5.4.1；第四编契约分层；第一编 §1.5.2 QueryBean→SyncQuery 事故
-- 完整权威源：`../../../docs/makeshift-development-system-v0.2.md`
+- 完整权威源：`../../../../docs/makeshift-development-system-v0.2.md`
 
 ## 备注
 

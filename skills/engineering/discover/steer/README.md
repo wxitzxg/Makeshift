@@ -47,7 +47,7 @@
 |---|---|
 | `SKILL.md` | 给 agent 的执行指令：基调＋名词表＋单张动作表（3 动作）＋工作流 7 步＋守护门＋停止；不含维护者元注释 |
 
-八份判据（`scene.md`／`frame-rules.md`／`reframing.md`／五份机位指南）已随取景能力迁入 `../../core/framing/references/`。steer 不再持有 reference 目录——取景判据归 framing，治理判据（scope／authority／分型／锁定项重批）在 `SKILL.md` 守护门。
+八份判据（`scene.md`／`frame-rules.md`／`reframing.md`／五份机位指南）已随取景能力迁入 `../../discover/framing/references/`。steer 不再持有 reference 目录——取景判据归 framing，治理判据（scope／authority／分型／锁定项重批）在 `SKILL.md` 守护门。
 
 ## 备注
 
