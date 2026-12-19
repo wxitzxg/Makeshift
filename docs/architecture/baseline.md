@@ -65,6 +65,15 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 - **Seam contract**: writes only the derived zone of `docs/architecture/baseline.md`; the curated zone stays byte-identical. Investigation `unknowns[]` never enter the tables — they surface in the run report only.
 - **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
+<!-- module: mr-review -->
+### mr-review
+- **Responsibility**: advisory four-axis review of an open pull request (own pipeline's output, diff + PR metadata) — adjudicated report (Request changes / Approve), blocking findings independently verified, follow-up issues drafted.
+- **Not responsible for**: merge gate or tri-state judgment (verify/authority), implementing fixes, merging, automatic triggering, in-loop diff review (code-review, implement-spec step 7).
+- **Allowed dependencies**: none (fresh-context subagents; reads baseline, glossary, ADRs as review inputs; GitHub via `gh`).
+- **Forbidden dependencies**: every other skill (never invokes verify, code-review, implement-spec, or implement; user-invoked parallel entry after submit).
+- **Seam contract**: user-invoked after `/submit` with a PR URL, number, or branch; refuses without `docs/architecture/baseline.md`; returns an advisory report, one sticky PR note, inline comments on confirmed blocking findings, and follow-up issues.
+- **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
+
 ### Global red lines
 
 - A skill never writes another skill's artifacts (grill never writes work-item slots; only steer writes conclusions).
