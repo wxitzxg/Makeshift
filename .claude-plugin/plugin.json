@@ -1,0 +1,41 @@
+{
+  "name": "makeshift",
+  "version": "0.1.0",
+  "description": "Makeshift: self-owned SDD skills modeled on matt's skill suite, for daily spec-driven development.",
+  "author": {
+    "name": "wxitzxg"
+  },
+  "homepage": "https://github.com/wxitzxg/Makeshift",
+  "repository": "https://github.com/wxitzxg/Makeshift",
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "sdd",
+    "spec-driven-development",
+    "tdd",
+    "code-review",
+    "grilling",
+    "domain-modeling"
+  ],
+  "skills": [
+    "./skills/build/implement-spec",
+    "./skills/build/tdd",
+    "./skills/core/framing",
+    "./skills/core/grill",
+    "./skills/core/investigate",
+    "./skills/design/fence-walker",
+    "./skills/design/fence-wright",
+    "./skills/design/shape",
+    "./skills/design/to-spec",
+    "./skills/design/to-tickets",
+    "./skills/discover/domain-modeling",
+    "./skills/discover/grill-with-docs",
+    "./skills/navigate/steer",
+    "./skills/productivity/triage",
+    "./skills/ship/code-review",
+    "./skills/ship/retro",
+    "./skills/ship/setup",
+    "./skills/ship/submit"
+  ]
+}
