@@ -90,9 +90,9 @@ When every check passes, close the parent spec issue from the acceptance ticket'
 
 <issue-template>
 
-## Parent
+## Parent (optional)
 
-A reference to the parent spec issue on the tracker (the ticket is also created as a native sub-issue of it). If the source was the conversation rather than an existing issue, omit this section.
+The parent issue's title followed by its reference on the tracker, such as `Spec title #1` (the ticket is also created as a native sub-issue of it). If the source was the conversation rather than an existing issue, omit this section.
 
 ## What to build
 
