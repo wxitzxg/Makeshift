@@ -36,8 +36,8 @@ Makeshift/
     │   │   ├── implement-spec/    # 按票实施
     │   │   ├── tdd/               # 测试驱动
     │   │   ├── implement/         # 占位 · 按契约小批量落地
-    │   │   ├── diagnose/          # 占位 · 异常解释与根因
-    │   │   └── verify/            # 占位 · 双轨证据
+    │   │   ├── bug-diagnose/          # 占位 · 异常解释与根因
+    │   │   └── work-seal/            # 占位 · 双轨证据
     │   ├── ship/                  # 交付
     │   │   ├── to-spec/           # 生成规格
     │   │   ├── to-tickets/        # 拆分任务
@@ -80,9 +80,9 @@ Makeshift/
 | `grill` | 一次一个承重问题，暴露并解决分歧 | V1.1 |
 | `investigate` | 调查代码/文档/历史/运行事实，给来源与未知 | V1.2（V1.1 先内嵌） |
 | `shape` | 确定代码整体形态与 locked/可自主/重批边界 | V1.2 |
-| `diagnose` | 症状复现、竞争假设、单变量实验、根因 | V1.3 |
+| `bug-diagnose` | 症状复现、竞争假设、单变量实验、根因 | V1.3 |
 | `implement` | 按批准契约小批量实施，冲突暂停上报 | V1.2 |
-| `verify` | verification＋validation 双轨证据与门禁三态 | V1.3 |
+| `work-seal` | verification＋validation 双轨证据与门禁三态 | V1.3 |
 
 **两个保留操作**（复用 Matt 上游，不自建）：`to-spec`（生成规格）、`to-tickets`（拆分任务），均自 V1.2 接入。
 
@@ -98,7 +98,7 @@ Makeshift/
 |---|---|
 | V1.1 讨论提效 | `steer-lite` + `grill`；调查先内嵌；tracker 与最小恢复信息 |
 | V1.2 方案与实施守界 | `shape` + `implement`；接入 `to-spec`/`to-tickets` |
-| V1.3 诊断与可信完成 | `diagnose` + `verify`；根因分流、原始现场复验、双轨验收 |
+| V1.3 诊断与可信完成 | `bug-diagnose` + `work-seal`；根因分流、原始现场复验、双轨验收 |
 | V1.4 结构演进与固化 | 三份结构 playbook、完整回放评测、规则固化 |
 
 ---

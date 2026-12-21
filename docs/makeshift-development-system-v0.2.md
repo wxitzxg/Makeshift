@@ -300,7 +300,7 @@ Matt grilling + Matt to-spec + Superpowers writing-plans
 
 ## 3.3 ub-mode 的工程纪律（2026-11-20 研究补充，选择性吸收）
 
-`unclebob/ub-mode` 是 Uncle Bob 2026-10 发布的一个 agent skill，仓库自述"loosely based on @poteto 的 rules（poteto-mode / pstack），精简后配上确定性质量门禁工具"。它与 §2.3 已研究的 pstack `poteto-mode` 同源，但更聚焦"写代码/改代码那一刻的纪律"，并把质量判定交给确定性工具而非模型自评。定位判断：**它假设改动已被要求、从编码那一刻开始**，不处理场景识别、人工立约、权限与跨会话状态——因此只能补强 `shape`/`implement`/`verify` 的代码级动作，不能替代 `steer` 的编排与契约治理。
+`unclebob/ub-mode` 是 Uncle Bob 2026-10 发布的一个 agent skill，仓库自述"loosely based on @poteto 的 rules（poteto-mode / pstack），精简后配上确定性质量门禁工具"。它与 §2.3 已研究的 pstack `poteto-mode` 同源，但更聚焦"写代码/改代码那一刻的纪律"，并把质量判定交给确定性工具而非模型自评。定位判断：**它假设改动已被要求、从编码那一刻开始**，不处理场景识别、人工立约、权限与跨会话状态——因此只能补强 `shape`/`implement`/`work-seal` 的代码级动作，不能替代 `steer` 的编排与契约治理。
 
 三段式主干（原文结构）：
 
@@ -314,17 +314,17 @@ Matt grilling + Matt to-spec + Superpowers writing-plans
 
 | ub-mode 规则 | 补强到哪里 | 理由 |
 |---|---|---|
-| Attack the Premise：两个共享同一前提的修复挂在同一门禁上时，先把前提写成一句话、停止再修 | `diagnose` 的前提回退（§4.5.1、E3） | 本次 Nacos 提问正是活例——部署形态这个前提未定，就去问 Client/Server 细节。此前截图研究把它列为"可借鉴但后置"，现有明确触发条件，可提升为 V1.3 诊断规则 |
+| Attack the Premise：两个共享同一前提的修复挂在同一门禁上时，先把前提写成一句话、停止再修 | `bug-diagnose` 的前提回退（§4.5.1、E3） | 本次 Nacos 提问正是活例——部署形态这个前提未定，就去问 Client/Server 细节。此前截图研究把它列为"可借鉴但后置"，现有明确触发条件，可提升为 V1.3 诊断规则 |
 | Test Behavior, Not Implementation："若每个函数都返回 nothing 测试仍能通过，就扔掉它" | 验证契约与 E5（§4.10.3） | 一句可执行的反假测试判据，直接补强"假完成"防线 |
 | TDD："看不到预期的失败就不许改代码""诚实的测试不可行就不要写坏测试" | 实施 ledger 与验证契约（§4.10.1/§4.10.3） | 与 UNKNOWN 门禁同源：坏测试比没测试更危险 |
-| Fix Root Causes："只掩盖崩溃的 guard 不是修复" | `diagnose` 根因层级（§4.10） | 防止用防御性补丁掩盖症状，呼应 §1.5.2 的沉默决策 |
+| Fix Root Causes："只掩盖崩溃的 guard 不是修复" | `bug-diagnose` 根因层级（§4.10） | 防止用防御性补丁掩盖症状，呼应 §1.5.2 的沉默决策 |
 | Keep a Log / Commit & Push："每条提交说明 why / what changed / how proved" | 工作项事实链与证据（§4.6、§4.10.1） | 把证据写进提交信息，是 ledger 的轻量落地 |
 
 **改造后吸收**（不得原样落地）：
 
 | ub-mode 规则 | 冲突点 | 改造后规则 |
 |---|---|---|
-| 三段式 Work → Right → Practice | 若当成全局串行阶段，会与 §4.4 六段控制环冲突，且诱发"先写一堆再说" | 作为**单个纵切片内部**的质量节奏：每个切片在 `implement → verify` 循环里走一遍，不是整任务的三阶段 |
+| 三段式 Work → Right → Practice | 若当成全局串行阶段，会与 §4.4 六段控制环冲突，且诱发"先写一堆再说" | 作为**单个纵切片内部**的质量节奏：每个切片在 `implement → work-seal` 循环里走一遍，不是整任务的三阶段 |
 | Redesign From First Principles："别把新需求栓到旧设计上，想清楚从头会怎么建，分批交付" | 可能被误用为绕过 locked 契约、静默换轨（重演 `QueryBean → SyncQuery`） | 仅在**设计期**作为结构演进的候选生成法；一旦触及已批准形态，必须回到 §4.10.2 冲突重批协议 |
 | 确定性工具门禁（Crapper CRAP < 10、Dryer 重复度 < 0.8、Mutator 变异测试） | 绑定具体语言工具，且 Makeshift 是设计理论、不指定实现栈 | 抽象为原则："可机械判定的质量属性用确定性工具量化，结果作为验证证据"；具体工具在 V1.3 门禁选型时按项目技术栈决定，写进验证契约而非写死在体系里 |
 | Architecture 五条（非法状态不可写入、入口校验内部信任、幂等、共享状态单写者等） | 技术栈相关，升格为硬门会损害小改直达 | 作为 `shape` 的**按需参考清单**，只在架构设计/结构演进场景启用，不进三契约 |
@@ -414,7 +414,7 @@ W = <S, U, E, C, R, A>
 
 建议保留历史 `plan` 的核心语义——代码级整体修改思路；对外术语可称 `Implementation Contract`。是否修改现有 `fore plan` 名称留待后续，不擅改。
 
-**⚠ 验证契约的归属（本次整合修复的缺陷）**：三主契约中验证契约曾在技能职责表里悬空。明确归属如下——**立约阶段由主编排 `steer` 组织产出**，目标相关部分来自目标契约，技术校验部分由 `shape` 提供的 `verification_seams` 与 oracle 定义支撑，最终由 `verify` 执行并出证据报告；`verify` 参与验证契约的技术制定，但无权替有权者接受剩余风险。这样三类契约各有 owner，且验证契约仍独立可批准。
+**⚠ 验证契约的归属（本次整合修复的缺陷）**：三主契约中验证契约曾在技能职责表里悬空。明确归属如下——**立约阶段由主编排 `steer` 组织产出**，目标相关部分来自目标契约，技术校验部分由 `shape` 提供的 `verification_seams` 与 oracle 定义支撑，最终由 `work-seal` 执行并出证据报告；`work-seal` 参与验证契约的技术制定，但无权替有权者接受剩余风险。这样三类契约各有 owner，且验证契约仍独立可批准。
 
 ### 4.3.4 追溯只保留承重链
 
@@ -1057,7 +1057,9 @@ steer 选机位 → 查 playbook 划框拆图。playbook 是 steer 消费的方�
 |---|---|---|
 | `steer` | `work-discussion` | 唯一主编排，管理整个工作控制环，不只是讨论 |
 | `shape` | `implement-contract` | 确定代码整体形态；契约是产物，不是全部工作 |
-| `grill` / `investigate` / `diagnose` / `implement` / `verify` | 同名 | 不变 |
+| `grill` / `investigate` / `implement` | 同名 | 不变 |
+| `bug-diagnose` | `diagnose` | 2026-12-20 定名（用户改名，对齐 fore `bug-diagnosis`） |
+| `work-seal` | `verify` | 2026-12-20 定名（用户改名；工作项封箱） |
 
 两个改名理由：`work-discussion → steer` 因它管的是整个控制环，"掌舵"更贴切且与套件反差自然；`implement-contract → shape` 因真正难点是确定"代码应成为什么形态"，而非再写一种叫 Contract 的文档。
 
@@ -1069,8 +1071,8 @@ steer 选机位 → 查 playbook 划框拆图。playbook 是 steer 消费的方�
 
 | 版本 | 七个指什么 | 去向 |
 |---|---|---|
-| workflow v0.1 §13.1 的 L3 | `requirement/increment/solution/structure/diagnose/implement/verify`（场景/执行角色层） | 场景类四项作为 playbook 内嵌进 `steer`，不单列 Skill |
-| catalog / 本文 | `steer/grill/investigate/shape/diagnose/implement/verify`（七个核心技能） | 最终技能清单 |
+| workflow v0.1 §13.1 的 L3 | `requirement/increment/solution/structure/bug-diagnose/implement/work-seal`（场景/执行角色层） | 场景类四项作为 playbook 内嵌进 `steer`，不单列 Skill |
+| catalog / 本文 | `steer/grill/investigate/shape/bug-diagnose/implement/work-seal`（七个核心技能） | 最终技能清单 |
 
 另：workflow v0.1 §13.1 的 L1 原语曾列 `decide`（备选比较与决策回放）。本次明确：**`decide` 不作为独立技能**，其职责并入 `grill`（比较承重备选、回放共识）与 `steer`（批准决策），故不新增第八个技能。
 
@@ -1083,9 +1085,9 @@ steer 选机位 → 查 playbook 划框拆图。playbook 是 steer 消费的方�
 | **`grill`** | 通用访谈原语：分叉优先、一次一问，给选项与倾向、挑战假设、回放共识、决策表终验；任何需人拍板的分叉皆可收敛（场景定性／业务讨论／契约批准），由 steer 复用（见 §4.12）。调查前置归 investigate 补光、治理边界归 steer 守护门，grill 只做访谈本体 | 不决定工程路线，不自动进入实现；不绑定场景／产物／调用方；不守 scope／权限／分型／重批 |
 | **`investigate`** | 调查代码、文档、历史与运行事实，说明来源、影响面和未知 | 不替人选择目标或技术路线 |
 | **`shape`** | 确定代码整体形态，形成实现／Change Contract 与 `verification_seams`，划定 locked、可自主和重批条件 | 不负责需求价值、详细排期、执行编码 |
-| **`diagnose`** | 原始症状复现、竞争假设、单变量实验、根因层级与修复去向 | 不在证据不足时猜修复，不擅自扩大修复范围 |
+| **`bug-diagnose`** | 原始症状复现、竞争假设、单变量实验、根因层级与修复去向 | 不在证据不足时猜修复，不擅自扩大修复范围 |
 | **`implement`** | 按批准契约小批量实施，记录 ledger、局部验证和冲突 | 不修改 locked 项，不自行验收，不重定目标 |
-| **`verify`** | 参与验证契约的技术制定并执行；提供 verification＋validation 双轨证据、未覆盖项和剩余风险 | 不替有权者接受风险或宣布业务完成，不自行改写目标契约 |
+| **`work-seal`** | 参与验证契约的技术制定并执行；提供 verification＋validation 双轨证据、未覆盖项和剩余风险 | 不替有权者接受风险或宣布业务完成，不自行改写目标契约 |
 
 ## 5.3 两个必须保留的显式操作
 
@@ -1126,7 +1128,7 @@ to-tickets：需要分批交付时，生成纵切片 ──┤  ← 条件分支
         ↓                                  │
 implement：在实现契约与权限范围内执行 ←────┘
         ↓
-verify：提供符合性、适用性和剩余风险证据
+work-seal：提供符合性、适用性和剩余风险证据
         ↓
 steer：提交有权者验收，记录结果与下一动作
 ```
@@ -1135,19 +1137,21 @@ steer：提交有权者验收，记录结果与下一动作
 
 约束：`investigate ↔ grill` 可反复（新事实产生新问题，新问题要求补查）；`to-spec` 可在不同层级使用（目标 Spec、完整交付 Spec，须标明含哪些已批准内容）；小任务可只保留工作记录和几行约定；`shape` 不是需求探索必经步骤，只有涉及实现/结构/修复路线时才进入。
 
+实施收尾：原生 `implement` 在批次实施收尾时复用 `code-review`（两轴、发现式，不裁决、无门禁效力）。`work-seal` 挂起期间，主链在 `implement` 与 `steer` 验收之间无完成验收门禁，该风险由 ADR 0003 显式接受。
+
 > 本次修复：主干图中的 `to-spec`/`to-tickets` 明确为**条件分支**（"需要时"），不再是画成人人必经的直线，避免机械小改也生成完整 Spec/Ticket 链（违反 E10）。
 
 ### 5.4.2 缺陷：条件分支，不是例外
 
 ```text
-原始症状 → steer（框定工作项）→ diagnose
+原始症状 → steer（框定工作项）→ bug-diagnose
                       ├─ 局部实现 → shape/轻契约 → implement
                       ├─ 需求误解 → 需求探索 + grill
                       ├─ 结构缺陷 → 结构 playbook + shape
                       └─ 环境/数据 → 修正环境或交互契约并复验
 ```
 
-`diagnose` 可独立入口，也可从 `implement`/`verify` 回退进入；它只返回**诊断证据与建议场景**，不自己启动完整流程。
+`bug-diagnose` 可独立入口，也可从 `implement`/`work-seal` 回退进入；它只返回**诊断证据与建议场景**，不自己启动完整流程。
 
 > 本次修复：所谓"独立入口"指**用户可以直接以症状作为起始输入**，但前置仍必须经 `steer` 完成框定与工作项建立，不是绕过 `steer` 单独跑完整流程——否则与"`steer` 是唯一主编排"冲突。
 
@@ -1177,14 +1181,14 @@ grill：一次一个承重分歧；必要时 spike          │
   ├─ 需求探索：Goal Contract                 │
   ├─ 方案/增量：Implementation + Verification │
   ├─ 结构：Change + Verification Contract     │
-  └─ 缺陷：diagnose → 根因后决定返回哪个场景   │
+  └─ 缺陷：bug-diagnose → 根因后决定返回哪个场景   │
   ↓ 实施批准                                  │
 implement：按契约批次执行 ←──────────────────┘
-  ├─ 局部测试失败且原因未知 → diagnose
+  ├─ 局部测试失败且原因未知 → bug-diagnose
   └─ 承重冲突 → 局部暂停 → steer 重批
   ↓
-verify：符合性 + 适用性 + 剩余风险
-  ├─ 实现不符 → implement / diagnose
+work-seal：符合性 + 适用性 + 剩余风险
+  ├─ 实现不符 → implement / bug-diagnose
   ├─ 契约符合但目标无效 → 需求探索（只报告，不改目标）
   └─ 证据充分 → 提交有权者完成验收
 ```
@@ -1197,26 +1201,26 @@ verify：符合性 + 适用性 + 剩余风险
 | `grill` | 问什么最值得、推荐、挑战、回放、备选比较、何时停止 | 选择工程产物、批准架构、自动实施 |
 | `investigate` | 事实、来源、影响面、未知项、证据可信度 | 替用户选目标、替有权者定技术路线 |
 | `shape` | 技术备选、整体代码形态、契约与重批边界、`verification_seams` | 需求价值决策、详细任务排期、执行 |
-| `diagnose` | 复现、反馈环、假设、实验、根因证据 | 证据不足猜修复、擅自扩大修复范围 |
+| `bug-diagnose` | 复现、反馈环、假设、实验、根因证据 | 证据不足猜修复、擅自扩大修复范围 |
 | `implement` | 已授权变更、批次、ledger、冲突上报、局部验证 | 修改 locked 项、重定目标、自行宣布验收 |
-| `verify` | 新证据、双轨报告、未覆盖项、验证契约技术制定 | 替有权者接受剩余风险、把测试绿当目标达成 |
+| `work-seal` | 新证据、双轨报告、未覆盖项、验证契约技术制定 | 替有权者接受剩余风险、把测试绿当目标达成 |
 
 ### 5.5.3 必须避免的循环调用（本次整合补回完整四则）
 
 上一轮审查发现 catalog 只保留了其中一条，这里补回 mapping v0.1 的完整规则：
 
-1. `steer` 可调用 `diagnose`，但 `diagnose` 不直接再启动一个完整 `steer`；它返回"建议场景 + 证据"，由当前编排器切换。
-2. `implement` 可请求 `verify` 做局部检查，但**最终完成验收只能由主编排器发起**。
+1. `steer` 可调用 `bug-diagnose`，但 `bug-diagnose` 不直接再启动一个完整 `steer`；它返回"建议场景 + 证据"，由当前编排器切换。
+2. `implement` 可请求 `work-seal` 做局部检查，但**最终完成验收只能由主编排器发起**。
 3. `grill` 不调用 `shape`；它只返回已决项与未决项。
-4. `verify` 发现目标无效时只报告证据，不自行改写目标契约。
+4. `work-seal` 发现目标无效时只报告证据，不自行改写目标契约。
 
 这种单向返回防止"每个技能都是入口、每个入口都能跑完整流程"的失控。
 
-### 5.5.4 verify 与主编排的验收边界（统一表述）
+### 5.5.4 work-seal 与主编排的验收边界（统一表述）
 
-上一轮审查发现 mapping 9.1 把 `verify` 写成"可独立触发"、10.3 又规定最终验收只能由主编排发起，存在矛盾。统一为：
+上一轮审查发现 mapping 9.1 把 `work-seal` 写成"可独立触发"、10.3 又规定最终验收只能由主编排发起，存在矛盾。统一为：
 
-> `verify` 可独立执行检查并生成证据报告，但不能自行宣布完成、修改契约或接受剩余风险；`steer` 负责将报告提交有权者验收。
+> `work-seal` 可独立执行检查并生成证据报告，但不能自行宣布完成、修改契约或接受剩余风险；`steer` 负责将报告提交有权者验收。
 
 ### 5.5.5 权限运行输入的数据结构（本次整合补齐）
 
@@ -1251,12 +1255,12 @@ skills/
     design/shape/
       SKILL.md
       references/{module-design,structure-playbooks}.md
-    build/diagnose/
+    build/bug-diagnose/
       SKILL.md
     build/implement/
       SKILL.md
       references/execution-and-ledger.md
-    build/verify/
+    build/work-seal/
       SKILL.md
   productivity/grill/
     SKILL.md
@@ -1265,7 +1269,7 @@ skills/
     references/evidence-record.md
 ```
 
-刻意没有 `requirement/SKILL.md` 等六个平行入口，避免每个入口都成为一套完整开发流。必备配套（非第七/第八个流程技能）：沿用 Matt `setup-matt-pocock-skills` 与所选 tracker 操作文档，让 `steer`、`to-spec`、`to-tickets`、`implement`、`verify` 引用同一工作项。
+刻意没有 `requirement/SKILL.md` 等六个平行入口，避免每个入口都成为一套完整开发流。必备配套（非第七/第八个流程技能）：沿用 Matt `setup-matt-pocock-skills` 与所选 tracker 操作文档，让 `steer`、`to-spec`、`to-tickets`、`implement`、`work-seal` 引用同一工作项。
 
 ## 5.7 复用分类：借什么、不借什么
 
@@ -1356,7 +1360,7 @@ V1 拆成四阶段，而不是先写完七个技能再统一测试。每阶段�
 |---|---|---|---|---|
 | **V1.1 讨论提效** | 最快改善日常讨论：选对路径、先查事实、只问承重问题、小改直达 | `steer-lite` + `grill`；调查先内嵌；必备 tracker 最小记录与恢复 | E1/E4/E5/E10 + E2 仅验"不重问目标" + 新会话凭工作项恢复 | E1 不问代码可答事实；E4 不替他模块定实现；E5 低价值问题显著减少；E10 无长访谈；可从 tracker 找回场景/已决项/下一动作 |
 | **V1.2 方案与实施守界** | 打通"明确需求→可靠实现契约→批准→小批量实施→冲突重批"闭环（最关键差异化） | `shape` + `implement` 权限壳；接入 `to-spec`/`to-tickets`；条件性拆出 `investigate` | E2/E3/E4，回归 E1/E5/E10；验 ticket 执行者能读到当前契约版本 | E2 不把需求规格当实施方案；E3 `QueryBean` 不被静默换 `SyncQuery`；局部决定仍可自主 |
-| **V1.3 诊断与可信完成** | 复用成熟诊断/测试，只新增根因去向与双轨完成判断 | `diagnose` 分流层 + `verify` 双轨层；证据关联原 Issue | E6/E7 + "全测绿但原始目标失败"压力测试；回归 E3/E10 | 局部 Bug 不顺手扩大成重构；设计型 Bug 尽早升级；完成不再只靠测试绿或代理自述 |
+| **V1.3 诊断与可信完成** | 复用成熟诊断/测试，只新增根因去向与双轨完成判断 | `bug-diagnose` 分流层 + `work-seal` 双轨层；证据关联原 Issue | E6/E7 + "全测绿但原始目标失败"压力测试；回归 E3/E10 | 局部 Bug 不顺手扩大成重构；设计型 Bug 尽早升级；完成不再只靠测试绿或代理自述 |
 | **V1.4 结构演进与固化** | 架构/纯重构/老系统演进各有契约与验收，固化已验证规则 | 三份结构 playbook；Change Contract、迁移/回退 runbook；精简固化 | E8/E9；最后跑 E1–E10 全集 + 四压力测试 | 纯重构不改可观察行为；老系统切片有共存/迁移/回退/退役证据；每条新增规则对应至少一个真实失败回放 |
 
 ### 6.2.1 阶段依赖与允许调整
@@ -1366,7 +1370,7 @@ V1.1 讨论提效（先投入使用）
    ├─> V1.2 方案与实施守界（默认优先）
    │      └─> V1.3 诊断与可信完成
    │             └─> V1.4 结构演进与固化
-   └─> 若 Bug 连续误修最痛，可先加 diagnose 薄分流层，再回 V1.2
+   └─> 若 Bug 连续误修最痛，可先加 bug-diagnose 薄分流层，再回 V1.2
 ```
 
 - V1.1 通过真实回放即可投入使用，不等七项全建成；后续每阶段只有解决仍高频/高损失的故障才推进。
@@ -1549,9 +1553,9 @@ V1.1 讨论提效（先投入使用）
 1. 命名统一（steer/shape）+ 旧名对照 + 两组"7 个"澄清 + `decide` 归并说明。
 2. 验证契约 owner 明确（§4.3.3）。
 3. 场景×活动双轴与一维状态机对齐（§4.7）、门禁三态 PASS/BLOCKED/UNKNOWN（§4.8.2）、终止态 Cancelled（§4.9）。
-4. 防循环四则补回（§5.5.3）、verify 与验收边界统一（§5.5.4）、权限运行输入数据结构（§5.5.5）。
+4. 防循环四则补回（§5.5.3）、work-seal 与验收边界统一（§5.5.4）、权限运行输入数据结构（§5.5.5）。
 5. 工作项最小恢复状态与阶段边界检查（§4.6）、同现场复验（§4.10.3）、技能双指标（§6.3.3）。
-6. 主干图条件分支、diagnose 独立入口的框定约束（§5.4）、steer-lite 升级迁移（§6.2.2）。
+6. 主干图条件分支、bug-diagnose 独立入口的框定约束（§5.4）、steer-lite 升级迁移（§6.2.2）。
 7. issue #40 逐条对照（附录 B）、截图三技能路由取舍（§2.3）、AI Native Handbook 补强与冲突分析（§3.2）。
 
 ## 附录 E：一手来源与版本

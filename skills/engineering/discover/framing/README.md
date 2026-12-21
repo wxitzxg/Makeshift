@@ -30,7 +30,7 @@
 
 ## 边界
 
-不访谈（grill）、不调查取证（investigate／diagnose）、不拍板与治理（steer 守护门：scope／authority／分型／锁定项重批）、不编码。这些归属写在各自技能，不进本技能执行文字。
+不访谈（grill）、不调查取证（investigate／bug-diagnose）、不拍板与治理（steer 守护门：scope／authority／分型／锁定项重批）、不编码。这些归属写在各自技能，不进本技能执行文字。
 
 ## 备注
 

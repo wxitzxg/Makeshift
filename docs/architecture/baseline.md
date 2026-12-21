@@ -25,7 +25,7 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 - **Responsibility**: orchestration — framing calls, fact-gap filling via investigate, grill round scheduling, sole writer of work-item conclusion slots, guard gate.
 - **Not responsible for**: interviewing, tree building, coding, fact-finding; the manual chain (grill-with-docs → to-spec → to-tickets → implement-spec → submit) — user-invoked parallel entry, not routed through steer; "sole orchestrator" scopes to a single work item.
 - **Allowed dependencies**: framing, investigate, grill, shape (calls); work-item.md (format).
-- **Forbidden dependencies**: implement, verify, diagnose (not in its loop).
+- **Forbidden dependencies**: implement, work-seal, bug-diagnose (not in its loop).
 - **Seam contract**: callers invoke steer with a scene; it returns work-item slots and a tracker label. Skills it calls receive only their documented thin inputs.
 - **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
@@ -68,9 +68,9 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 <!-- module: mr-review -->
 ### mr-review
 - **Responsibility**: advisory four-axis review of an open pull request (own pipeline's output, diff + PR metadata) — adjudicated report (Request changes / Approve), blocking findings independently verified, follow-up issues drafted.
-- **Not responsible for**: merge gate or tri-state judgment (verify/authority), implementing fixes, merging, automatic triggering, in-loop diff review (code-review, implement-spec step 7).
+- **Not responsible for**: merge gate or tri-state judgment (work-seal/authority), implementing fixes, merging, automatic triggering, in-loop diff review (code-review, implement-spec step 7).
 - **Allowed dependencies**: none (fresh-context subagents; reads baseline, glossary, ADRs as review inputs; GitHub via `gh`).
-- **Forbidden dependencies**: every other skill (never invokes verify, code-review, implement-spec, or implement; user-invoked parallel entry after submit).
+- **Forbidden dependencies**: every other skill (never invokes work-seal, code-review, implement-spec, or implement; user-invoked parallel entry after submit).
 - **Seam contract**: user-invoked after `/submit` with a PR URL, number, or branch; refuses without `docs/architecture/baseline.md`; returns an advisory report, one sticky PR note, inline comments on confirmed blocking findings, and follow-up issues.
 - **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
