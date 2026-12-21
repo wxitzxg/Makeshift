@@ -28,6 +28,8 @@
     "./skills/engineering/design/fence-walker",
     "./skills/engineering/design/fence-wright",
     "./skills/engineering/build/implement-spec",
+    "./skills/engineering/build/implement",
+    "./skills/engineering/build/bug-diagnose",
     "./skills/engineering/build/tdd",
     "./skills/engineering/ship/to-spec",
     "./skills/engineering/ship/to-tickets",
