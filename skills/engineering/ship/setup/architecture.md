@@ -28,7 +28,7 @@ Read curated before derived because curated states what the module is meant to b
 
 ## Hard gate
 
-The skills that depend on the baseline refuse to run when `docs/architecture/baseline.md` is missing: `grill-with-docs`, `mr-gate`, `implement`, and `implement-spec`. On refusal, point the user at `/setup` when legacy documents exist, or at `/fence-wright` on a fresh repo.
+The skills that depend on the baseline refuse to run when `docs/architecture/baseline.md` is missing: `grill-with-docs`, `mr-review`, `implement`, and `implement-spec`. On refusal, point the user at `/setup` when legacy documents exist, or at `/fence-wright` on a fresh repo.
 
 Bare `grilling` is exempt for a planning or decision session with no module boundary. It requires the baseline as soon as the session declares one.
 

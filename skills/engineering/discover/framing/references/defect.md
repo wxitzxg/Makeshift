@@ -1,6 +1,6 @@
 # defect · framing guide
 
-Frame with scene=defect: root-cause forks in-frame; root-cause evidence decides whether requirement or solution forks join. Never build trees or prune. Evidence gathering is diagnose's job; you bound "which root-cause class to search".
+Frame with scene=defect: root-cause forks in-frame; root-cause evidence decides whether requirement or solution forks join. Never build trees or prune. Evidence gathering is bug-diagnose's job; you bound "which root-cause class to search".
 
 ## ① Signals
 
@@ -40,7 +40,7 @@ Root-cause fork goal: `remove the uncertainty of "root cause is <class>"`, facts
 
 - Drive-by features / big refactors → separate lens, separate work item.
 - Guessy fixes on thin evidence: observe first, never guess.
-- Non-reproducible gaps: never disguised as "doesn't exist"; hand to diagnose for evidence.
+- Non-reproducible gaps: never disguised as "doesn't exist"; hand to bug-diagnose for evidence.
 
 ## ⑤ Exit
 
