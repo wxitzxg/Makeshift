@@ -6,7 +6,6 @@ version: 1.0.0
 author: zhangxinguang
 allowed-tools: Read
 category: coding
-disable-model-invocation: true
 ---
 
 # framing

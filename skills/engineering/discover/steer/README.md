@@ -6,11 +6,11 @@
 
 ## 定位
 
-唯一主编排：**取景不是给问题归类，是决定这轮把什么框进来、把什么留在框外且不许动。** 调 framing 取景产「框快照」；framing 报缺口才调 investigate 补光、补齐重拍。经守护门判直达或走同一 grill 入口逐轮收敛，方案收敛后交 shape 定稿。steer 持有工作项状态、守治理边界，不自己取景、不替下游访谈或编码。user-invoked orchestrator（`disable-model-invocation: true`）。
+唯一主编排：接手意图/范围尚未框定的请求，先过 **Intent gate**（复述最终交付物＋范围＋明确不做什么交用户确认；歧义/高影响强制，低风险直达豁免），再调 framing 取景定机位（**取景不是给问题归类，是决定这轮把什么框进来、把什么留在框外且不许动**）；framing 报缺口才调 investigate 补光、补齐重拍。经守护门判直达或走同一 grill 入口逐轮收敛，方案收敛后交 shape 定稿。steer 持有工作项状态、守治理边界，不自己取景、不替下游访谈或编码；不是纯路由器/门卫（J-01-08），也不抢 grill-with-docs 的需求访谈。user-invoked orchestrator（`disable-model-invocation: true`）。
 
 ## 明确不负责
 
-不亲自取景／划框／换框（调 framing）、不追问／建树（grill）、不调查细节（investigate）、不编码、不拆 Ticket；不复制 tracker 操作细节。
+不亲自取景／划框／换框（调 framing，只验快照）、不亲自访谈／不追问／建树（grill；但门禁确保 grill 在每轮承重分叉发生）、不调查细节（investigate）、不编码、不拆 Ticket；不复制 tracker 操作细节。
 
 ## 输入 / 输出
 
@@ -36,7 +36,7 @@
 
 本技能是**独立交付物**：`SKILL.md` 是完整执行依据，Claude Code 只需本目录即可运行，不依赖任何外部文档。
 
-- `SKILL.md` 把哲学编译成**名词表（对象）＋单张动作表（作用于／做什么／吃什么→交什么／找谁）＋工作流 7 步**。设计上动词与名词正交（方案 §4.12.2），但 agent 眼里动词表与动作契约是同一批动作的两种列头，故合并为一张。
+- `SKILL.md` 把哲学编译成**名词表（对象）＋单张动作表（作用于／做什么／吃什么→交什么／找谁）＋工作流 8 步**。设计上动词与名词正交（方案 §4.12.2），但 agent 眼里动词表与动作契约是同一批动作的两种列头，故合并为一张。
 - **快照拆分（给维护者）**：取景／划框／换框三动作合并为 framing 的一个动作两模式，产物「框快照」独立可留存。steer 内核只留"调 framing＋按缺口补光＋守护门"三件事，判据全文随 framing 的 8 份 reference 走。补光改为 pull 触发（framing 报缺口才补），消除"scene 未定却补会改变 scene 的事实"的因果倒置。这样 framing 的判据怎么迭代都不动 steer 内核（详见方案 §5.2）。
 - **可维护性机制**：`SKILL.md` 的动作表是冻结签名——只告诉 agent"谁来做、吃什么、交什么、找谁"，签名不变时改实现不必动内核。冻结／可换／唯一接口这类维护语义写在本文件与方案，**不写进 `SKILL.md`**。
 - 简洁纪律：每个技能一个动词、一件事做到底；正文只放"读即会做"的判据；隐喻只在基调句与名词列出现。
@@ -45,13 +45,14 @@
 
 | 文件 | 作用 |
 |---|---|
-| `SKILL.md` | 给 agent 的执行指令：基调＋名词表＋单张动作表（3 动作）＋工作流 7 步＋守护门＋停止；不含维护者元注释 |
+| `SKILL.md` | 给 agent 的执行指令：基调＋名词表＋单张动作表（4 动作）＋工作流 8 步＋守护门＋停止；不含维护者元注释 |
 
 八份判据（`scene.md`／`frame-rules.md`／`reframing.md`／五份机位指南）已随取景能力迁入 `../framing/references/`。steer 不再持有 reference 目录——取景判据归 framing，治理判据（scope／authority／分型／锁定项重批）在 `SKILL.md` 守护门。
 
 ## 备注
 
 - **与 framing 的分工**：framing 是定框原语，产独立框快照；steer 调它、验快照、守治理边界。framing 可单独用（用户直接问"帮我框定这件事的范围"），也可被 steer 调用。
+- **与 grill-with-docs / wayfinder 的入口分工**：steer 接意图/范围未框定；grill-with-docs 接已有 baseline 且已框定的需求/设计访谈；wayfinder 接大而模糊的跨会话工作；三者并列不互调。steer 不亲自访谈，但门禁确保 grill 每轮承重分叉都发生（C-01 边界说明）。
 - **与 grill 的分工**：grill 是无状态访谈原语，只管"怎么问"，每轮收 `goal + facts + authority + stop_when`，可单独做纯访谈；治理归 steer 守护门，不进 grill。需求与方案分歧共用同一入口。
 - **与 shape 的分工**：方案分歧收敛且代码形态需要定稿时才进入 shape；shape 固化实现契约，不是第二个访谈入口。
 - **与 wayfinder 的边界**：同为 user-invoked 编排器，并列入口、非调用关系——大而模糊／跨会话用 wayfinder，单工作项用 steer。守护门不设「转 wayfinder」情形；V1 排期不含 wayfinder。
