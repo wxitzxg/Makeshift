@@ -1,6 +1,6 @@
 # Chain Workflow: grill-with-docs → to-spec → to-tickets → implement-spec → submit
 
-The chain is this repo's user-invoked delivery workflow: five commands the user runs in order to take a design question to a merged pull request. This file tells agent consumers what the chain is, in what order its five commands run, and how it relates to `steer` — so that reading steer's orchestrator role (see `skills/engineering/discover/steer/SKILL.md`) is not misread as the chain being a violation of it.
+The chain is this repo's user-invoked delivery workflow: five commands the user runs in order to take a design question to a merged pull request. This file tells agent consumers what the chain is, in what order its five commands run, and how it relates to `steer` — so that reading `steer` as the "唯一主编排" (`skills/engineering/discover/steer/README.md:1`) is not misread as the chain being a violation of it.
 
 ## The five steps, in order
 
@@ -18,7 +18,7 @@ The output of each step is the input of the next: `grill-with-docs` produces the
 
 The chain is a **user-invoked parallel entry**: the user invokes each command directly. It coexists with `steer` the same way `wayfinder` does — an alternate way into the skill pack, not a path `steer` dispatches.
 
-This resolves the apparent conflict with steer's "sole orchestrator" wording: that uniqueness is scoped to **a single work item** — within one work item, `steer` is the only orchestrator. The chain lives outside any single work item; it is not routed through steer, and steer does not route to it. Neither workflow outranks the other; they are parallel entries serving different ways of working.
+This resolves the apparent conflict with steer's "唯一主编排" wording: that uniqueness is scoped to **a single work item** — within one work item, `steer` is the only orchestrator. The chain lives outside any single work item; it is not routed through steer, and steer does not route to it. Neither workflow outranks the other; they are parallel entries serving different ways of working.
 
 ## No nesting
 

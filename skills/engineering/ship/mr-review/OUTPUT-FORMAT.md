@@ -20,7 +20,7 @@ One note per pull request, updated in place across re-runs (sticky note — see 
 #### Axis 1: architecture and placement
 
 1. **`blocking` <title>** at `path:line`
-   - Evidence: <the code, or the ADR line>
+   - Evidence: <the code, the ADR, or the conventions line>
    - Why it blocks: <the rule or the failure path>
    - Fix: <the concrete change>
 2. **`should-fix` <title>** at `path:line`: <one line, with the fix>
@@ -85,7 +85,7 @@ Found while reviewing <pull request link>.
 - [ ] `path:line`: <finding one>
 - [ ] `path:line`: <finding two>
 
-Evidence: <the code path, or the ADR line>
+Evidence: <the code path, the ADR, or the conventions line>
 Acceptance: <how a reviewer can tell the issue is done>
 ```
 

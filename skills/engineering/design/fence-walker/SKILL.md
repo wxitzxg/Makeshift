@@ -1,6 +1,6 @@
 ---
 name: fence-walker
-description: Record settled design decisions in a project's architecture baseline. Use when a design or implementation session changes what a module is meant to be: its responsibility, what it is not responsible for, its allowed or forbidden dependencies, its seam contract, its cross-repo owner, or a global red line. Writes the curated zone of docs/architecture/baseline.md inline, and writes nothing when no positioning decision lands.
+description: Record settled design decisions in a project's architecture baseline, only when the user invokes this skill by name. Use it while a design or implementation session is changing what a module is meant to be: its responsibility, what it is not responsible for, its allowed or forbidden dependencies, its seam contract, its cross-repo owner, or a global red line. Writes the curated zone of docs/architecture/baseline.md inline, and writes nothing when no positioning decision lands.
 disable-model-invocation: true
 ---
 

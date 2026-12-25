@@ -58,7 +58,7 @@ If it is installed, ask exactly one question:
 
 The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so `triage` applies existing labels instead of creating duplicates.
 
-**Section C: Architecture docs.** Default to **single-context**: one `docs/architecture/glossary.md` and one `docs/architecture/adr/` directory, beside the baseline at `docs/architecture/baseline.md`. This fits almost every repo; write it without asking.
+**Section C: Architecture docs.** Default to **single-context**: one `docs/architecture/glossary.md` and one `docs/architecture/adr/` directory. This fits almost every repo; write it without asking. `setup` creates the layout and migrates legacy docs only — `docs/architecture/baseline.md` is a fence-tool artifact, written by `/fence-wright` and never by hand.
 
 Offer **multi-context** (a `docs/architecture/glossary-map.md` pointing to one `glossary.md` per context under `docs/architecture/<context>/`) only when exploration found monorepo signals. Then confirm which layout they want.
 

@@ -10,6 +10,8 @@ Collect candidates only from caller `facts[]` and the items the scene itself nam
 
 ## Crossing sort (items that belong elsewhere)
 
+"Belongs elsewhere" is judged from the caller's facts and the repo's own ownership evidence — the glossary, the ADRs, and the module or directory structure. No evidence names an owner → the item stays in-frame or becomes a gap; never route it on a guess.
+
 | Candidate | Route |
 |---|---|
 | Missing fact to judge it | `need light + gaps[]` — caller investigates, then re-shoot |

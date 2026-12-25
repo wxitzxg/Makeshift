@@ -26,7 +26,7 @@ Framing decides what enters this round and what stays out untouched — not clas
 - **gaps[]**: entries inside need light, each `gap class｜missing fact｜why it blocks framing`; an unnamed gap gives the caller no route to investigate.
 - **Approved contract**: a locked or authority-approved decision, observable behavior, or interface promise; an unapproved promise is not one, because treating it as an invariant locks unapproved behavior.
 - **Scope before scan**: collect candidates only after the caller's facts and the scene's own items are in hand, and only from those; scanning everything first swallows drive-by refactors and theoretical work.
-- **Crossing sort**: fixed routing for items that belong elsewhere — missing fact → need light + gap; seam ownership decision → in-frame with rule hit or load-bearing to caller; another module's change or out-of-round work → exclusions with reason + later home, or caller; never into in-frame, because merging bloats the frame or silently drops an orphan.
+- **Crossing sort**: fixed routing for items that belong elsewhere, "elsewhere" judged from caller facts plus the glossary, ADRs and repo structure — missing fact → need light + gap; seam ownership decision → in-frame with rule hit or load-bearing to caller; another module's change or out-of-round work → exclusions with reason + later home, or caller; never into in-frame, because merging bloats the frame or silently drops an orphan.
 - **Frame snapshot**: the sole product of one call, a standalone saved and version-comparable asset; a missing column or field hides orphans or out-of-frame guarantees.
 - **In-frame**: decision-closure column admitted by the admission rules, each item `fork | goal | scope | rule hit | depth`; a missing field hides why the item entered the frame.
 - **Invariants**: out-of-frame no-touch column, each `constraint | source | untouchable`, source restricted to the approved contract; an omitted source is not an invariant.
@@ -65,6 +65,8 @@ diff (re-shoot mandatory): prev→new lens | triggering facts + source | fate of
 ```
 
 Completeness self-check before handover: ① three columns cover the scene, pairwise disjoint — orphan or overlap → re-judge; ② every required field is present, every invariant source is the approved contract, every exclusion has reason + later home — missing any → refuse to shoot, re-judge or return need light; ③ lens checked against the guide's §1 signals (direct skips); ④ re-shoot diff complete — empty diff = silent reframe, forbidden.
+
+An old snapshot that carries a `boundary:` line: on the next re-shoot that line is retired, and the retirement is written into `fate of decided items` — what it named survives as an invariant or an exclusion, never as an unrecorded disappearance.
 
 ## Workflow
 

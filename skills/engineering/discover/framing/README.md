@@ -22,7 +22,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `SKILL.md` | 给 agent 的执行指令：吃什么→交什么、框快照格式、工作流 6 步、边界、停止 |
+| `SKILL.md` | 给 agent 的执行指令：吃什么→交什么、框快照格式、工作流 5 步、边界、停止 |
 | `references/scene.md` | 选机位路由：六机位识别信号索引＋三条约束 |
 | `references/frame-rules.md` | 划框判据：scope before scan／crossing sort、三准入判据全文、apiBaseUrl 判例、完备核对、景深 |
 | `references/reframing.md` | 重拍判定：触发条件、差异三要素、不得静默换框 |

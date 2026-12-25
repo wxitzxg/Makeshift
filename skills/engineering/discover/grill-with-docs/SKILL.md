@@ -10,11 +10,11 @@ Call the Skill tool twice: once for "grill", once for "domain-modeling". `grill`
 
 ## The session layer
 
-The session works at the development design layer, and stays there. Management decisions are settled inputs: whether the work happens, its priority, schedule, staffing and ownership, and business acceptance. Never ask one. When a management decision is genuinely unresolved, record it as a **pending precondition** with an explicit assumption, and continue the design without asking the question and without filing an issue.
+The session works at the development design layer, and stays there. Management decisions are settled inputs: whether the work happens, its priority, schedule, staffing and ownership, and business acceptance. Never ask one. When a management decision is genuinely unresolved, record it as a **pending precondition** with an explicit assumption, and continue the design without asking the question and without filing an issue. A pending precondition stays with the design's assumptions, never on grill's out-of-scope list — it is not a filed issue or a parked follow-up.
 
 ## Closing the session
 
-When the grill frontier is empty and the user confirms shared understanding, restate grill's out-of-scope list first: the confirmation covers it. Then do not end on an open note: state how you classify the outcome, with your reasons, and close according to that classification. The user can overrule a classification; if they do, reclassify and continue.
+When the grill frontier is empty and the user confirms shared understanding, restate grill's out-of-scope list and every pending precondition first: the confirmation covers both. Then do not end on an open note: state how you classify the outcome, with your reasons, and close according to that classification. The user can overrule a classification; if they do, reclassify and continue.
 
 - **Decision**: the conclusion already landed as an ADR or a `docs/architecture/glossary.md` update during the session. Point at it, tell the user they do not need `/to-spec`, and stop.
 - **Small change**: one tweak small enough to finish in the current context window. Recommend `/implement`, with reasons.
