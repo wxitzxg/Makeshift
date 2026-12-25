@@ -7,9 +7,9 @@ Re-shoot is decided by this file and declared. Re-shoot is normal viewfinder use
 Re-shoot on **new sourced facts** when either holds:
 
 - The new fact invalidates the old `scene` (lens); or
-- The new fact changes the frame surface — any change in lens, boundary, in-frame, invariants, or exclusions field membership or source.
+- The new fact changes the frame surface — any change in lens, in-frame, invariants, or exclusions field membership or source.
 
-Why: checking only lens changes misses scope and boundary changes, and a pure subjective new angle is not a fact.
+Why: checking only lens changes misses scope changes, and a pure subjective new angle is not a fact.
 
 ## Test
 

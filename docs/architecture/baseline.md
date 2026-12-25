@@ -10,7 +10,7 @@
 
 - Domain language: [glossary.md](glossary.md)
 - Decisions: [adr/](adr/)
-- Consumer contract: [../agents/architecture.md](../agents/architecture.md)
+- Architecture docs: [../agents/architecture.md](../agents/architecture.md)
 <!-- pointers:end -->
 
 <!-- curated:start -->
@@ -69,9 +69,9 @@ Makeshift is a skill pack: its "modules" are the skills. Entries reflect the des
 ### mr-review
 - **Responsibility**: advisory four-axis review of an open pull request (own pipeline's output, diff + PR metadata) — adjudicated report (Request changes / Approve), blocking findings independently verified, follow-up issues drafted.
 - **Not responsible for**: merge gate or tri-state judgment (work-seal/authority), implementing fixes, merging, automatic triggering, in-loop diff review (code-review, implement-spec step 7).
-- **Allowed dependencies**: none (fresh-context subagents; reads baseline, glossary, ADRs as review inputs; GitHub via `gh`).
+- **Allowed dependencies**: none (fresh-context subagents; reads glossary, ADRs, conventions as review inputs; GitHub via `gh`).
 - **Forbidden dependencies**: every other skill (never invokes work-seal, code-review, implement-spec, or implement; user-invoked parallel entry after submit).
-- **Seam contract**: user-invoked after `/submit` with a PR URL, number, or branch; refuses without `docs/architecture/baseline.md`; returns an advisory report, one sticky PR note, inline comments on confirmed blocking findings, and follow-up issues.
+- **Seam contract**: user-invoked after `/submit` with a PR URL, number, or branch; returns an advisory report, one sticky PR note, inline comments on confirmed blocking findings, and follow-up issues.
 - **Cross-repo owner**: wxitzxg/Makeshift (tracker: GitHub)
 
 ### Global red lines

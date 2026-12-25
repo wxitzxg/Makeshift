@@ -43,29 +43,25 @@ A missing description, a failing pipeline, and unlinked closed issues are **find
 
 ## 4. Load context
 
-When `docs/architecture/baseline.md` is missing from the worktree, **refuse the review**: stop before dispatching the axes, read no legacy path, and name the baseline as the missing gate. Point at `/setup` when legacy documents (`GLOSSARY.md`, `CONTEXT.md`, `GLOSSARY-MAP.md`, `CONTEXT-MAP.md`, `docs/adr/`, `.agents/adr/`, `docs/decisions/`) exist, and at `/fence-wright` on a fresh repo. A missing baseline is not an `Approve`, a `Request changes`, or a `Blocked by preflight`; it is a refusal to review.
+Read `docs/agents/architecture.md` first. It is the single source for the layout and the read order. Then read the sources it names: the glossary or the glossary the map names, the ADRs, and the conventions. Do not fall back to a legacy path.
 
-Read `docs/agents/architecture.md` first. It is the single source for the layout and the read order. Then read the sources it names: the baseline (curated zone first, then derived), the glossary or the glossary the map names, the ADRs, and the conventions. Parse the baseline against `docs/agents/baseline-format.md`. Do not fall back to a legacy path.
-
-Build the **baseline slice** for the touched modules: responsibility, non-responsibility, allowed and forbidden dependencies, entry points, seam contracts, red lines, relevant ADRs. A module without an entry is reviewed from its code and public interface, and its conclusions are labelled **inferred**.
-
-Record a baseline that is stale about pre-existing code as a **gap**, never a blocking finding. When the diff redefines a module's positioning, entry point, dependency, seam contract, or red line and the baseline carries no matching change, that is **blocking**.
+Judge each touched module from its code and public interface; cite the ADR or the documented convention when one covers it.
 
 Write the claimed intent in one sentence from the title, description, linked issues, commits, and any spec the branch's tickets point at (search `docs/`, `specs/`, `.scratch/`). An empty description makes the intent `inferred`.
 
-**Done when** the baseline gate passed, every touched module has a cited entry or an `inferred` label, every stale pre-existing fact is recorded as a gap, and the intent has a source.
+**Done when** every touched module has a cited rule or is judged from its code and interface, and the intent has a source.
 
 ## 5. Dispatch the axes
 
 Start each axis agent with a fresh context. Axes 1 (architecture and placement) and 4 (intent and scope) read the full diff. Axes 2 (design and reuse) and 3 (correctness and tests) read it whole when small; above 20 files or 800 changed lines, group by module or directory and give each group its own agent.
 
-Each brief carries the worktree path, the diff command, the baseline slice, the PR metadata (title, description, linked issues, pipeline status), the intent, and the rubric. Each finding cites `path:line`; judgement calls are named; a severity is proposed. The agent reviews directly, spawns no agents, and invokes no other review skill.
+Each brief carries the worktree path, the diff command, the module context gathered in step 4, the PR metadata (title, description, linked issues, pipeline status), the intent, and the rubric. Each finding cites `path:line`; judgement calls are named; a severity is proposed. The agent reviews directly, spawns no agents, and invokes no other review skill.
 
 **Done when** every axis and every file group has reported.
 
 ## 6. Verify blocking findings
 
-Each candidate blocking finding goes to a fresh verifier with the cited location, the baseline or ADR line, and the claimed defect. It returns `CONFIRMED`, `REJECTED`, or `DOWNGRADE` (to `should-fix` or `nit`). The verifier reviews directly, spawns no agents, and invokes no other review skill.
+Each candidate blocking finding goes to a fresh verifier with the cited location, the ADR or convention line, and the claimed defect. It returns `CONFIRMED`, `REJECTED`, or `DOWNGRADE` (to `should-fix` or `nit`). The verifier reviews directly, spawns no agents, and invokes no other review skill.
 
 Drop rejected findings, apply downgrades, and recompute the decision. `should-fix` and `nit` stay unverified.
 
@@ -79,13 +75,13 @@ Drop rejected findings, apply downgrades, and recompute the decision. `should-fi
 | At least one confirmed blocking finding | `Request changes` |
 | No blocking findings | `Approve` |
 
-The decision is **advisory**. It opens the report and recommends; it stops no merge and holds no authority. A blocking finding cites a baseline entry, an ADR, a documented convention, or a concrete failure path. A preference is `should-fix` or `nit`.
+The decision is **advisory**. It opens the report and recommends; it stops no merge and holds no authority. A blocking finding cites an ADR, a documented convention, or a concrete failure path. A preference is `should-fix` or `nit`.
 
 **Done when** the decision follows from the verified findings, and the report names the rule that produced it.
 
 ## 8. Draft
 
-Follow [OUTPUT-FORMAT.md](OUTPUT-FORMAT.md): decision first, findings by axis with evidence, why, and fix, then an ordered fix plan for the blocking items. Group `should-fix` and `nit` findings into follow-up issues by module or theme; a pre-existing problem goes to an issue or a baseline gap, never the blocking list.
+Follow [OUTPUT-FORMAT.md](OUTPUT-FORMAT.md): decision first, findings by axis with evidence, why, and fix, then an ordered fix plan for the blocking items. Group `should-fix` and `nit` findings into follow-up issues by module or theme; a pre-existing problem goes to an issue, never the blocking list.
 
 **Done when** the draft note and the proposed issue list are ready to read.
 

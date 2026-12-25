@@ -30,8 +30,8 @@ Makeshift/
     │   ├── design/                # 设计
     │   │   ├── shape/             # 塑形 · 确定代码整体形态
     │   │   ├── codebase-design/   # 深模块设计词汇
-    │   │   ├── fence-walker/      # 记录已定设计决策到 baseline
-    │   │   └── fence-wright/      # baseline 派生区扫描
+    │   │   ├── fence-walker/      # 默认关闭 · 用户显式调用：记录已定设计决策到 baseline
+    │   │   └── fence-wright/      # 默认关闭 · 用户显式调用：baseline 派生区扫描
     │   ├── build/                 # 构建/证据闭环
     │   │   ├── implement-spec/    # 按票实施
     │   │   ├── tdd/               # 测试驱动

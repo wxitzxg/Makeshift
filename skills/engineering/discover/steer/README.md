@@ -52,7 +52,7 @@
 ## 备注
 
 - **与 framing 的分工**：framing 是定框原语，产独立框快照；steer 调它、验快照、守治理边界。framing 可单独用（用户直接问"帮我框定这件事的范围"），也可被 steer 调用。
-- **与 grill-with-docs / wayfinder 的入口分工**：steer 接意图/范围未框定；grill-with-docs 接已有 baseline 且已框定的需求/设计访谈；wayfinder 接大而模糊的跨会话工作；三者并列不互调。steer 不亲自访谈，但门禁确保 grill 每轮承重分叉都发生（C-01 边界说明）。
+- **与 grill-with-docs / wayfinder 的入口分工**：steer 接意图/范围未框定；grill-with-docs 接已框定的需求/设计访谈；wayfinder 接大而模糊的跨会话工作；三者并列不互调。steer 不亲自访谈，但门禁确保 grill 每轮承重分叉都发生（C-01 边界说明）。
 - **与 grill 的分工**：grill 是无状态访谈原语，只管"怎么问"，每轮收 `goal + facts + authority + stop_when`，可单独做纯访谈；治理归 steer 守护门，不进 grill。需求与方案分歧共用同一入口。
 - **与 shape 的分工**：方案分歧收敛且代码形态需要定稿时才进入 shape；shape 固化实现契约，不是第二个访谈入口。
 - **与 wayfinder 的边界**：同为 user-invoked 编排器，并列入口、非调用关系——大而模糊／跨会话用 wayfinder，单工作项用 steer。守护门不设「转 wayfinder」情形；V1 排期不含 wayfinder。
