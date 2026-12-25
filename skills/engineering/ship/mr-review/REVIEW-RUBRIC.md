@@ -2,11 +2,7 @@
 
 The four axes below are the review's reference. Each axis agent reads only its own section, plus **Severity** and **Evidence rules**. The orchestrator reads **Blocking criteria** when it verifies and decides.
 
-## Baseline gate
-
-Read `docs/agents/architecture.md` first. It states the layout and the read order. If the baseline it names is missing, the review refuses before any axis agent starts. There is no `inferred` fallback and no legacy path to read: point at `/setup` when legacy documents exist, and at `/fence-wright` on a fresh repo.
-
-The gate's value is bounded by the baseline's substance: on a repo whose curated zone is thin, the architecture axis has little to cite. That is accepted; the baseline gate stays uniform across the skill pack. Revisit when real review cases accumulate. (This is the only gate in this skill: it guards the review's own precondition, not the merge.)
+Read `docs/agents/architecture.md` for the layout and the read order. ADRs and documented conventions are the citable rules; a module's own code and public interface carry the rest.
 
 ## Severity
 
@@ -18,9 +14,9 @@ The gate's value is bounded by the baseline's substance: on a repo whose curated
 
 ## Evidence rules
 
-- Every finding cites `path:line` in the worktree, or `path:line` in the baseline, the ADR, or the conventions file.
+- Every finding cites `path:line` in the worktree, or `path:line` in the ADR or the conventions file.
 - A judgement call is written as one: "possible Feature Envy", "possible shallow module".
-- A `blocking` finding cites either a rule (baseline entry, ADR, documented convention) or a concrete failure path: the input, the state, and the wrong result.
+- A `blocking` finding cites either a rule (ADR, documented convention) or a concrete failure path: the input, the state, and the wrong result.
 - Skip anything the repo's tooling already enforces: formatting, lint rules, type errors, import ordering.
 - Report one finding in one axis. When two axes could own it, the axis whose rule it breaks owns it.
 
@@ -30,16 +26,15 @@ The question: does the change keep each module the module it was?
 
 Check:
 
-- **Responsibility**: does the code land in the module whose baseline entry owns that responsibility? Does it add a responsibility the entry explicitly excludes?
+- **Responsibility**: does the code land in the module that already owns that responsibility? Does it add a responsibility the module's own docs or interface exclude?
 - **Layer**: controller, application, domain, adapter, utility. Does the logic sit in the layer that owns it, with one reason to change?
-- **Dependency direction**: does the change add an edge the baseline forbids, reverse an allowed edge, or create a cycle? Read the import graph or build file, not just the new import line.
-- **Contract ownership**: when a type, interface, or protocol moves, does it land in the module the baseline names as its owner? Does the new owner force a downstream dependency the baseline avoids?
+- **Dependency direction**: does the change add an edge the repo's structure excludes, reverse an established edge, or create a cycle? Read the import graph or build file, not just the new import line.
+- **Contract ownership**: when a type, interface, or protocol moves, does it land in the module that owns it? Does the new owner force a downstream dependency the repo avoids?
 - **ADR consistency**: does the change contradict an accepted ADR? Cite the ADR line.
 - **Blast radius**: which consumers, public exports, downstream apps, data shapes, or contracts does the change reach? List them, even when no finding follows.
-- **Baseline sync**: does the change alter a module's positioning, entry point, allowed or forbidden dependency, seam contract, or red line, while `docs/architecture/baseline.md` shows no corresponding change? A redefinition without a baseline diff is blocking. A baseline that is stale about pre-existing code is a reported gap, not a blocking finding.
 - **Module positioning erosion**: does the change turn a lean, extensible module into a place that also fetches data, owns session state, writes permissions, registers routes, or maps another module's types?
 
-The baseline slice gives the expected answer. When the slice is `inferred`, say so and judge from the module's public interface and its existing dependencies.
+Judge from the module's public interface, its existing dependencies, and the ADRs or conventions that cover it.
 
 ## Axis 2: Design and reuse
 
@@ -110,11 +105,10 @@ Check:
 
 A finding is `blocking` when it matches one of these and verification confirms it:
 
-- **Baseline or ADR violation**: the change contradicts an accepted ADR, or a baseline entry for responsibility, non-responsibility, allowed dependency, seam contract, or red line.
-- **Baseline sync**: the change redefines a module's positioning, entry point, dependency, seam contract, or red line, and `docs/architecture/baseline.md` carries no matching change.
-- **Module positioning**: a platform or business responsibility lands in a module the baseline does not own, or a lean module gains unrelated concerns.
-- **Dependency direction**: a forbidden edge, a reversed edge, or a cycle.
-- **Contract ownership**: a shared contract is placed in the wrong module, forcing a dependency the baseline avoids.
+- **ADR violation**: the change contradicts an accepted ADR.
+- **Module positioning**: a platform or business responsibility lands in a module that does not own it, or a lean module gains unrelated concerns.
+- **Dependency direction**: an excluded edge, a reversed edge, or a cycle.
+- **Contract ownership**: a shared contract is placed in the wrong module, forcing a dependency the repo avoids.
 - **Duplicate capability**: the change reimplements a capability the repository already provides, or adds another copy of an existing mapping or store.
 - **Concrete defect**: a wrong result, wrong data, a race, a leak, or a broken failure path, with the input and state that produce it.
 - **Core test gap or test fraud**: the core flow has no test, or the test mocks the mechanism it claims to verify.
@@ -128,4 +122,4 @@ Everything else is `should-fix` or `nit`. In particular: naming, local duplicati
 - Anything the repo's tooling enforces.
 - Pre-existing legacy code the pull request leaves untouched, unless the change makes it worse. Record it as a follow-up issue.
 - Personal style preferences with no documented rule. They are `nit` at most.
-- A design the baseline explicitly accepts, even when another design would also work.
+- A design an ADR or a documented convention explicitly accepts, even when another design would also work.

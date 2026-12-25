@@ -4,7 +4,7 @@ How the engineering skills consume a repo's domain documentation when exploring 
 
 ## Where to look
 
-Read [architecture.md](./architecture.md) first. It states the architecture layout, the read order, the gate, and the maintenance rules.
+Read [architecture.md](./architecture.md) first. It states the architecture layout and the read order.
 
 For domain work, use the glossary for vocabulary, whether the single root glossary or the per-context glossary the map names. Read the ADRs that touch the area you are about to change.
 

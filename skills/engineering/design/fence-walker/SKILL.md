@@ -1,11 +1,12 @@
 ---
 name: fence-walker
-description: Record settled design decisions in a project's architecture baseline. Use when a design or implementation session changes what a module is meant to be: its responsibility, what it is not responsible for, its allowed or forbidden dependencies, its seam contract, its cross-repo owner, or a global red line. Writes the curated zone of docs/architecture/baseline.md inline, and writes nothing when no positioning decision lands.
+description: Record settled design decisions in a project's architecture baseline, only when the user invokes this skill by name. Use it while a design or implementation session is changing what a module is meant to be: its responsibility, what it is not responsible for, its allowed or forbidden dependencies, its seam contract, its cross-repo owner, or a global red line. Writes the curated zone of docs/architecture/baseline.md inline, and writes nothing when no positioning decision lands.
+disable-model-invocation: true
 ---
 
 # Fence Walker
 
-A **sidecar**, not a process. This skill is loaded at the start of a design or implementation session and stays inline. When the conversation settles a decision that changes what a module is meant to be, record it in the curated zone of `docs/architecture/baseline.md` at that moment. When no such decision lands, write nothing.
+A **sidecar**, not a process. This skill runs only when the user invokes it by name, and stays inline for the rest of that session. When the conversation settles a decision that changes what a module is meant to be, record it in the curated zone of `docs/architecture/baseline.md` at that moment. When no such decision lands, write nothing.
 
 There is no separate confirmation ritual. The settled design decision is the confirmation: do not ask "shall I write this down?" after the user has decided. Write the change into the baseline, then report the field you changed.
 

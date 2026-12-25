@@ -1,6 +1,6 @@
 # Baseline format
 
-`docs/architecture/baseline.md` is the file `/fence-wright` writes. This reference is the schema every consumer parses against. `fence-wright` owns it; no other skill changes the markers, the table headers, or the curated field labels.
+`docs/architecture/baseline.md` is the file `/fence-wright` writes. This reference is the schema the fence tools parse against. Consumer skills do not read the baseline. `fence-wright` owns it; no other skill changes the markers, the table headers, or the curated field labels.
 
 ## Zones
 
@@ -20,7 +20,7 @@ Rules:
 
 ## File order
 
-Curated comes first because every consumer reads it first. Derived comes second, as the current machine-scanned shape. The maintenance header and the pointers sit above both zones. The first line is the format marker; bump its number only for an incompatible schema change.
+Curated comes first because intent precedes shape. Derived comes second, as the current machine-scanned shape. The maintenance header and the pointers sit above both zones. The first line is the format marker; bump its number only for an incompatible schema change.
 
 ```markdown
 <!-- fence-wright:format 1 -->
@@ -55,7 +55,7 @@ Fixed prose. Write it once, and keep it when the derived zone is refreshed.
 
 ## Pointers
 
-The pointer section names the sibling architecture documents and the consumer contract. Keep the relative links; the baseline lives at `docs/architecture/baseline.md`.
+The pointer section names the sibling architecture documents. Keep the relative links; the baseline lives at `docs/architecture/baseline.md`.
 
 ```markdown
 <!-- pointers:start -->
@@ -63,7 +63,7 @@ The pointer section names the sibling architecture documents and the consumer co
 
 - Domain language: [glossary.md](glossary.md)
 - Decisions: [adr/](adr/)
-- Consumer contract: [../agents/architecture.md](../agents/architecture.md)
+- Architecture docs: [../agents/architecture.md](../agents/architecture.md)
 <!-- pointers:end -->
 ```
 
@@ -162,6 +162,6 @@ On a fresh repo, create `docs/architecture/` and the baseline skeleton defined a
 
 When the legacy layout exists and `docs/architecture/` does not, do not write `docs/architecture/baseline.md`. `/fence-wright` refuses and points at `/setup`.
 
-## Consumers
+## Readers
 
-Consumer skills read the curated zone first, then the derived zone. A module with no curated section is labelled `inferred` by the consumer; the scan's absence of a curated entry is not itself a boundary statement.
+`fence-walker` reads the curated zone before writing it, `fence-wright` reads both zones before a rescan. A module with no curated section has no confirmed intent yet: the scan's absence of a curated entry is not itself a boundary statement.

@@ -20,7 +20,7 @@ One note per pull request, updated in place across re-runs (sticky note — see 
 #### Axis 1: architecture and placement
 
 1. **`blocking` <title>** at `path:line`
-   - Evidence: <the code, the baseline line, or the ADR line>
+   - Evidence: <the code, the ADR, or the conventions line>
    - Why it blocks: <the rule or the failure path>
    - Fix: <the concrete change>
 2. **`should-fix` <title>** at `path:line`: <one line, with the fix>
@@ -41,10 +41,6 @@ One note per pull request, updated in place across re-runs (sticky note — see 
 
 - <issue title>: <link, or "proposed in this run">
 
-### Baseline gaps
-
-- `<baseline path:line>`: <the stale pre-existing fact, and what the code actually does>. Not blocking; refresh with `/fence-wright`.
-
 ### Fix plan
 
 1. <the first change, which unblocks the rest>
@@ -54,8 +50,6 @@ One note per pull request, updated in place across re-runs (sticky note — see 
 
 Omit an axis subsection that has no findings. For `Approve`, keep the same body without the blocking findings and with the remaining items under their axes.
 
-A stale baseline about pre-existing code is a gap, not a finding. Put it under `Baseline gaps`, say it is not blocking, and keep it out of `Findings by axis` and the fix plan. Omit the subsection when the baseline is current.
-
 For `Blocked by preflight`, the body is short:
 
 ```markdown
@@ -64,16 +58,6 @@ For `Blocked by preflight`, the body is short:
 <What makes the review invalid, and why the real increment cannot be trusted.>
 
 - Remedy: <the exact command or action>
-- Then: rerun `/mr-review`.
-```
-
-For a refused review, no axis ran and there is no decision. The body is one short note:
-
-```markdown
-## MR review: Refused
-
-`docs/architecture/baseline.md` is missing, so the architecture gate cannot run. <Legacy documents exist: run `/setup` to migrate them, then `/fence-wright` to refresh. | No architecture layout exists: run `/fence-wright` to create it.>
-
 - Then: rerun `/mr-review`.
 ```
 
@@ -101,7 +85,7 @@ Found while reviewing <pull request link>.
 - [ ] `path:line`: <finding one>
 - [ ] `path:line`: <finding two>
 
-Evidence: <the baseline line, the code path, or both>
+Evidence: <the code path, the ADR, or the conventions line>
 Acceptance: <how a reviewer can tell the issue is done>
 ```
 
@@ -112,5 +96,5 @@ Apply the repo's cleanup or tech-debt label when the tracker defines one. Leave 
 1. The user has read the draft and the proposed issues, and confirmed.
 2. Post one summary note — edit the existing sticky note when one exists, create it when not.
 3. Add inline discussions for the confirmed blocking findings (`gh api` repos/.../pulls/.../comments). Never inline a downgraded or rejected finding.
-4. Create the follow-up issues in the repo that owns the module. Use the owning repo recorded in the baseline when it names one; otherwise use the current repo.
+4. Create the follow-up issues in the current repo.
 5. Link the created issues from the summary note, and edit the note with the links.

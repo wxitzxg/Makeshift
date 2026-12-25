@@ -160,4 +160,4 @@ Required before handing back:
 
 - Hand back diagnosis evidence, triage and suggested scene only; the fix belongs to the scene the triage picks.
 - A standalone symptom still goes through `steer` framing first; do not start a full workflow. Report to the caller or `steer`, which decides the next scene and re-approval.
-- No baseline hard gate (not in the hard-gate list of `docs/agents/architecture.md`); read the glossary and relevant ADRs when they exist.
+- Read the glossary and relevant ADRs when they exist.

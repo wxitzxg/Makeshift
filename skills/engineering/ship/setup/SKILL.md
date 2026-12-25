@@ -10,7 +10,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles
-- **Architecture docs**: the layout for the baseline, glossary, and ADRs, the baseline schema, and the consumer contract for reading them
+- **Architecture docs**: the layout for the glossary and ADRs, the read order for consuming them, and the baseline schema the fence tools use
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -58,7 +58,7 @@ If it is installed, ask exactly one question:
 
 The defaults are the five canonical roles, each label string equal to its name: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. On **yes**, write them as-is. Only if the user says no, usually because their tracker already uses other names (e.g. `bug:triage` for `needs-triage`), collect the overrides so `triage` applies existing labels instead of creating duplicates.
 
-**Section C: Architecture docs.** Default to **single-context**: one `docs/architecture/glossary.md` and one `docs/architecture/adr/` directory, beside the baseline at `docs/architecture/baseline.md`. This fits almost every repo; write it without asking.
+**Section C: Architecture docs.** Default to **single-context**: one `docs/architecture/glossary.md` and one `docs/architecture/adr/` directory. This fits almost every repo; write it without asking. `setup` creates the layout and migrates legacy docs only — `docs/architecture/baseline.md` is a fence-tool artifact, written by `/fence-wright` and never by hand.
 
 Offer **multi-context** (a `docs/architecture/glossary-map.md` pointing to one `glossary.md` per context under `docs/architecture/<context>/`) only when exploration found monorepo signals. Then confirm which layout they want.
 
@@ -120,8 +120,8 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [issue-tracker-gitlab.md](./issue-tracker-gitlab.md): GitLab issue tracker
 - [issue-tracker-local.md](./issue-tracker-local.md): local-markdown issue tracker
 - [triage-labels.md](./triage-labels.md): label mapping (only if `triage` is installed)
-- [architecture.md](./architecture.md): architecture doc layout, read order, hard gate, and maintenance rules
-- [baseline-format.md](./baseline-format.md): the architecture baseline schema that every consumer parses against
+- [architecture.md](./architecture.md): architecture doc layout and read order
+- [baseline-format.md](./baseline-format.md): the architecture baseline schema, used by `fence-wright` and `fence-walker`
 - [domain.md](./domain.md): domain vocabulary and ADR consumer rules
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.

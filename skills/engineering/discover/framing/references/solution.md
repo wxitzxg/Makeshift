@@ -1,6 +1,6 @@
 # solution · framing guide
 
-Frame with scene=solution: solution forks in-frame; approved requirements stay out, not re-adjudicated; new evidence overturning requirement premises → list a requirement fork and escalate. Building trees and pruning are grill's job; targeted questions to the user about framing uncertainty are allowed per `SKILL.md`, but fact gaps go `need light + gaps[]`. Vocabulary is defined in `SKILL.md` § Nouns; boundary and crossing rules in `frame-rules.md`.
+Frame with scene=solution: solution forks in-frame; approved requirements stay out, not re-adjudicated; new evidence overturning requirement premises → list a requirement fork and escalate. Building trees and pruning are grill's job; targeted questions to the user about framing uncertainty are allowed per `SKILL.md`, but fact gaps go `need light + gaps[]`. Vocabulary is defined in `SKILL.md` § Nouns; crossing rules in `frame-rules.md`.
 
 ## ① Signals
 
@@ -22,14 +22,14 @@ Any hit → likely solution (goal clear, code path remains):
 Three priorities (hints, not interview lists). Mapping rule: two answers that lead to different routes or contracts → fork candidate in-frame; a cheap reversible default → adopt and declare or exclude.
 
 - **Route A vs B**: multiple paths — which? Structural costs and risks each?
-- **Module / interface boundaries**: how to cut duties and define interfaces so implementers make no cross-module load-bearing decisions? Name `boundary` as module/slice from caller boundary clues before judging forks.
+- **Module / interface boundaries**: how to cut duties and define interfaces so implementers make no cross-module load-bearing decisions?
 - **Migration / rollback**: path from current to target; how to retreat on failure?
 
 Each fork gets its own goal, facts pointing at current constraints; scope bounds modules and interfaces. Forks converged + code form needs finalizing → hand to shape. Shape never re-interviews. Why: one goal scoped per fork keeps each independently depth-orderable; handing converged forks to shape stops the same decisions being interviewed twice; ruling migration details during framing settles a shape-level fork without its facts.
 
 ## ④ Out of frame
 
-**Invariants (untouchable)** (curated baseline / approved contract only; derived current state is a fact, not an invariant source):
+**Invariants (untouchable)** (approved contract only):
 
 - Approved goals / scope, interface promises, module behavior outside this route — untouched. Touching = breach: stop, re-approve.
 - Never re-interrogate decided requirements. New evidence overturning premises → declare a re-shoot (back to requirement lens); never silently rewrite the goal. Why: re-interrogating decided requirements reopens approved contracts; new evidence goes through a re-shoot diff instead of a silent rewrite.
@@ -42,6 +42,6 @@ Each fork gets its own goal, facts pointing at current constraints; scope bounds
 ## ⑤ Exit
 
 - scene=solution (goal clear, path undecided), goal / scope approved, and not goal-unclear (requirement) or embed (increment).
-- Frame snapshot leads with route / boundary forks, each with depth; goals concrete — never "what's a good design".
-- Invariants and exclusions written; facts cover constraints and route options; boundary named with its module/slice source; invariants sourced from curated baseline / approved contract; crossing items routed per `frame-rules.md`.
+- Frame snapshot leads with route / interface forks, each with depth; goals concrete — never "what's a good design".
+- Invariants and exclusions written; facts cover constraints and route options; invariants sourced from the approved contract; crossing items routed per `frame-rules.md`.
 - Load-bearing route A-vs-B fork → mark for caller decision. Don't decide.
